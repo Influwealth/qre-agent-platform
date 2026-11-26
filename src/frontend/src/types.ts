@@ -22,17 +22,50 @@ export type {
   EntityId,
   UserId,
   Timestamp,
+  // CSV
+  CSVImportHistory,
+  CSVImportPreview,
+  CSVColumnMapping,
+  CSVRowValidation,
+  // LLM
+  LLMAnalysisResult,
+  RiskFlag,
+  // Pattern
+  PatternInsight,
+  // Tax / Form 6765
+  QREBreakdown,
+  CreditComputation,
+  Form6765Field,
+  Form6765Data,
+  // Org
+  Organization,
+  Department,
+  Team,
+  OrgMember,
+  DeptQREReport,
+  // Tenant
+  ColorPalette,
+  BillingMetadata,
+  Tenant,
+  // XR
+  XRSession,
 } from "./backend";
 
 export {
   ActivityStatus,
   ActivityType,
+  CSVImportStatus,
+  CSVRowStatus,
   EligibilityLabel,
   EnrollmentStatus,
   ExperimentOutcome,
+  Form6765Status,
+  PatternType,
   ProgramStatus,
   Recommendation,
   ReportScope,
   RetroSessionStatus,
+  RiskSeverity,
   Role,
+  XRDeviceType,
 } from "./backend";

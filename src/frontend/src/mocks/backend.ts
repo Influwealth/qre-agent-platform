@@ -2,9 +2,11 @@ import type { backendInterface } from "../backend";
 import {
   ActivityStatus,
   ActivityType,
+  CSVImportStatus,
   EligibilityLabel,
   EnrollmentStatus,
   ExperimentOutcome,
+  Form6765Status,
   ProgramStatus,
   Recommendation,
   ReportScope,
@@ -35,7 +37,7 @@ const mockActivity1 = {
   start_date: "2026-03-01",
   admin_notes: undefined,
   agent_reasoning:
-    "Activity demonstrates strong technical uncertainty and experimentation. All four IRC §41 criteria satisfied. High entanglement score boosts quantum-adjusted result.",
+    "Activity demonstrates strong technical uncertainty and experimentation. All four IRC criteria satisfied. High entanglement score boosts quantum-adjusted result.",
   hours_spent: 42,
   four_part_test_result: {
     permitted_purpose: true,
@@ -45,6 +47,15 @@ const mockActivity1 = {
     notes:
       "All four criteria met. Strong evidence of research intent, technical methods, and systematic experimentation.",
   },
+  ai_risk_flags: [] as Array<{ description: string; severity: string }>,
+  ai_suggestions: [] as string[],
+  ai_call_timestamp: undefined,
+  ai_model_version: undefined,
+  department_id: undefined,
+  team_id: undefined,
+  wages: undefined,
+  supplies: undefined,
+  contractors: undefined,
 };
 
 const mockActivity2 = {
@@ -76,6 +87,15 @@ const mockActivity2 = {
     process_of_experimentation: true,
     notes: "All criteria met with strong supporting evidence.",
   },
+  ai_risk_flags: [] as Array<{ description: string; severity: string }>,
+  ai_suggestions: [] as string[],
+  ai_call_timestamp: undefined,
+  ai_model_version: undefined,
+  department_id: undefined,
+  team_id: undefined,
+  wages: undefined,
+  supplies: undefined,
+  contractors: undefined,
 };
 
 const mockActivity3 = {
@@ -97,7 +117,7 @@ const mockActivity3 = {
   start_date: "2026-03-20",
   admin_notes: undefined,
   agent_reasoning:
-    "Partially meets IRC §41 criteria. Technological nature confirmed but insufficient evidence of systematic experimentation. Borderline classification.",
+    "Partially meets IRC criteria. Technological nature confirmed but insufficient evidence of systematic experimentation. Borderline classification.",
   hours_spent: 24,
   four_part_test_result: {
     permitted_purpose: true,
@@ -107,6 +127,15 @@ const mockActivity3 = {
     notes:
       "Only 2 of 4 parts satisfied. Lacks documented experimentation process and uncertainty elimination evidence.",
   },
+  ai_risk_flags: [] as Array<{ description: string; severity: string }>,
+  ai_suggestions: [] as string[],
+  ai_call_timestamp: undefined,
+  ai_model_version: undefined,
+  department_id: undefined,
+  team_id: undefined,
+  wages: undefined,
+  supplies: undefined,
+  contractors: undefined,
 };
 
 export const mockBackend: backendInterface = {
@@ -116,6 +145,9 @@ export const mockBackend: backendInterface = {
     email: "researcher@influwealth.com",
     created_at: HOUR_AGO,
     updated_at: NOW,
+    is_in_house_prep: false,
+    tenant_id: undefined,
+    org_id: undefined,
   }),
 
   upsert_profile: async () => ({
@@ -124,6 +156,9 @@ export const mockBackend: backendInterface = {
     email: "researcher@influwealth.com",
     created_at: HOUR_AGO,
     updated_at: NOW,
+    is_in_house_prep: false,
+    tenant_id: undefined,
+    org_id: undefined,
   }),
 
   admin_list_users: async () => [
@@ -133,6 +168,9 @@ export const mockBackend: backendInterface = {
       email: "researcher@influwealth.com",
       created_at: HOUR_AGO,
       updated_at: NOW,
+      is_in_house_prep: false,
+      tenant_id: undefined,
+      org_id: undefined,
     },
     {
       principal_id: "user-def-456",
@@ -140,6 +178,9 @@ export const mockBackend: backendInterface = {
       email: "analyst@influwealth.com",
       created_at: HOUR_AGO,
       updated_at: NOW,
+      is_in_house_prep: false,
+      tenant_id: undefined,
+      org_id: undefined,
     },
   ],
 
@@ -149,6 +190,9 @@ export const mockBackend: backendInterface = {
     email: "researcher@influwealth.com",
     created_at: HOUR_AGO,
     updated_at: NOW,
+    is_in_house_prep: false,
+    tenant_id: undefined,
+    org_id: undefined,
   }),
 
   list_programs: async () => [
@@ -249,8 +293,17 @@ export const mockBackend: backendInterface = {
         technological_in_nature: true,
         elimination_of_uncertainty: true,
         process_of_experimentation: true,
-        notes: "All four IRC §41 criteria satisfied.",
+        notes: "All four IRC criteria satisfied.",
       },
+      ai_risk_flags: [] as Array<{ description: string; severity: string }>,
+      ai_suggestions: [] as string[],
+      ai_call_timestamp: undefined,
+      ai_model_version: undefined,
+      department_id: undefined,
+      team_id: undefined,
+      wages: undefined,
+      supplies: undefined,
+      contractors: undefined,
     },
     classification: {
       eligibility_label: EligibilityLabel.eligible,
@@ -277,7 +330,7 @@ export const mockBackend: backendInterface = {
 
   list_my_activities: async () => [mockActivity1, mockActivity2],
 
-  admin_list_activities: async () => [mockActivity1, mockActivity2, mockActivity3],
+  admin_list_activities: async (_userPrincipal, _status, _programId) => [mockActivity1, mockActivity2, mockActivity3],
 
   admin_review_activity: async (id, decision, notes) => ({
     ...mockActivity1,
@@ -469,4 +522,202 @@ export const mockBackend: backendInterface = {
       timestamp: NOW,
     },
   ],
+
+  // ── New methods added in v2 ──────────────────────────────────────────────
+  admin_compute_credit: async (_principal, _start, _end) => ({
+    base_amount: 29067,
+    fixed_base_percentage: 0.16,
+    gross_receipts: 181669,
+    computed_credit: 5813,
+    qre_breakdown: { wages: 48500, supplies: 3200, contractors: 9900, total_qre: 58135 },
+  }),
+
+  admin_create_dept: async (_orgId, name) => ({
+    id: "dept-new",
+    name,
+    org_id: _orgId,
+    created_at: NOW,
+    updated_at: NOW,
+  }),
+
+  admin_create_org: async (name, _tenantId) => ({
+    id: "org-new",
+    name,
+    tenant_id: _tenantId ?? undefined,
+    created_at: NOW,
+    updated_at: NOW,
+  }),
+
+  admin_create_team: async (_deptId, name) => ({
+    id: "team-new",
+    name,
+    dept_id: _deptId,
+    created_at: NOW,
+    updated_at: NOW,
+  }),
+
+  admin_create_tenant: async (name, contact_email, plan, seats) => ({
+    id: "tenant-new",
+    name,
+    contact_email: contact_email ?? undefined,
+    domain: undefined,
+    logo_url: undefined,
+    color_palette: { primary: "#6366f1", eligible: "#22c55e", borderline: "#f59e0b", ineligible: "#ef4444" },
+    billing_metadata: { plan, seats, billing_email: undefined },
+    created_at: NOW,
+    updated_at: NOW,
+  }),
+
+  admin_list_csv_imports: async () => [],
+
+  admin_list_insights: async () => [],
+
+  admin_list_tenants: async () => [],
+
+  admin_run_org_pattern_analysis: async () => [],
+
+  admin_set_llm_config: async () => {},
+
+  admin_update_tenant_theme: async (tenantId, palette, logo_url) => ({
+    id: tenantId,
+    name: "InfluWealth Consult LLC",
+    contact_email: undefined,
+    domain: undefined,
+    logo_url: logo_url ?? undefined,
+    color_palette: palette,
+    billing_metadata: { plan: "pro", seats: BigInt(10), billing_email: undefined },
+    created_at: HOUR_AGO,
+    updated_at: NOW,
+  }),
+
+  analyze_activity: async (activity_id) => ({
+    activity_id,
+    ai_reasoning: "Mock analysis: This activity demonstrates strong evidence of qualified research under IRC Section 41. The described work involves systematic experimentation to resolve technical uncertainty in a technological domain.",
+    ai_suggestions: ["Add specific metrics to quantify the uncertainty resolved", "Document the experimental iterations attempted"],
+    ai_risk_flags: [],
+    ai_call_timestamp: NOW,
+    ai_model_version: "mock-v1.0",
+    is_mock: true,
+  }),
+
+  confirm_csv_import: async (import_id, linked_program_id) => ({
+    id: import_id,
+    user_principal: "user-abc-123",
+    org_id: undefined,
+    file_name: "import.csv",
+    row_count: BigInt(10),
+    success_count: BigInt(9),
+    error_count: BigInt(1),
+    linked_program_id: linked_program_id ?? undefined,
+    imported_at: NOW,
+    import_status: CSVImportStatus.completed,
+    import_errors: [],
+  }),
+
+  deregister_xr_session: async () => true,
+
+  export_import_errors: async () => "row_number,status,reasons,raw_data",
+
+  generate_form_6765: async (period_start, period_end) => ({
+    id: `form_${Date.now()}`,
+    user_principal: "user-abc-123",
+    period_start,
+    period_end,
+    part_one_fields: [
+      { field_id: "1a", field_label: "Current Year QRE Wages", value: "48500", is_auto_populated: true, is_required: true },
+      { field_id: "1b", field_label: "Current Year QRE Supplies", value: "3200", is_auto_populated: true, is_required: true },
+      { field_id: "1c", field_label: "Contract Research (65%)", value: "6435", is_auto_populated: true, is_required: true },
+      { field_id: "1d", field_label: "Total Current Year QRE", value: "58135", is_auto_populated: true, is_required: true },
+    ],
+    part_two_fields: [
+      { field_id: "7", field_label: "Alternative Simplified Credit elected?", value: undefined, is_auto_populated: false, is_required: false },
+      { field_id: "9", field_label: "ASC: 14% credit", value: "0", is_auto_populated: true, is_required: false },
+    ],
+    part_three_fields: [
+      { field_id: "10", field_label: "Qualified organization base research expenses", value: undefined, is_auto_populated: false, is_required: false },
+    ],
+    credit_computation: {
+      base_amount: 29067,
+      fixed_base_percentage: 0.16,
+      gross_receipts: 181669,
+      computed_credit: 5813,
+      qre_breakdown: { wages: 48500, supplies: 3200, contractors: 9900, total_qre: 58135 },
+    },
+    narrative: `During ${period_start} to ${period_end}, InfluWealth Consult LLC conducted qualified research under IRC Section 41.`,
+    generated_at: NOW,
+    status: Form6765Status.draft,
+  }),
+
+  get_active_xr_sessions: async () => [],
+
+  get_dept_qre_report: async (dept_id) => ({
+    dept_id,
+    dept_name: "Engineering",
+    total_hours: 120,
+    eligible_hours: 100,
+    total_qre_value: 15000,
+    activity_count: BigInt(5),
+    risk_flag_count: BigInt(0),
+  }),
+
+  get_form_6765: async () => null,
+
+  get_llm_config: async () => ({ is_configured: false, endpoint_url: "" }),
+
+  get_tenant: async () => null,
+
+  join_org: async (org_id, dept_id, team_id) => ({
+    id: "member-new",
+    user_principal: "user-abc-123",
+    org_id,
+    dept_id: dept_id ?? undefined,
+    team_id: team_id ?? undefined,
+    role: "member",
+    joined_at: NOW,
+  }),
+
+  list_my_csv_imports: async () => [],
+
+  list_my_forms: async () => [],
+
+  list_my_insights: async () => [],
+
+  list_my_org_membership: async () => [],
+
+  list_org_members: async () => [],
+
+  mark_form_ready: async (form_id) => ({
+    id: form_id,
+    user_principal: "user-abc-123",
+    period_start: "2026-01-01",
+    period_end: "2026-12-31",
+    part_one_fields: [],
+    part_two_fields: [],
+    part_three_fields: [],
+    credit_computation: {
+      base_amount: 0,
+      fixed_base_percentage: 0,
+      gross_receipts: 0,
+      computed_credit: 0,
+      qre_breakdown: { wages: 0, supplies: 0, contractors: 0, total_qre: 0 },
+    },
+    narrative: "",
+    generated_at: NOW,
+    status: Form6765Status.ready,
+  }),
+
+  preview_csv_import: async (_fileName, _rawCsv, _mapping) => ({
+    import_id: `preview-${Date.now()}`,
+    rows: [],
+    total_rows: BigInt(0),
+    valid_rows: BigInt(0),
+    warning_rows: BigInt(0),
+    invalid_rows: BigInt(0),
+  }),
+
+  register_xr_session: async () => `xr-session-${Date.now()}`,
+
+  run_pattern_analysis: async () => [],
+
+  xr_heartbeat: async () => true,
 };

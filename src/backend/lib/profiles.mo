@@ -18,6 +18,9 @@ module {
           principal_id = caller;
           role = #user;
           email = null;
+          tenant_id = null;
+          org_id = null;
+          is_in_house_prep = false;
           created_at = now;
           updated_at = now;
         };

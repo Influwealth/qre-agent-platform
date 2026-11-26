@@ -4,6 +4,10 @@ module {
     principal_id : Common.UserId;
     role : Common.Role;
     email : ?Text;
+    // v2.0 — tenant and org affiliation
+    tenant_id : ?Text;
+    org_id : ?Text;
+    is_in_house_prep : Bool;
     created_at : Common.Timestamp;
     updated_at : Common.Timestamp;
   };

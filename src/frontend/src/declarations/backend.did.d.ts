@@ -34,6 +34,56 @@ export interface AuditEntry {
   'entity_id' : EntityId,
   'entity_type' : string,
 }
+export interface BillingMetadata {
+  'plan' : string,
+  'billing_email' : [] | [string],
+  'seats' : bigint,
+}
+export interface CSVColumnMapping {
+  'hours' : string,
+  'supplies' : [] | [string],
+  'date' : [] | [string],
+  'tags' : [] | [string],
+  'program_id' : [] | [string],
+  'description' : string,
+  'contractors' : [] | [string],
+  'wages' : [] | [string],
+  'project' : [] | [string],
+}
+export interface CSVImportHistory {
+  'id' : string,
+  'error_count' : bigint,
+  'user_principal' : string,
+  'imported_at' : bigint,
+  'org_id' : [] | [string],
+  'row_count' : bigint,
+  'file_name' : string,
+  'success_count' : bigint,
+  'linked_program_id' : [] | [string],
+  'import_status' : CSVImportStatus,
+  'import_errors' : Array<CSVRowValidation>,
+}
+export interface CSVImportPreview {
+  'invalid_rows' : bigint,
+  'warning_rows' : bigint,
+  'rows' : Array<CSVRowValidation>,
+  'import_id' : string,
+  'total_rows' : bigint,
+  'valid_rows' : bigint,
+}
+export type CSVImportStatus = { 'completed' : null } |
+  { 'error' : null } |
+  { 'processing' : null } |
+  { 'partial' : null };
+export type CSVRowStatus = { 'warning' : null } |
+  { 'valid' : null } |
+  { 'invalid' : null };
+export interface CSVRowValidation {
+  'status' : CSVRowStatus,
+  'reasons' : Array<string>,
+  'row_number' : bigint,
+  'raw_data' : string,
+}
 export interface ClassificationResult {
   'eligibility_label' : EligibilityLabel,
   'eligibility_score' : number,
@@ -42,6 +92,12 @@ export interface ClassificationResult {
   'suggested_tags' : Array<string>,
   'admin_suggestion' : AdminSuggestion,
   'agent_reasoning' : string,
+}
+export interface ColorPalette {
+  'borderline' : string,
+  'ineligible' : string,
+  'primary' : string,
+  'eligible' : string,
 }
 export interface ConversationEntry {
   'content' : string,
@@ -74,6 +130,29 @@ export interface CreateExperimentInput {
 export interface CreateRetroSessionInput {
   'time_range_end' : string,
   'time_range_start' : string,
+}
+export interface CreditComputation {
+  'computed_credit' : number,
+  'fixed_base_percentage' : number,
+  'gross_receipts' : number,
+  'qre_breakdown' : QREBreakdown,
+  'base_amount' : number,
+}
+export interface Department {
+  'id' : string,
+  'updated_at' : bigint,
+  'name' : string,
+  'org_id' : string,
+  'created_at' : bigint,
+}
+export interface DeptQREReport {
+  'risk_flag_count' : bigint,
+  'total_qre_value' : number,
+  'eligible_hours' : number,
+  'activity_count' : bigint,
+  'dept_id' : string,
+  'dept_name' : string,
+  'total_hours' : number,
 }
 export type EligibilityLabel = { 'borderline' : null } |
   { 'ineligible' : null } |
@@ -108,6 +187,29 @@ export interface Experiment {
 export type ExperimentOutcome = { 'failure' : null } |
   { 'inconclusive' : null } |
   { 'success' : null };
+export interface Form6765Data {
+  'id' : string,
+  'status' : Form6765Status,
+  'user_principal' : string,
+  'period_end' : string,
+  'part_one_fields' : Array<Form6765Field>,
+  'generated_at' : bigint,
+  'period_start' : string,
+  'part_two_fields' : Array<Form6765Field>,
+  'narrative' : string,
+  'credit_computation' : CreditComputation,
+  'part_three_fields' : Array<Form6765Field>,
+}
+export interface Form6765Field {
+  'value' : [] | [string],
+  'is_required' : boolean,
+  'field_label' : string,
+  'is_auto_populated' : boolean,
+  'field_id' : string,
+}
+export type Form6765Status = { 'submitted' : null } |
+  { 'draft' : null } |
+  { 'ready' : null };
 export interface FourPartTestResult {
   'elimination_of_uncertainty' : boolean,
   'permitted_purpose' : boolean,
@@ -123,29 +225,88 @@ export interface GlobalStats {
   'submitted_activities' : bigint,
   'global_qre_value' : number,
 }
+export interface LLMAnalysisResult {
+  'is_mock' : boolean,
+  'ai_call_timestamp' : bigint,
+  'ai_risk_flags' : Array<RiskFlag>,
+  'activity_id' : string,
+  'ai_reasoning' : string,
+  'ai_suggestions' : Array<string>,
+  'ai_model_version' : string,
+}
 export interface MetricEntry { 'value' : string, 'name' : string }
+export interface OrgMember {
+  'id' : string,
+  'user_principal' : string,
+  'org_id' : string,
+  'role' : string,
+  'team_id' : [] | [string],
+  'dept_id' : [] | [string],
+  'joined_at' : bigint,
+}
+export interface Organization {
+  'id' : string,
+  'updated_at' : bigint,
+  'name' : string,
+  'created_at' : bigint,
+  'tenant_id' : [] | [string],
+}
+export interface PatternInsight {
+  'id' : string,
+  'related_activity_ids' : Array<string>,
+  'user_principal' : string,
+  'time_window_start' : string,
+  'org_id' : [] | [string],
+  'description' : string,
+  'pattern_type' : PatternType,
+  'created_at' : bigint,
+  'suggested_actions' : Array<string>,
+  'time_window_end' : string,
+  'confidence_score' : number,
+}
+export type PatternType = { 'credential_gap' : null } |
+  { 'hours_trend' : null } |
+  { 'high_scrutiny' : null } |
+  { 'vague_descriptions' : null } |
+  { 'likely_missed' : null };
 export type ProgramStatus = { 'active' : null } |
   { 'inactive' : null };
+export interface QREBreakdown {
+  'supplies' : number,
+  'contractors' : number,
+  'total_qre' : number,
+  'wages' : number,
+}
 export interface RDActivity {
   'id' : EntityId,
+  'department_id' : [] | [EntityId],
   'status' : ActivityStatus,
   'activity_type' : ActivityType,
   'user_principal' : UserId,
   'title' : string,
   'updated_at' : Timestamp,
+  'supplies' : [] | [number],
   'content_hash' : string,
   'tags' : Array<string>,
   'program_id' : [] | [EntityId],
+  'team_id' : [] | [EntityId],
   'description' : string,
+  'contractors' : [] | [number],
   'end_date' : [] | [string],
   'eligibility_label' : EligibilityLabel,
   'created_at' : Timestamp,
+  'ai_call_timestamp' : [] | [Timestamp],
   'eligibility_score' : number,
+  'ai_risk_flags' : Array<{ 'description' : string, 'severity' : string }>,
   'quantum_adjusted_score' : number,
   'start_date' : string,
+  'ai_reasoning' : [] | [string],
   'admin_notes' : [] | [string],
   'agent_reasoning' : string,
+  'wages' : [] | [number],
   'hours_spent' : number,
+  'ai_suggestions' : Array<string>,
+  'ai_model_version' : [] | [string],
   'four_part_test_result' : FourPartTestResult,
 }
 export interface RNDProgram {
@@ -189,31 +350,86 @@ export interface RetroSession {
 }
 export type RetroSessionStatus = { 'active' : null } |
   { 'completed' : null };
+export interface RiskFlag { 'description' : string, 'severity' : RiskSeverity }
+export type RiskSeverity = { 'low' : null } |
+  { 'high' : null } |
+  { 'medium' : null };
 export type Role = { 'admin' : null } |
   { 'user' : null };
+export interface Team {
+  'id' : string,
+  'updated_at' : bigint,
+  'name' : string,
+  'created_at' : bigint,
+  'dept_id' : string,
+}
+export interface Tenant {
+  'id' : string,
+  'updated_at' : bigint,
+  'billing_metadata' : BillingMetadata,
+  'domain' : [] | [string],
+  'name' : string,
+  'contact_email' : [] | [string],
+  'created_at' : bigint,
+  'logo_url' : [] | [string],
+  'color_palette' : ColorPalette,
+}
 export type Timestamp = bigint;
 export type UserId = string;
 export interface UserProfile {
   'updated_at' : Timestamp,
+  'org_id' : [] | [string],
   'role' : Role,
+  'is_in_house_prep' : boolean,
   'created_at' : Timestamp,
   'email' : [] | [string],
+  'tenant_id' : [] | [string],
   'principal_id' : UserId,
+}
+export type XRDeviceType = { 'other' : null } |
+  { 'quest' : null } |
+  { 'hololens' : null } |
+  { 'webxr' : null } |
+  { 'vision_pro' : null };
+export interface XRSession {
+  'id' : string,
+  'user_principal' : string,
+  'data_scope' : Array<string>,
+  'device_type' : XRDeviceType,
+  'last_heartbeat' : bigint,
+  'started_at' : bigint,
 }
 export interface _SERVICE {
   'add_retro_message' : ActorMethod<[AddRetroMessageInput], RetroSession>,
+  'admin_compute_credit' : ActorMethod<
+    [UserId, string, string],
+    CreditComputation
+  >,
+  'admin_create_dept' : ActorMethod<[EntityId, string], Department>,
+  'admin_create_org' : ActorMethod<[string, [] | [string]], Organization>,
   'admin_create_program' : ActorMethod<
     [string, string, [] | [string]],
     RNDProgram
+  >,
+  'admin_create_team' : ActorMethod<[EntityId, string], Team>,
+  'admin_create_tenant' : ActorMethod<
+    [string, [] | [string], string, bigint],
+    Tenant
   >,
   'admin_list_activities' : ActorMethod<
     [[] | [UserId], [] | [ActivityStatus], [] | [EntityId]],
     Array<RDActivity>
   >,
+  'admin_list_csv_imports' : ActorMethod<
+    [[] | [string]],
+    Array<CSVImportHistory>
+  >,
   'admin_list_enrollments' : ActorMethod<
     [[] | [EnrollmentStatus]],
     Array<Enrollment>
   >,
+  'admin_list_insights' : ActorMethod<[[] | [string]], Array<PatternInsight>>,
+  'admin_list_tenants' : ActorMethod<[], Array<Tenant>>,
   'admin_list_users' : ActorMethod<[], Array<UserProfile>>,
   'admin_review_activity' : ActorMethod<
     [EntityId, ActivityStatus, [] | [string]],
@@ -223,30 +439,72 @@ export interface _SERVICE {
     [EntityId, EnrollmentStatus, [] | [string]],
     Enrollment
   >,
+  'admin_run_org_pattern_analysis' : ActorMethod<
+    [string],
+    Array<PatternInsight>
+  >,
+  'admin_set_llm_config' : ActorMethod<[string, string], undefined>,
   'admin_set_user_role' : ActorMethod<[UserId, Role], UserProfile>,
+  'admin_update_tenant_theme' : ActorMethod<
+    [EntityId, ColorPalette, [] | [string]],
+    Tenant
+  >,
+  'analyze_activity' : ActorMethod<[EntityId], LLMAnalysisResult>,
   'complete_retro_session' : ActorMethod<[EntityId], RetroSession>,
+  'confirm_csv_import' : ActorMethod<
+    [string, [] | [EntityId]],
+    CSVImportHistory
+  >,
   'create_activity' : ActorMethod<[CreateActivityInput], CreateActivityResult>,
   'create_experiment' : ActorMethod<[CreateExperimentInput], Experiment>,
+  'deregister_xr_session' : ActorMethod<[string], boolean>,
   'enroll_in_program' : ActorMethod<[EntityId], Enrollment>,
+  'export_import_errors' : ActorMethod<[EntityId], string>,
   'export_report_csv' : ActorMethod<[EntityId], string>,
+  'generate_form_6765' : ActorMethod<[string, string], Form6765Data>,
   'generate_global_report' : ActorMethod<[string, string], Report>,
   'generate_user_report' : ActorMethod<[UserId, string, string], Report>,
+  'get_active_xr_sessions' : ActorMethod<[], Array<XRSession>>,
   'get_audit_trail' : ActorMethod<[EntityId, bigint], Array<AuditEntry>>,
+  'get_dept_qre_report' : ActorMethod<[EntityId], DeptQREReport>,
+  'get_form_6765' : ActorMethod<[EntityId], [] | [Form6765Data]>,
   'get_global_stats' : ActorMethod<[], GlobalStats>,
+  'get_llm_config' : ActorMethod<
+    [],
+    { 'is_configured' : boolean, 'endpoint_url' : string }
+  >,
   'get_my_profile' : ActorMethod<[], UserProfile>,
+  'get_tenant' : ActorMethod<[EntityId], [] | [Tenant]>,
+  'join_org' : ActorMethod<
+    [EntityId, [] | [EntityId], [] | [EntityId]],
+    OrgMember
+  >,
   'list_my_activities' : ActorMethod<
     [[] | [ActivityStatus], [] | [EntityId]],
     Array<RDActivity>
   >,
+  'list_my_csv_imports' : ActorMethod<[], Array<CSVImportHistory>>,
   'list_my_experiments' : ActorMethod<[], Array<Experiment>>,
+  'list_my_forms' : ActorMethod<[], Array<Form6765Data>>,
+  'list_my_insights' : ActorMethod<[], Array<PatternInsight>>,
+  'list_my_org_membership' : ActorMethod<[], Array<OrgMember>>,
+  'list_org_members' : ActorMethod<[EntityId], Array<OrgMember>>,
   'list_programs' : ActorMethod<[], Array<RNDProgram>>,
   'list_retro_sessions' : ActorMethod<[], Array<RetroSession>>,
+  'mark_form_ready' : ActorMethod<[EntityId], Form6765Data>,
+  'preview_csv_import' : ActorMethod<
+    [string, string, CSVColumnMapping],
+    CSVImportPreview
+  >,
+  'register_xr_session' : ActorMethod<[string], string>,
+  'run_pattern_analysis' : ActorMethod<[], Array<PatternInsight>>,
   'start_retro_session' : ActorMethod<[CreateRetroSessionInput], RetroSession>,
   'update_experiment' : ActorMethod<
     [EntityId, CreateExperimentInput],
     Experiment
   >,
   'upsert_profile' : ActorMethod<[[] | [string]], UserProfile>,
+  'xr_heartbeat' : ActorMethod<[string], boolean>,
 }
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];

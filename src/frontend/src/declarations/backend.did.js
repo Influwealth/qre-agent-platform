@@ -49,24 +49,36 @@ export const FourPartTestResult = IDL.Record({
 });
 export const RDActivity = IDL.Record({
   'id' : EntityId,
+  'department_id' : IDL.Opt(EntityId),
   'status' : ActivityStatus,
   'activity_type' : ActivityType,
   'user_principal' : UserId,
   'title' : IDL.Text,
   'updated_at' : Timestamp,
+  'supplies' : IDL.Opt(IDL.Float64),
   'content_hash' : IDL.Text,
   'tags' : IDL.Vec(IDL.Text),
   'program_id' : IDL.Opt(EntityId),
+  'team_id' : IDL.Opt(EntityId),
   'description' : IDL.Text,
+  'contractors' : IDL.Opt(IDL.Float64),
   'end_date' : IDL.Opt(IDL.Text),
   'eligibility_label' : EligibilityLabel,
   'created_at' : Timestamp,
+  'ai_call_timestamp' : IDL.Opt(Timestamp),
   'eligibility_score' : IDL.Float64,
+  'ai_risk_flags' : IDL.Vec(
+    IDL.Record({ 'description' : IDL.Text, 'severity' : IDL.Text })
+  ),
   'quantum_adjusted_score' : IDL.Float64,
   'start_date' : IDL.Text,
+  'ai_reasoning' : IDL.Opt(IDL.Text),
   'admin_notes' : IDL.Opt(IDL.Text),
   'agent_reasoning' : IDL.Text,
+  'wages' : IDL.Opt(IDL.Float64),
   'hours_spent' : IDL.Float64,
+  'ai_suggestions' : IDL.Vec(IDL.Text),
+  'ai_model_version' : IDL.Opt(IDL.Text),
   'four_part_test_result' : FourPartTestResult,
 });
 export const RetroSession = IDL.Record({
@@ -80,6 +92,33 @@ export const RetroSession = IDL.Record({
   'candidate_activities' : IDL.Vec(RDActivity),
   'time_range_start' : IDL.Text,
 });
+export const QREBreakdown = IDL.Record({
+  'supplies' : IDL.Float64,
+  'contractors' : IDL.Float64,
+  'total_qre' : IDL.Float64,
+  'wages' : IDL.Float64,
+});
+export const CreditComputation = IDL.Record({
+  'computed_credit' : IDL.Float64,
+  'fixed_base_percentage' : IDL.Float64,
+  'gross_receipts' : IDL.Float64,
+  'qre_breakdown' : QREBreakdown,
+  'base_amount' : IDL.Float64,
+});
+export const Department = IDL.Record({
+  'id' : IDL.Text,
+  'updated_at' : IDL.Nat64,
+  'name' : IDL.Text,
+  'org_id' : IDL.Text,
+  'created_at' : IDL.Nat64,
+});
+export const Organization = IDL.Record({
+  'id' : IDL.Text,
+  'updated_at' : IDL.Nat64,
+  'name' : IDL.Text,
+  'created_at' : IDL.Nat64,
+  'tenant_id' : IDL.Opt(IDL.Text),
+});
 export const ProgramStatus = IDL.Variant({
   'active' : IDL.Null,
   'inactive' : IDL.Null,
@@ -92,6 +131,65 @@ export const RNDProgram = IDL.Record({
   'description' : IDL.Text,
   'created_at' : Timestamp,
   'irc_section' : IDL.Text,
+});
+export const Team = IDL.Record({
+  'id' : IDL.Text,
+  'updated_at' : IDL.Nat64,
+  'name' : IDL.Text,
+  'created_at' : IDL.Nat64,
+  'dept_id' : IDL.Text,
+});
+export const BillingMetadata = IDL.Record({
+  'plan' : IDL.Text,
+  'billing_email' : IDL.Opt(IDL.Text),
+  'seats' : IDL.Nat,
+});
+export const ColorPalette = IDL.Record({
+  'borderline' : IDL.Text,
+  'ineligible' : IDL.Text,
+  'primary' : IDL.Text,
+  'eligible' : IDL.Text,
+});
+export const Tenant = IDL.Record({
+  'id' : IDL.Text,
+  'updated_at' : IDL.Nat64,
+  'billing_metadata' : BillingMetadata,
+  'domain' : IDL.Opt(IDL.Text),
+  'name' : IDL.Text,
+  'contact_email' : IDL.Opt(IDL.Text),
+  'created_at' : IDL.Nat64,
+  'logo_url' : IDL.Opt(IDL.Text),
+  'color_palette' : ColorPalette,
+});
+export const CSVImportStatus = IDL.Variant({
+  'completed' : IDL.Null,
+  'error' : IDL.Null,
+  'processing' : IDL.Null,
+  'partial' : IDL.Null,
+});
+export const CSVRowStatus = IDL.Variant({
+  'warning' : IDL.Null,
+  'valid' : IDL.Null,
+  'invalid' : IDL.Null,
+});
+export const CSVRowValidation = IDL.Record({
+  'status' : CSVRowStatus,
+  'reasons' : IDL.Vec(IDL.Text),
+  'row_number' : IDL.Nat,
+  'raw_data' : IDL.Text,
+});
+export const CSVImportHistory = IDL.Record({
+  'id' : IDL.Text,
+  'error_count' : IDL.Nat,
+  'user_principal' : IDL.Text,
+  'imported_at' : IDL.Nat64,
+  'org_id' : IDL.Opt(IDL.Text),
+  'row_count' : IDL.Nat,
+  'file_name' : IDL.Text,
+  'success_count' : IDL.Nat,
+  'linked_program_id' : IDL.Opt(IDL.Text),
+  'import_status' : CSVImportStatus,
+  'import_errors' : IDL.Vec(CSVRowValidation),
 });
 export const EnrollmentStatus = IDL.Variant({
   'pending' : IDL.Null,
@@ -108,13 +206,54 @@ export const Enrollment = IDL.Record({
   'reviewed_by' : IDL.Opt(UserId),
   'review_notes' : IDL.Opt(IDL.Text),
 });
+export const PatternType = IDL.Variant({
+  'credential_gap' : IDL.Null,
+  'hours_trend' : IDL.Null,
+  'high_scrutiny' : IDL.Null,
+  'vague_descriptions' : IDL.Null,
+  'likely_missed' : IDL.Null,
+});
+export const PatternInsight = IDL.Record({
+  'id' : IDL.Text,
+  'related_activity_ids' : IDL.Vec(IDL.Text),
+  'user_principal' : IDL.Text,
+  'time_window_start' : IDL.Text,
+  'org_id' : IDL.Opt(IDL.Text),
+  'description' : IDL.Text,
+  'pattern_type' : PatternType,
+  'created_at' : IDL.Nat64,
+  'suggested_actions' : IDL.Vec(IDL.Text),
+  'time_window_end' : IDL.Text,
+  'confidence_score' : IDL.Float64,
+});
 export const Role = IDL.Variant({ 'admin' : IDL.Null, 'user' : IDL.Null });
 export const UserProfile = IDL.Record({
   'updated_at' : Timestamp,
+  'org_id' : IDL.Opt(IDL.Text),
   'role' : Role,
+  'is_in_house_prep' : IDL.Bool,
   'created_at' : Timestamp,
   'email' : IDL.Opt(IDL.Text),
+  'tenant_id' : IDL.Opt(IDL.Text),
   'principal_id' : UserId,
+});
+export const RiskSeverity = IDL.Variant({
+  'low' : IDL.Null,
+  'high' : IDL.Null,
+  'medium' : IDL.Null,
+});
+export const RiskFlag = IDL.Record({
+  'description' : IDL.Text,
+  'severity' : RiskSeverity,
+});
+export const LLMAnalysisResult = IDL.Record({
+  'is_mock' : IDL.Bool,
+  'ai_call_timestamp' : IDL.Nat64,
+  'ai_risk_flags' : IDL.Vec(RiskFlag),
+  'activity_id' : IDL.Text,
+  'ai_reasoning' : IDL.Text,
+  'ai_suggestions' : IDL.Vec(IDL.Text),
+  'ai_model_version' : IDL.Text,
 });
 export const CreateActivityInput = IDL.Record({
   'activity_type' : ActivityType,
@@ -180,6 +319,31 @@ export const Experiment = IDL.Record({
   'results_summary' : IDL.Text,
   'outcome' : ExperimentOutcome,
 });
+export const Form6765Status = IDL.Variant({
+  'submitted' : IDL.Null,
+  'draft' : IDL.Null,
+  'ready' : IDL.Null,
+});
+export const Form6765Field = IDL.Record({
+  'value' : IDL.Opt(IDL.Text),
+  'is_required' : IDL.Bool,
+  'field_label' : IDL.Text,
+  'is_auto_populated' : IDL.Bool,
+  'field_id' : IDL.Text,
+});
+export const Form6765Data = IDL.Record({
+  'id' : IDL.Text,
+  'status' : Form6765Status,
+  'user_principal' : IDL.Text,
+  'period_end' : IDL.Text,
+  'part_one_fields' : IDL.Vec(Form6765Field),
+  'generated_at' : IDL.Nat64,
+  'period_start' : IDL.Text,
+  'part_two_fields' : IDL.Vec(Form6765Field),
+  'narrative' : IDL.Text,
+  'credit_computation' : CreditComputation,
+  'part_three_fields' : IDL.Vec(Form6765Field),
+});
 export const ReportScope = IDL.Variant({
   'user' : IDL.Null,
   'global' : IDL.Null,
@@ -198,6 +362,21 @@ export const Report = IDL.Record({
   'estimated_qre_value' : IDL.Float64,
   'breakdown_eligible' : IDL.Nat,
 });
+export const XRDeviceType = IDL.Variant({
+  'other' : IDL.Null,
+  'quest' : IDL.Null,
+  'hololens' : IDL.Null,
+  'webxr' : IDL.Null,
+  'vision_pro' : IDL.Null,
+});
+export const XRSession = IDL.Record({
+  'id' : IDL.Text,
+  'user_principal' : IDL.Text,
+  'data_scope' : IDL.Vec(IDL.Text),
+  'device_type' : XRDeviceType,
+  'last_heartbeat' : IDL.Nat64,
+  'started_at' : IDL.Nat64,
+});
 export const AuditEntry = IDL.Record({
   'id' : EntityId,
   'action' : IDL.Text,
@@ -205,6 +384,15 @@ export const AuditEntry = IDL.Record({
   'actor_principal' : UserId,
   'entity_id' : EntityId,
   'entity_type' : IDL.Text,
+});
+export const DeptQREReport = IDL.Record({
+  'risk_flag_count' : IDL.Nat,
+  'total_qre_value' : IDL.Float64,
+  'eligible_hours' : IDL.Float64,
+  'activity_count' : IDL.Nat,
+  'dept_id' : IDL.Text,
+  'dept_name' : IDL.Text,
+  'total_hours' : IDL.Float64,
 });
 export const GlobalStats = IDL.Record({
   'total_programs' : IDL.Nat,
@@ -214,6 +402,34 @@ export const GlobalStats = IDL.Record({
   'submitted_activities' : IDL.Nat,
   'global_qre_value' : IDL.Float64,
 });
+export const OrgMember = IDL.Record({
+  'id' : IDL.Text,
+  'user_principal' : IDL.Text,
+  'org_id' : IDL.Text,
+  'role' : IDL.Text,
+  'team_id' : IDL.Opt(IDL.Text),
+  'dept_id' : IDL.Opt(IDL.Text),
+  'joined_at' : IDL.Nat64,
+});
+export const CSVColumnMapping = IDL.Record({
+  'hours' : IDL.Text,
+  'supplies' : IDL.Opt(IDL.Text),
+  'date' : IDL.Opt(IDL.Text),
+  'tags' : IDL.Opt(IDL.Text),
+  'program_id' : IDL.Opt(IDL.Text),
+  'description' : IDL.Text,
+  'contractors' : IDL.Opt(IDL.Text),
+  'wages' : IDL.Opt(IDL.Text),
+  'project' : IDL.Opt(IDL.Text),
+});
+export const CSVImportPreview = IDL.Record({
+  'invalid_rows' : IDL.Nat,
+  'warning_rows' : IDL.Nat,
+  'rows' : IDL.Vec(CSVRowValidation),
+  'import_id' : IDL.Text,
+  'total_rows' : IDL.Nat,
+  'valid_rows' : IDL.Nat,
+});
 export const CreateRetroSessionInput = IDL.Record({
   'time_range_end' : IDL.Text,
   'time_range_start' : IDL.Text,
@@ -221,9 +437,26 @@ export const CreateRetroSessionInput = IDL.Record({
 
 export const idlService = IDL.Service({
   'add_retro_message' : IDL.Func([AddRetroMessageInput], [RetroSession], []),
+  'admin_compute_credit' : IDL.Func(
+      [UserId, IDL.Text, IDL.Text],
+      [CreditComputation],
+      [],
+    ),
+  'admin_create_dept' : IDL.Func([EntityId, IDL.Text], [Department], []),
+  'admin_create_org' : IDL.Func(
+      [IDL.Text, IDL.Opt(IDL.Text)],
+      [Organization],
+      [],
+    ),
   'admin_create_program' : IDL.Func(
       [IDL.Text, IDL.Text, IDL.Opt(IDL.Text)],
       [RNDProgram],
+      [],
+    ),
+  'admin_create_team' : IDL.Func([EntityId, IDL.Text], [Team], []),
+  'admin_create_tenant' : IDL.Func(
+      [IDL.Text, IDL.Opt(IDL.Text), IDL.Text, IDL.Nat],
+      [Tenant],
       [],
     ),
   'admin_list_activities' : IDL.Func(
@@ -231,11 +464,22 @@ export const idlService = IDL.Service({
       [IDL.Vec(RDActivity)],
       ['query'],
     ),
+  'admin_list_csv_imports' : IDL.Func(
+      [IDL.Opt(IDL.Text)],
+      [IDL.Vec(CSVImportHistory)],
+      ['query'],
+    ),
   'admin_list_enrollments' : IDL.Func(
       [IDL.Opt(EnrollmentStatus)],
       [IDL.Vec(Enrollment)],
       ['query'],
     ),
+  'admin_list_insights' : IDL.Func(
+      [IDL.Opt(IDL.Text)],
+      [IDL.Vec(PatternInsight)],
+      ['query'],
+    ),
+  'admin_list_tenants' : IDL.Func([], [IDL.Vec(Tenant)], ['query']),
   'admin_list_users' : IDL.Func([], [IDL.Vec(UserProfile)], ['query']),
   'admin_review_activity' : IDL.Func(
       [EntityId, ActivityStatus, IDL.Opt(IDL.Text)],
@@ -247,33 +491,80 @@ export const idlService = IDL.Service({
       [Enrollment],
       [],
     ),
+  'admin_run_org_pattern_analysis' : IDL.Func(
+      [IDL.Text],
+      [IDL.Vec(PatternInsight)],
+      [],
+    ),
+  'admin_set_llm_config' : IDL.Func([IDL.Text, IDL.Text], [], []),
   'admin_set_user_role' : IDL.Func([UserId, Role], [UserProfile], []),
+  'admin_update_tenant_theme' : IDL.Func(
+      [EntityId, ColorPalette, IDL.Opt(IDL.Text)],
+      [Tenant],
+      [],
+    ),
+  'analyze_activity' : IDL.Func([EntityId], [LLMAnalysisResult], []),
   'complete_retro_session' : IDL.Func([EntityId], [RetroSession], []),
+  'confirm_csv_import' : IDL.Func(
+      [IDL.Text, IDL.Opt(EntityId)],
+      [CSVImportHistory],
+      [],
+    ),
   'create_activity' : IDL.Func(
       [CreateActivityInput],
       [CreateActivityResult],
       [],
     ),
   'create_experiment' : IDL.Func([CreateExperimentInput], [Experiment], []),
+  'deregister_xr_session' : IDL.Func([IDL.Text], [IDL.Bool], []),
   'enroll_in_program' : IDL.Func([EntityId], [Enrollment], []),
+  'export_import_errors' : IDL.Func([EntityId], [IDL.Text], ['query']),
   'export_report_csv' : IDL.Func([EntityId], [IDL.Text], ['query']),
+  'generate_form_6765' : IDL.Func([IDL.Text, IDL.Text], [Form6765Data], []),
   'generate_global_report' : IDL.Func([IDL.Text, IDL.Text], [Report], []),
   'generate_user_report' : IDL.Func([UserId, IDL.Text, IDL.Text], [Report], []),
+  'get_active_xr_sessions' : IDL.Func([], [IDL.Vec(XRSession)], ['query']),
   'get_audit_trail' : IDL.Func(
       [EntityId, IDL.Nat],
       [IDL.Vec(AuditEntry)],
       ['query'],
     ),
+  'get_dept_qre_report' : IDL.Func([EntityId], [DeptQREReport], ['query']),
+  'get_form_6765' : IDL.Func([EntityId], [IDL.Opt(Form6765Data)], ['query']),
   'get_global_stats' : IDL.Func([], [GlobalStats], ['query']),
+  'get_llm_config' : IDL.Func(
+      [],
+      [IDL.Record({ 'is_configured' : IDL.Bool, 'endpoint_url' : IDL.Text })],
+      ['query'],
+    ),
   'get_my_profile' : IDL.Func([], [UserProfile], ['query']),
+  'get_tenant' : IDL.Func([EntityId], [IDL.Opt(Tenant)], ['query']),
+  'join_org' : IDL.Func(
+      [EntityId, IDL.Opt(EntityId), IDL.Opt(EntityId)],
+      [OrgMember],
+      [],
+    ),
   'list_my_activities' : IDL.Func(
       [IDL.Opt(ActivityStatus), IDL.Opt(EntityId)],
       [IDL.Vec(RDActivity)],
       ['query'],
     ),
+  'list_my_csv_imports' : IDL.Func([], [IDL.Vec(CSVImportHistory)], ['query']),
   'list_my_experiments' : IDL.Func([], [IDL.Vec(Experiment)], ['query']),
+  'list_my_forms' : IDL.Func([], [IDL.Vec(Form6765Data)], ['query']),
+  'list_my_insights' : IDL.Func([], [IDL.Vec(PatternInsight)], ['query']),
+  'list_my_org_membership' : IDL.Func([], [IDL.Vec(OrgMember)], ['query']),
+  'list_org_members' : IDL.Func([EntityId], [IDL.Vec(OrgMember)], ['query']),
   'list_programs' : IDL.Func([], [IDL.Vec(RNDProgram)], ['query']),
   'list_retro_sessions' : IDL.Func([], [IDL.Vec(RetroSession)], ['query']),
+  'mark_form_ready' : IDL.Func([EntityId], [Form6765Data], []),
+  'preview_csv_import' : IDL.Func(
+      [IDL.Text, IDL.Text, CSVColumnMapping],
+      [CSVImportPreview],
+      [],
+    ),
+  'register_xr_session' : IDL.Func([IDL.Text], [IDL.Text], []),
+  'run_pattern_analysis' : IDL.Func([], [IDL.Vec(PatternInsight)], []),
   'start_retro_session' : IDL.Func(
       [CreateRetroSessionInput],
       [RetroSession],
@@ -285,6 +576,7 @@ export const idlService = IDL.Service({
       [],
     ),
   'upsert_profile' : IDL.Func([IDL.Opt(IDL.Text)], [UserProfile], []),
+  'xr_heartbeat' : IDL.Func([IDL.Text], [IDL.Bool], []),
 });
 
 export const idlInitArgs = [];
@@ -331,24 +623,36 @@ export const idlFactory = ({ IDL }) => {
   });
   const RDActivity = IDL.Record({
     'id' : EntityId,
+    'department_id' : IDL.Opt(EntityId),
     'status' : ActivityStatus,
     'activity_type' : ActivityType,
     'user_principal' : UserId,
     'title' : IDL.Text,
     'updated_at' : Timestamp,
+    'supplies' : IDL.Opt(IDL.Float64),
     'content_hash' : IDL.Text,
     'tags' : IDL.Vec(IDL.Text),
     'program_id' : IDL.Opt(EntityId),
+    'team_id' : IDL.Opt(EntityId),
     'description' : IDL.Text,
+    'contractors' : IDL.Opt(IDL.Float64),
     'end_date' : IDL.Opt(IDL.Text),
     'eligibility_label' : EligibilityLabel,
     'created_at' : Timestamp,
+    'ai_call_timestamp' : IDL.Opt(Timestamp),
     'eligibility_score' : IDL.Float64,
+    'ai_risk_flags' : IDL.Vec(
+      IDL.Record({ 'description' : IDL.Text, 'severity' : IDL.Text })
+    ),
     'quantum_adjusted_score' : IDL.Float64,
     'start_date' : IDL.Text,
+    'ai_reasoning' : IDL.Opt(IDL.Text),
     'admin_notes' : IDL.Opt(IDL.Text),
     'agent_reasoning' : IDL.Text,
+    'wages' : IDL.Opt(IDL.Float64),
     'hours_spent' : IDL.Float64,
+    'ai_suggestions' : IDL.Vec(IDL.Text),
+    'ai_model_version' : IDL.Opt(IDL.Text),
     'four_part_test_result' : FourPartTestResult,
   });
   const RetroSession = IDL.Record({
@@ -362,6 +666,33 @@ export const idlFactory = ({ IDL }) => {
     'candidate_activities' : IDL.Vec(RDActivity),
     'time_range_start' : IDL.Text,
   });
+  const QREBreakdown = IDL.Record({
+    'supplies' : IDL.Float64,
+    'contractors' : IDL.Float64,
+    'total_qre' : IDL.Float64,
+    'wages' : IDL.Float64,
+  });
+  const CreditComputation = IDL.Record({
+    'computed_credit' : IDL.Float64,
+    'fixed_base_percentage' : IDL.Float64,
+    'gross_receipts' : IDL.Float64,
+    'qre_breakdown' : QREBreakdown,
+    'base_amount' : IDL.Float64,
+  });
+  const Department = IDL.Record({
+    'id' : IDL.Text,
+    'updated_at' : IDL.Nat64,
+    'name' : IDL.Text,
+    'org_id' : IDL.Text,
+    'created_at' : IDL.Nat64,
+  });
+  const Organization = IDL.Record({
+    'id' : IDL.Text,
+    'updated_at' : IDL.Nat64,
+    'name' : IDL.Text,
+    'created_at' : IDL.Nat64,
+    'tenant_id' : IDL.Opt(IDL.Text),
+  });
   const ProgramStatus = IDL.Variant({
     'active' : IDL.Null,
     'inactive' : IDL.Null,
@@ -374,6 +705,65 @@ export const idlFactory = ({ IDL }) => {
     'description' : IDL.Text,
     'created_at' : Timestamp,
     'irc_section' : IDL.Text,
+  });
+  const Team = IDL.Record({
+    'id' : IDL.Text,
+    'updated_at' : IDL.Nat64,
+    'name' : IDL.Text,
+    'created_at' : IDL.Nat64,
+    'dept_id' : IDL.Text,
+  });
+  const BillingMetadata = IDL.Record({
+    'plan' : IDL.Text,
+    'billing_email' : IDL.Opt(IDL.Text),
+    'seats' : IDL.Nat,
+  });
+  const ColorPalette = IDL.Record({
+    'borderline' : IDL.Text,
+    'ineligible' : IDL.Text,
+    'primary' : IDL.Text,
+    'eligible' : IDL.Text,
+  });
+  const Tenant = IDL.Record({
+    'id' : IDL.Text,
+    'updated_at' : IDL.Nat64,
+    'billing_metadata' : BillingMetadata,
+    'domain' : IDL.Opt(IDL.Text),
+    'name' : IDL.Text,
+    'contact_email' : IDL.Opt(IDL.Text),
+    'created_at' : IDL.Nat64,
+    'logo_url' : IDL.Opt(IDL.Text),
+    'color_palette' : ColorPalette,
+  });
+  const CSVImportStatus = IDL.Variant({
+    'completed' : IDL.Null,
+    'error' : IDL.Null,
+    'processing' : IDL.Null,
+    'partial' : IDL.Null,
+  });
+  const CSVRowStatus = IDL.Variant({
+    'warning' : IDL.Null,
+    'valid' : IDL.Null,
+    'invalid' : IDL.Null,
+  });
+  const CSVRowValidation = IDL.Record({
+    'status' : CSVRowStatus,
+    'reasons' : IDL.Vec(IDL.Text),
+    'row_number' : IDL.Nat,
+    'raw_data' : IDL.Text,
+  });
+  const CSVImportHistory = IDL.Record({
+    'id' : IDL.Text,
+    'error_count' : IDL.Nat,
+    'user_principal' : IDL.Text,
+    'imported_at' : IDL.Nat64,
+    'org_id' : IDL.Opt(IDL.Text),
+    'row_count' : IDL.Nat,
+    'file_name' : IDL.Text,
+    'success_count' : IDL.Nat,
+    'linked_program_id' : IDL.Opt(IDL.Text),
+    'import_status' : CSVImportStatus,
+    'import_errors' : IDL.Vec(CSVRowValidation),
   });
   const EnrollmentStatus = IDL.Variant({
     'pending' : IDL.Null,
@@ -390,13 +780,54 @@ export const idlFactory = ({ IDL }) => {
     'reviewed_by' : IDL.Opt(UserId),
     'review_notes' : IDL.Opt(IDL.Text),
   });
+  const PatternType = IDL.Variant({
+    'credential_gap' : IDL.Null,
+    'hours_trend' : IDL.Null,
+    'high_scrutiny' : IDL.Null,
+    'vague_descriptions' : IDL.Null,
+    'likely_missed' : IDL.Null,
+  });
+  const PatternInsight = IDL.Record({
+    'id' : IDL.Text,
+    'related_activity_ids' : IDL.Vec(IDL.Text),
+    'user_principal' : IDL.Text,
+    'time_window_start' : IDL.Text,
+    'org_id' : IDL.Opt(IDL.Text),
+    'description' : IDL.Text,
+    'pattern_type' : PatternType,
+    'created_at' : IDL.Nat64,
+    'suggested_actions' : IDL.Vec(IDL.Text),
+    'time_window_end' : IDL.Text,
+    'confidence_score' : IDL.Float64,
+  });
   const Role = IDL.Variant({ 'admin' : IDL.Null, 'user' : IDL.Null });
   const UserProfile = IDL.Record({
     'updated_at' : Timestamp,
+    'org_id' : IDL.Opt(IDL.Text),
     'role' : Role,
+    'is_in_house_prep' : IDL.Bool,
     'created_at' : Timestamp,
     'email' : IDL.Opt(IDL.Text),
+    'tenant_id' : IDL.Opt(IDL.Text),
     'principal_id' : UserId,
+  });
+  const RiskSeverity = IDL.Variant({
+    'low' : IDL.Null,
+    'high' : IDL.Null,
+    'medium' : IDL.Null,
+  });
+  const RiskFlag = IDL.Record({
+    'description' : IDL.Text,
+    'severity' : RiskSeverity,
+  });
+  const LLMAnalysisResult = IDL.Record({
+    'is_mock' : IDL.Bool,
+    'ai_call_timestamp' : IDL.Nat64,
+    'ai_risk_flags' : IDL.Vec(RiskFlag),
+    'activity_id' : IDL.Text,
+    'ai_reasoning' : IDL.Text,
+    'ai_suggestions' : IDL.Vec(IDL.Text),
+    'ai_model_version' : IDL.Text,
   });
   const CreateActivityInput = IDL.Record({
     'activity_type' : ActivityType,
@@ -459,6 +890,31 @@ export const idlFactory = ({ IDL }) => {
     'results_summary' : IDL.Text,
     'outcome' : ExperimentOutcome,
   });
+  const Form6765Status = IDL.Variant({
+    'submitted' : IDL.Null,
+    'draft' : IDL.Null,
+    'ready' : IDL.Null,
+  });
+  const Form6765Field = IDL.Record({
+    'value' : IDL.Opt(IDL.Text),
+    'is_required' : IDL.Bool,
+    'field_label' : IDL.Text,
+    'is_auto_populated' : IDL.Bool,
+    'field_id' : IDL.Text,
+  });
+  const Form6765Data = IDL.Record({
+    'id' : IDL.Text,
+    'status' : Form6765Status,
+    'user_principal' : IDL.Text,
+    'period_end' : IDL.Text,
+    'part_one_fields' : IDL.Vec(Form6765Field),
+    'generated_at' : IDL.Nat64,
+    'period_start' : IDL.Text,
+    'part_two_fields' : IDL.Vec(Form6765Field),
+    'narrative' : IDL.Text,
+    'credit_computation' : CreditComputation,
+    'part_three_fields' : IDL.Vec(Form6765Field),
+  });
   const ReportScope = IDL.Variant({ 'user' : IDL.Null, 'global' : IDL.Null });
   const Report = IDL.Record({
     'id' : EntityId,
@@ -474,6 +930,21 @@ export const idlFactory = ({ IDL }) => {
     'estimated_qre_value' : IDL.Float64,
     'breakdown_eligible' : IDL.Nat,
   });
+  const XRDeviceType = IDL.Variant({
+    'other' : IDL.Null,
+    'quest' : IDL.Null,
+    'hololens' : IDL.Null,
+    'webxr' : IDL.Null,
+    'vision_pro' : IDL.Null,
+  });
+  const XRSession = IDL.Record({
+    'id' : IDL.Text,
+    'user_principal' : IDL.Text,
+    'data_scope' : IDL.Vec(IDL.Text),
+    'device_type' : XRDeviceType,
+    'last_heartbeat' : IDL.Nat64,
+    'started_at' : IDL.Nat64,
+  });
   const AuditEntry = IDL.Record({
     'id' : EntityId,
     'action' : IDL.Text,
@@ -481,6 +952,15 @@ export const idlFactory = ({ IDL }) => {
     'actor_principal' : UserId,
     'entity_id' : EntityId,
     'entity_type' : IDL.Text,
+  });
+  const DeptQREReport = IDL.Record({
+    'risk_flag_count' : IDL.Nat,
+    'total_qre_value' : IDL.Float64,
+    'eligible_hours' : IDL.Float64,
+    'activity_count' : IDL.Nat,
+    'dept_id' : IDL.Text,
+    'dept_name' : IDL.Text,
+    'total_hours' : IDL.Float64,
   });
   const GlobalStats = IDL.Record({
     'total_programs' : IDL.Nat,
@@ -490,6 +970,34 @@ export const idlFactory = ({ IDL }) => {
     'submitted_activities' : IDL.Nat,
     'global_qre_value' : IDL.Float64,
   });
+  const OrgMember = IDL.Record({
+    'id' : IDL.Text,
+    'user_principal' : IDL.Text,
+    'org_id' : IDL.Text,
+    'role' : IDL.Text,
+    'team_id' : IDL.Opt(IDL.Text),
+    'dept_id' : IDL.Opt(IDL.Text),
+    'joined_at' : IDL.Nat64,
+  });
+  const CSVColumnMapping = IDL.Record({
+    'hours' : IDL.Text,
+    'supplies' : IDL.Opt(IDL.Text),
+    'date' : IDL.Opt(IDL.Text),
+    'tags' : IDL.Opt(IDL.Text),
+    'program_id' : IDL.Opt(IDL.Text),
+    'description' : IDL.Text,
+    'contractors' : IDL.Opt(IDL.Text),
+    'wages' : IDL.Opt(IDL.Text),
+    'project' : IDL.Opt(IDL.Text),
+  });
+  const CSVImportPreview = IDL.Record({
+    'invalid_rows' : IDL.Nat,
+    'warning_rows' : IDL.Nat,
+    'rows' : IDL.Vec(CSVRowValidation),
+    'import_id' : IDL.Text,
+    'total_rows' : IDL.Nat,
+    'valid_rows' : IDL.Nat,
+  });
   const CreateRetroSessionInput = IDL.Record({
     'time_range_end' : IDL.Text,
     'time_range_start' : IDL.Text,
@@ -497,9 +1005,26 @@ export const idlFactory = ({ IDL }) => {
   
   return IDL.Service({
     'add_retro_message' : IDL.Func([AddRetroMessageInput], [RetroSession], []),
+    'admin_compute_credit' : IDL.Func(
+        [UserId, IDL.Text, IDL.Text],
+        [CreditComputation],
+        [],
+      ),
+    'admin_create_dept' : IDL.Func([EntityId, IDL.Text], [Department], []),
+    'admin_create_org' : IDL.Func(
+        [IDL.Text, IDL.Opt(IDL.Text)],
+        [Organization],
+        [],
+      ),
     'admin_create_program' : IDL.Func(
         [IDL.Text, IDL.Text, IDL.Opt(IDL.Text)],
         [RNDProgram],
+        [],
+      ),
+    'admin_create_team' : IDL.Func([EntityId, IDL.Text], [Team], []),
+    'admin_create_tenant' : IDL.Func(
+        [IDL.Text, IDL.Opt(IDL.Text), IDL.Text, IDL.Nat],
+        [Tenant],
         [],
       ),
     'admin_list_activities' : IDL.Func(
@@ -507,11 +1032,22 @@ export const idlFactory = ({ IDL }) => {
         [IDL.Vec(RDActivity)],
         ['query'],
       ),
+    'admin_list_csv_imports' : IDL.Func(
+        [IDL.Opt(IDL.Text)],
+        [IDL.Vec(CSVImportHistory)],
+        ['query'],
+      ),
     'admin_list_enrollments' : IDL.Func(
         [IDL.Opt(EnrollmentStatus)],
         [IDL.Vec(Enrollment)],
         ['query'],
       ),
+    'admin_list_insights' : IDL.Func(
+        [IDL.Opt(IDL.Text)],
+        [IDL.Vec(PatternInsight)],
+        ['query'],
+      ),
+    'admin_list_tenants' : IDL.Func([], [IDL.Vec(Tenant)], ['query']),
     'admin_list_users' : IDL.Func([], [IDL.Vec(UserProfile)], ['query']),
     'admin_review_activity' : IDL.Func(
         [EntityId, ActivityStatus, IDL.Opt(IDL.Text)],
@@ -523,37 +1059,88 @@ export const idlFactory = ({ IDL }) => {
         [Enrollment],
         [],
       ),
+    'admin_run_org_pattern_analysis' : IDL.Func(
+        [IDL.Text],
+        [IDL.Vec(PatternInsight)],
+        [],
+      ),
+    'admin_set_llm_config' : IDL.Func([IDL.Text, IDL.Text], [], []),
     'admin_set_user_role' : IDL.Func([UserId, Role], [UserProfile], []),
+    'admin_update_tenant_theme' : IDL.Func(
+        [EntityId, ColorPalette, IDL.Opt(IDL.Text)],
+        [Tenant],
+        [],
+      ),
+    'analyze_activity' : IDL.Func([EntityId], [LLMAnalysisResult], []),
     'complete_retro_session' : IDL.Func([EntityId], [RetroSession], []),
+    'confirm_csv_import' : IDL.Func(
+        [IDL.Text, IDL.Opt(EntityId)],
+        [CSVImportHistory],
+        [],
+      ),
     'create_activity' : IDL.Func(
         [CreateActivityInput],
         [CreateActivityResult],
         [],
       ),
     'create_experiment' : IDL.Func([CreateExperimentInput], [Experiment], []),
+    'deregister_xr_session' : IDL.Func([IDL.Text], [IDL.Bool], []),
     'enroll_in_program' : IDL.Func([EntityId], [Enrollment], []),
+    'export_import_errors' : IDL.Func([EntityId], [IDL.Text], ['query']),
     'export_report_csv' : IDL.Func([EntityId], [IDL.Text], ['query']),
+    'generate_form_6765' : IDL.Func([IDL.Text, IDL.Text], [Form6765Data], []),
     'generate_global_report' : IDL.Func([IDL.Text, IDL.Text], [Report], []),
     'generate_user_report' : IDL.Func(
         [UserId, IDL.Text, IDL.Text],
         [Report],
         [],
       ),
+    'get_active_xr_sessions' : IDL.Func([], [IDL.Vec(XRSession)], ['query']),
     'get_audit_trail' : IDL.Func(
         [EntityId, IDL.Nat],
         [IDL.Vec(AuditEntry)],
         ['query'],
       ),
+    'get_dept_qre_report' : IDL.Func([EntityId], [DeptQREReport], ['query']),
+    'get_form_6765' : IDL.Func([EntityId], [IDL.Opt(Form6765Data)], ['query']),
     'get_global_stats' : IDL.Func([], [GlobalStats], ['query']),
+    'get_llm_config' : IDL.Func(
+        [],
+        [IDL.Record({ 'is_configured' : IDL.Bool, 'endpoint_url' : IDL.Text })],
+        ['query'],
+      ),
     'get_my_profile' : IDL.Func([], [UserProfile], ['query']),
+    'get_tenant' : IDL.Func([EntityId], [IDL.Opt(Tenant)], ['query']),
+    'join_org' : IDL.Func(
+        [EntityId, IDL.Opt(EntityId), IDL.Opt(EntityId)],
+        [OrgMember],
+        [],
+      ),
     'list_my_activities' : IDL.Func(
         [IDL.Opt(ActivityStatus), IDL.Opt(EntityId)],
         [IDL.Vec(RDActivity)],
         ['query'],
       ),
+    'list_my_csv_imports' : IDL.Func(
+        [],
+        [IDL.Vec(CSVImportHistory)],
+        ['query'],
+      ),
     'list_my_experiments' : IDL.Func([], [IDL.Vec(Experiment)], ['query']),
+    'list_my_forms' : IDL.Func([], [IDL.Vec(Form6765Data)], ['query']),
+    'list_my_insights' : IDL.Func([], [IDL.Vec(PatternInsight)], ['query']),
+    'list_my_org_membership' : IDL.Func([], [IDL.Vec(OrgMember)], ['query']),
+    'list_org_members' : IDL.Func([EntityId], [IDL.Vec(OrgMember)], ['query']),
     'list_programs' : IDL.Func([], [IDL.Vec(RNDProgram)], ['query']),
     'list_retro_sessions' : IDL.Func([], [IDL.Vec(RetroSession)], ['query']),
+    'mark_form_ready' : IDL.Func([EntityId], [Form6765Data], []),
+    'preview_csv_import' : IDL.Func(
+        [IDL.Text, IDL.Text, CSVColumnMapping],
+        [CSVImportPreview],
+        [],
+      ),
+    'register_xr_session' : IDL.Func([IDL.Text], [IDL.Text], []),
+    'run_pattern_analysis' : IDL.Func([], [IDL.Vec(PatternInsight)], []),
     'start_retro_session' : IDL.Func(
         [CreateRetroSessionInput],
         [RetroSession],
@@ -565,6 +1152,7 @@ export const idlFactory = ({ IDL }) => {
         [],
       ),
     'upsert_profile' : IDL.Func([IDL.Opt(IDL.Text)], [UserProfile], []),
+    'xr_heartbeat' : IDL.Func([IDL.Text], [IDL.Bool], []),
   });
 };
 

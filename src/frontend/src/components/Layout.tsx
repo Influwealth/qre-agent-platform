@@ -4,9 +4,13 @@ import {
   Activity,
   BarChart3,
   BookOpen,
+  Building2,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  Cpu,
+  FileSpreadsheet,
+  FileText,
   FlaskConical,
   LayoutDashboard,
   LogIn,
@@ -54,6 +58,21 @@ const USER_NAV: NavItem[] = [
     icon: <FlaskConical className="w-4 h-4" />,
   },
   { to: "/reports", label: "Reports", icon: <BarChart3 className="w-4 h-4" /> },
+  {
+    to: "/csv-import",
+    label: "CSV Import",
+    icon: <FileSpreadsheet className="w-4 h-4" />,
+  },
+  {
+    to: "/form-6765",
+    label: "Form 6765",
+    icon: <FileText className="w-4 h-4" />,
+  },
+  {
+    to: "/mcp/activities",
+    label: "MCP Dashboard",
+    icon: <Cpu className="w-4 h-4" />,
+  },
 ];
 
 const ADMIN_NAV: NavItem[] = [
@@ -76,6 +95,11 @@ const ADMIN_NAV: NavItem[] = [
     to: "/admin/reports",
     label: "Reports",
     icon: <BarChart3 className="w-4 h-4" />,
+  },
+  {
+    to: "/admin/tenants",
+    label: "Tenants",
+    icon: <Building2 className="w-4 h-4" />,
   },
 ];
 

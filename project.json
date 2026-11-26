@@ -1,28 +1,30 @@
 {
-  "overview": "QRE-Agent Platform v1.0 — Sovereign R&D Tax Credit Tracking System for InfluWealth Consult LLC. Tracks, classifies, and reports R&D activities for IRC §41 tax credit eligibility on the Internet Computer. Features deterministic keyword-based scoring, retroactive capture, admin approval workflows, and compliance-ready export.",
+  "overview": "QRE-Agent Platform v2.0 — production-grade R&D tax credit tracking and IRS Form 6765 automation system with agentic analysis, batch CSV import, LLM-powered reasoning, and white-label multi-tenant architecture on the Internet Computer.",
   "features": [
-    "IRC §41 deterministic classification engine with four-part test scoring",
-    "Retroactive R&D capture with guided chat UI",
-    "Activity logging with quantum-adjusted eligibility scoring",
-    "Admin approval workflow with full classification detail panel",
-    "Experiments tracking linked to activities",
-    "User and global QRE value reports with CSV export",
-    "Internet Identity passwordless authentication",
-    "Role-based dashboards (Contributor and Admin)",
-    "Audit trail for all state mutations",
-    "Stable memory persistence across canister upgrades"
+    "Batch CSV import for bulk retroactive R&D activity capture",
+    "LLM outcall for AI-powered IRC §41 reasoning and risk flags",
+    "Agentic pattern detection across all R&D activities",
+    "IRS Form 6765 automation with narrative generation and PDF export",
+    "White-label tenant model for CPA and tax firm licensing",
+    "Team and department grouping with org-level QRE reports",
+    "XR architecture design with bridge panel stub",
+    "MCP-UI dashboard with 8 working and 3 design-stub components",
+    "Deterministic IRC §41 four-part test scoring engine",
+    "Admin approval workflow with AI-assisted suggestions"
   ],
   "category": "productivity",
   "tags": [
     "r-d-tax-credit",
     "irc-41",
     "qre",
+    "form-6765",
     "internet-computer",
     "icp",
     "motoko",
-    "admin-workflow",
-    "compliance",
-    "influwealth"
+    "llm-outcall",
+    "agentic",
+    "white-label",
+    "mcp-ui"
   ],
-  "last_updated": "2026-05-12T16:20:22.246Z"
+  "last_updated": "2026-05-25T12:45:42.207Z"
 }

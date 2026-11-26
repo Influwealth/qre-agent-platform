@@ -24,6 +24,9 @@ mixin (
           principal_id = caller_id;
           role = #user;
           email = null;
+          tenant_id = null;
+          org_id = null;
+          is_in_house_prep = false;
           created_at = 0;
           updated_at = 0;
         }

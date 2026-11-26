@@ -33,6 +33,19 @@ module {
       status = #submitted;
       admin_notes = null;
       content_hash = "";
+      // v2.0 LLM fields — populated after AI analysis pass
+      ai_reasoning = null;
+      ai_suggestions = [];
+      ai_risk_flags = [];
+      ai_call_timestamp = null;
+      ai_model_version = null;
+      // v2.0 org grouping
+      department_id = null;
+      team_id = null;
+      // v2.0 QRE cost components
+      wages = null;
+      supplies = null;
+      contractors = null;
       created_at = now;
       updated_at = now;
     };

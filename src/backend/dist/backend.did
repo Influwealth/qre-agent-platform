@@ -1,17 +1,68 @@
+type XRSession = 
+ record {
+   data_scope: vec text;
+   device_type: XRDeviceType;
+   id: text;
+   last_heartbeat: nat64;
+   started_at: nat64;
+   user_principal: text;
+ };
+type XRDeviceType = 
+ variant {
+   hololens;
+   other;
+   quest;
+   vision_pro;
+   webxr;
+ };
 type UserProfile = 
  record {
    created_at: Timestamp;
    email: opt text;
+   is_in_house_prep: bool;
+   org_id: opt text;
    principal_id: UserId;
    role: Role;
+   tenant_id: opt text;
    updated_at: Timestamp;
  };
 type UserId = text;
 type Timestamp = nat64;
+type Tenant = 
+ record {
+   billing_metadata: BillingMetadata;
+   color_palette: ColorPalette;
+   contact_email: opt text;
+   created_at: nat64;
+   domain: opt text;
+   id: text;
+   logo_url: opt text;
+   name: text;
+   updated_at: nat64;
+ };
+type Team = 
+ record {
+   created_at: nat64;
+   dept_id: text;
+   id: text;
+   name: text;
+   updated_at: nat64;
+ };
 type Role = 
  variant {
    admin;
    user;
+ };
+type RiskSeverity = 
+ variant {
+   high;
+   low;
+   medium;
+ };
+type RiskFlag = 
+ record {
+   description: text;
+   severity: RiskSeverity;
  };
 type RetroSessionStatus = 
  variant {
@@ -71,8 +122,18 @@ type RDActivity =
    activity_type: ActivityType;
    admin_notes: opt text;
    agent_reasoning: text;
+   ai_call_timestamp: opt Timestamp;
+   ai_model_version: opt text;
+   ai_reasoning: opt text;
+   ai_risk_flags: vec record {
+                        description: text;
+                        severity: text;
+                      };
+   ai_suggestions: vec text;
    content_hash: text;
+   contractors: opt float64;
    created_at: Timestamp;
+   department_id: opt EntityId;
    description: text;
    eligibility_label: EligibilityLabel;
    eligibility_score: float64;
@@ -84,20 +145,80 @@ type RDActivity =
    quantum_adjusted_score: float64;
    start_date: text;
    status: ActivityStatus;
+   supplies: opt float64;
    tags: vec text;
+   team_id: opt EntityId;
    title: text;
    updated_at: Timestamp;
    user_principal: UserId;
+   wages: opt float64;
+ };
+type QREBreakdown = 
+ record {
+   contractors: float64;
+   supplies: float64;
+   total_qre: float64;
+   wages: float64;
  };
 type ProgramStatus = 
  variant {
    active;
    inactive;
  };
+type PatternType = 
+ variant {
+   credential_gap;
+   high_scrutiny;
+   hours_trend;
+   likely_missed;
+   vague_descriptions;
+ };
+type PatternInsight = 
+ record {
+   confidence_score: float64;
+   created_at: nat64;
+   description: text;
+   id: text;
+   org_id: opt text;
+   pattern_type: PatternType;
+   related_activity_ids: vec text;
+   suggested_actions: vec text;
+   time_window_end: text;
+   time_window_start: text;
+   user_principal: text;
+ };
+type Organization = 
+ record {
+   created_at: nat64;
+   id: text;
+   name: text;
+   tenant_id: opt text;
+   updated_at: nat64;
+ };
+type OrgMember = 
+ record {
+   dept_id: opt text;
+   id: text;
+   joined_at: nat64;
+   org_id: text;
+   role: text;
+   team_id: opt text;
+   user_principal: text;
+ };
 type MetricEntry = 
  record {
    name: text;
    value: text;
+ };
+type LLMAnalysisResult = 
+ record {
+   activity_id: text;
+   ai_call_timestamp: nat64;
+   ai_model_version: text;
+   ai_reasoning: text;
+   ai_risk_flags: vec RiskFlag;
+   ai_suggestions: vec text;
+   is_mock: bool;
  };
 type GlobalStats = 
  record {
@@ -115,6 +236,34 @@ type FourPartTestResult =
    permitted_purpose: bool;
    process_of_experimentation: bool;
    technological_in_nature: bool;
+ };
+type Form6765Status = 
+ variant {
+   draft;
+   ready;
+   submitted;
+ };
+type Form6765Field = 
+ record {
+   field_id: text;
+   field_label: text;
+   is_auto_populated: bool;
+   is_required: bool;
+   value: opt text;
+ };
+type Form6765Data = 
+ record {
+   credit_computation: CreditComputation;
+   generated_at: nat64;
+   id: text;
+   narrative: text;
+   part_one_fields: vec Form6765Field;
+   part_three_fields: vec Form6765Field;
+   part_two_fields: vec Form6765Field;
+   period_end: text;
+   period_start: text;
+   status: Form6765Status;
+   user_principal: text;
  };
 type ExperimentOutcome = 
  variant {
@@ -160,6 +309,32 @@ type EligibilityLabel =
    eligible;
    ineligible;
  };
+type DeptQREReport = 
+ record {
+   activity_count: nat;
+   dept_id: text;
+   dept_name: text;
+   eligible_hours: float64;
+   risk_flag_count: nat;
+   total_hours: float64;
+   total_qre_value: float64;
+ };
+type Department = 
+ record {
+   created_at: nat64;
+   id: text;
+   name: text;
+   org_id: text;
+   updated_at: nat64;
+ };
+type CreditComputation = 
+ record {
+   base_amount: float64;
+   computed_credit: float64;
+   fixed_base_percentage: float64;
+   gross_receipts: float64;
+   qre_breakdown: QREBreakdown;
+ };
 type CreateRetroSessionInput = 
  record {
    time_range_end: text;
@@ -197,6 +372,13 @@ type ConversationEntry =
    role: text;
    timestamp: Timestamp;
  };
+type ColorPalette = 
+ record {
+   borderline: text;
+   eligible: text;
+   ineligible: text;
+   primary: text;
+ };
 type ClassificationResult = 
  record {
    admin_suggestion: AdminSuggestion;
@@ -206,6 +388,67 @@ type ClassificationResult =
    four_part_test: FourPartTestResult;
    quantum_adjusted_score: float64;
    suggested_tags: vec text;
+ };
+type CSVRowValidation = 
+ record {
+   raw_data: text;
+   reasons: vec text;
+   row_number: nat;
+   status: CSVRowStatus;
+ };
+type CSVRowStatus = 
+ variant {
+   invalid;
+   valid;
+   warning;
+ };
+type CSVImportStatus = 
+ variant {
+   completed;
+   error;
+   partial;
+   processing;
+ };
+type CSVImportPreview = 
+ record {
+   import_id: text;
+   invalid_rows: nat;
+   rows: vec CSVRowValidation;
+   total_rows: nat;
+   valid_rows: nat;
+   warning_rows: nat;
+ };
+type CSVImportHistory = 
+ record {
+   error_count: nat;
+   file_name: text;
+   id: text;
+   import_errors: vec CSVRowValidation;
+   import_status: CSVImportStatus;
+   imported_at: nat64;
+   linked_program_id: opt text;
+   org_id: opt text;
+   row_count: nat;
+   success_count: nat;
+   user_principal: text;
+ };
+type CSVColumnMapping = 
+ record {
+   contractors: opt text;
+   date: opt text;
+   description: text;
+   hours: text;
+   program_id: opt text;
+   project: opt text;
+   supplies: opt text;
+   tags: opt text;
+   wages: opt text;
+ };
+type BillingMetadata = 
+ record {
+   billing_email: opt text;
+   plan: text;
+   seats: nat;
  };
 type AuditEntry = 
  record {
@@ -242,39 +485,82 @@ type ActivityStatus =
  };
 service : {
   add_retro_message: (input: AddRetroMessageInput) -> (RetroSession);
+  admin_compute_credit: (user_principal: UserId, period_start: text,
+   period_end: text) -> (CreditComputation);
+  admin_create_dept: (org_id: EntityId, name: text) -> (Department);
+  admin_create_org: (name: text, tenant_id: opt text) -> (Organization);
   admin_create_program: (name: text, description: text, irc_section:
    opt text) -> (RNDProgram);
+  admin_create_team: (dept_id: EntityId, name: text) -> (Team);
+  admin_create_tenant: (name: text, contact_email: opt text, plan: text,
+   seats: nat) -> (Tenant);
   admin_list_activities: (user_principal_filter: opt UserId, status_filter:
    opt ActivityStatus, program_id_filter: opt EntityId) ->
    (vec RDActivity) query;
+  admin_list_csv_imports: (org_id: opt text) -> (vec CSVImportHistory) query;
   admin_list_enrollments: (status_filter: opt EnrollmentStatus) ->
    (vec Enrollment) query;
+  admin_list_insights: (org_id: opt text) -> (vec PatternInsight) query;
+  admin_list_tenants: () -> (vec Tenant) query;
   admin_list_users: () -> (vec UserProfile) query;
   admin_review_activity: (id: EntityId, decision: ActivityStatus, notes:
    opt text) -> (RDActivity);
   admin_review_enrollment: (id: EntityId, decision: EnrollmentStatus, notes:
    opt text) -> (Enrollment);
+  admin_run_org_pattern_analysis: (org_id: text) -> (vec PatternInsight);
+  admin_set_llm_config: (endpoint_url: text, api_key: text) -> ();
   admin_set_user_role: (target_principal: UserId, role: Role) ->
    (UserProfile);
+  admin_update_tenant_theme: (tenant_id: EntityId, palette: ColorPalette,
+   logo_url: opt text) -> (Tenant);
+  analyze_activity: (activity_id: EntityId) -> (LLMAnalysisResult);
   complete_retro_session: (session_id: EntityId) -> (RetroSession);
+  confirm_csv_import: (import_id: text, linked_program_id: opt EntityId) ->
+   (CSVImportHistory);
   create_activity: (input: CreateActivityInput) -> (CreateActivityResult);
   create_experiment: (input: CreateExperimentInput) -> (Experiment);
+  deregister_xr_session: (session_id: text) -> (bool);
   enroll_in_program: (program_id: EntityId) -> (Enrollment);
+  export_import_errors: (import_id: EntityId) -> (text) query;
   export_report_csv: (report_id: EntityId) -> (text) query;
+  generate_form_6765: (period_start: text, period_end: text) ->
+   (Form6765Data);
   generate_global_report: (period_start: text, period_end: text) -> (Report);
   generate_user_report: (user_principal: UserId, period_start: text,
    period_end: text) -> (Report);
+  get_active_xr_sessions: () -> (vec XRSession) query;
   get_audit_trail: (entity_id: EntityId, limit: nat) ->
    (vec AuditEntry) query;
+  get_dept_qre_report: (dept_id: EntityId) -> (DeptQREReport) query;
+  get_form_6765: (form_id: EntityId) -> (opt Form6765Data) query;
   get_global_stats: () -> (GlobalStats) query;
+  get_llm_config: () ->
+   (record {
+      endpoint_url: text;
+      is_configured: bool;
+    }) query;
   get_my_profile: () -> (UserProfile) query;
+  get_tenant: (tenant_id: EntityId) -> (opt Tenant) query;
+  join_org: (org_id: EntityId, dept_id: opt EntityId, team_id:
+   opt EntityId) -> (OrgMember);
   list_my_activities: (status_filter: opt ActivityStatus, program_id_filter:
    opt EntityId) -> (vec RDActivity) query;
+  list_my_csv_imports: () -> (vec CSVImportHistory) query;
   list_my_experiments: () -> (vec Experiment) query;
+  list_my_forms: () -> (vec Form6765Data) query;
+  list_my_insights: () -> (vec PatternInsight) query;
+  list_my_org_membership: () -> (vec OrgMember) query;
+  list_org_members: (org_id: EntityId) -> (vec OrgMember) query;
   list_programs: () -> (vec RNDProgram) query;
   list_retro_sessions: () -> (vec RetroSession) query;
+  mark_form_ready: (form_id: EntityId) -> (Form6765Data);
+  preview_csv_import: (file_name: text, raw_csv: text, mapping:
+   CSVColumnMapping) -> (CSVImportPreview);
+  register_xr_session: (device_type_str: text) -> (text);
+  run_pattern_analysis: () -> (vec PatternInsight);
   start_retro_session: (input: CreateRetroSessionInput) -> (RetroSession);
   update_experiment: (id: EntityId, input: CreateExperimentInput) ->
    (Experiment);
   upsert_profile: (email: opt text) -> (UserProfile);
+  xr_heartbeat: (session_id: text) -> (bool);
 }

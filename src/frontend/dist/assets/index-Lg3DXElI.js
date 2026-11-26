@@ -1,3 +1,4 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/CSVImportPage-CLLnG16E.js","assets/upload-BLMXWr5S.js","assets/Form6765Page-Ds9E3MOD.js","assets/use-form-6765-DDbQIjZg.js","assets/TenantAdminPage-C-aWQ5dG.js","assets/info-C8T7Gqmc.js","assets/ActivityDetailPanelPage-CaTx4c8n.js","assets/RiskFlagBadge-Pfmk8io1.js","assets/IRSReasoningPage-DUXwofmj.js","assets/NarrativePreviewPage-C0MD1C-L.js","assets/Form6765PreviewPage-8wCVkjT7.js","assets/RiskFlagListPage-BbsliGhY.js","assets/TenantThemeProviderPage-CRFNNa2z.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -16615,7 +16616,7 @@ function popHostContext(fiber) {
   contextFiberStackCursor.current === fiber && (pop(contextStackCursor), pop(contextFiberStackCursor));
   hostTransitionProviderCursor.current === fiber && (pop(hostTransitionProviderCursor), HostTransitionContext._currentValue = sharedNotPendingObject);
 }
-var hasOwnProperty$b = Object.prototype.hasOwnProperty, scheduleCallback$3 = Scheduler.unstable_scheduleCallback, cancelCallback$1 = Scheduler.unstable_cancelCallback, shouldYield = Scheduler.unstable_shouldYield, requestPaint = Scheduler.unstable_requestPaint, now$2 = Scheduler.unstable_now, getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel, ImmediatePriority = Scheduler.unstable_ImmediatePriority, UserBlockingPriority = Scheduler.unstable_UserBlockingPriority, NormalPriority$1 = Scheduler.unstable_NormalPriority, LowPriority = Scheduler.unstable_LowPriority, IdlePriority = Scheduler.unstable_IdlePriority, log$1 = Scheduler.log, unstable_setDisableYieldValue = Scheduler.unstable_setDisableYieldValue, rendererID = null, injectedHook = null;
+var hasOwnProperty$b = Object.prototype.hasOwnProperty, scheduleCallback$3 = Scheduler.unstable_scheduleCallback, cancelCallback$1 = Scheduler.unstable_cancelCallback, shouldYield = Scheduler.unstable_shouldYield, requestPaint = Scheduler.unstable_requestPaint, now$3 = Scheduler.unstable_now, getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel, ImmediatePriority = Scheduler.unstable_ImmediatePriority, UserBlockingPriority = Scheduler.unstable_UserBlockingPriority, NormalPriority$1 = Scheduler.unstable_NormalPriority, LowPriority = Scheduler.unstable_LowPriority, IdlePriority = Scheduler.unstable_IdlePriority, log$1 = Scheduler.log, unstable_setDisableYieldValue = Scheduler.unstable_setDisableYieldValue, rendererID = null, injectedHook = null;
 function setIsStrictModeForDevtools(newIsStrictMode) {
   "function" === typeof log$1 && unstable_setDisableYieldValue(newIsStrictMode);
   if (injectedHook && "function" === typeof injectedHook.setStrictMode)
@@ -22106,7 +22107,7 @@ function completeWork(current, workInProgress2, renderLanes2) {
               }
               current = current.sibling;
             }
-          null !== type.tail && now$2() > workInProgressRootRenderTargetTime && (workInProgress2.flags |= 128, newProps = true, cutOffTailIfNeeded(type, false), workInProgress2.lanes = 4194304);
+          null !== type.tail && now$3() > workInProgressRootRenderTargetTime && (workInProgress2.flags |= 128, newProps = true, cutOffTailIfNeeded(type, false), workInProgress2.lanes = 4194304);
         }
       else {
         if (!newProps)
@@ -22114,11 +22115,11 @@ function completeWork(current, workInProgress2, renderLanes2) {
             if (workInProgress2.flags |= 128, newProps = true, current = current.updateQueue, workInProgress2.updateQueue = current, scheduleRetryEffect(workInProgress2, current), cutOffTailIfNeeded(type, true), null === type.tail && "hidden" === type.tailMode && !cache$127.alternate && !isHydrating)
               return bubbleProperties(workInProgress2), null;
           } else
-            2 * now$2() - type.renderingStartTime > workInProgressRootRenderTargetTime && 536870912 !== renderLanes2 && (workInProgress2.flags |= 128, newProps = true, cutOffTailIfNeeded(type, false), workInProgress2.lanes = 4194304);
+            2 * now$3() - type.renderingStartTime > workInProgressRootRenderTargetTime && 536870912 !== renderLanes2 && (workInProgress2.flags |= 128, newProps = true, cutOffTailIfNeeded(type, false), workInProgress2.lanes = 4194304);
         type.isBackwards ? (cache$127.sibling = workInProgress2.child, workInProgress2.child = cache$127) : (current = type.last, null !== current ? current.sibling = cache$127 : workInProgress2.child = cache$127, type.last = cache$127);
       }
       if (null !== type.tail)
-        return workInProgress2 = type.tail, type.rendering = workInProgress2, type.tail = workInProgress2.sibling, type.renderingStartTime = now$2(), workInProgress2.sibling = null, current = suspenseStackCursor.current, push(suspenseStackCursor, newProps ? current & 1 | 2 : current & 1), workInProgress2;
+        return workInProgress2 = type.tail, type.rendering = workInProgress2, type.tail = workInProgress2.sibling, type.renderingStartTime = now$3(), workInProgress2.sibling = null, current = suspenseStackCursor.current, push(suspenseStackCursor, newProps ? current & 1 | 2 : current & 1), workInProgress2;
       bubbleProperties(workInProgress2);
       return null;
     case 22:
@@ -23031,7 +23032,7 @@ function commitMutationEffectsOnFiber(finishedWork, root2) {
     case 13:
       recursivelyTraverseMutationEffects(root2, finishedWork);
       commitReconciliationEffects(finishedWork);
-      finishedWork.child.flags & 8192 && null !== finishedWork.memoizedState !== (null !== current && null !== current.memoizedState) && (globalMostRecentFallbackTime = now$2());
+      finishedWork.child.flags & 8192 && null !== finishedWork.memoizedState !== (null !== current && null !== current.memoizedState) && (globalMostRecentFallbackTime = now$3());
       flags & 4 && (flags = finishedWork.updateQueue, null !== flags && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, flags)));
       break;
     case 22:
@@ -23781,7 +23782,7 @@ function performWorkOnRoot(root$jscomp$0, lanes, forceSync) {
           default:
             throw Error(formatProdErrorMessage(329));
         }
-        if ((lanes & 62914560) === lanes && (exitStatus = globalMostRecentFallbackTime + 300 - now$2(), 10 < exitStatus)) {
+        if ((lanes & 62914560) === lanes && (exitStatus = globalMostRecentFallbackTime + 300 - now$3(), 10 < exitStatus)) {
           markRootSuspended(
             shouldTimeSlice,
             lanes,
@@ -24044,7 +24045,7 @@ function renderRootConcurrent(root2, lanes) {
   var prevExecutionContext = executionContext;
   executionContext |= 2;
   var prevDispatcher = pushDispatcher(), prevAsyncDispatcher = pushAsyncDispatcher();
-  workInProgressRoot !== root2 || workInProgressRootRenderLanes !== lanes ? (workInProgressTransitions = null, workInProgressRootRenderTargetTime = now$2() + 500, prepareFreshStack(root2, lanes)) : workInProgressRootIsPrerendering = checkIfRootIsPrerendering(
+  workInProgressRoot !== root2 || workInProgressRootRenderLanes !== lanes ? (workInProgressTransitions = null, workInProgressRootRenderTargetTime = now$3() + 500, prepareFreshStack(root2, lanes)) : workInProgressRootIsPrerendering = checkIfRootIsPrerendering(
     root2,
     lanes
   );
@@ -24545,7 +24546,7 @@ function pingSuspendedRoot(root2, wakeable, pingedLanes) {
   null !== pingCache && pingCache.delete(wakeable);
   root2.pingedLanes |= root2.suspendedLanes & pingedLanes;
   root2.warmLanes &= ~pingedLanes;
-  workInProgressRoot === root2 && (workInProgressRootRenderLanes & pingedLanes) === pingedLanes && (4 === workInProgressRootExitStatus || 3 === workInProgressRootExitStatus && (workInProgressRootRenderLanes & 62914560) === workInProgressRootRenderLanes && 300 > now$2() - globalMostRecentFallbackTime ? 0 === (executionContext & 2) && prepareFreshStack(root2, 0) : workInProgressRootPingedLanes |= pingedLanes, workInProgressSuspendedRetryLanes === workInProgressRootRenderLanes && (workInProgressSuspendedRetryLanes = 0));
+  workInProgressRoot === root2 && (workInProgressRootRenderLanes & pingedLanes) === pingedLanes && (4 === workInProgressRootExitStatus || 3 === workInProgressRootExitStatus && (workInProgressRootRenderLanes & 62914560) === workInProgressRootRenderLanes && 300 > now$3() - globalMostRecentFallbackTime ? 0 === (executionContext & 2) && prepareFreshStack(root2, 0) : workInProgressRootPingedLanes |= pingedLanes, workInProgressSuspendedRetryLanes === workInProgressRootRenderLanes && (workInProgressSuspendedRetryLanes = 0));
   ensureRootIsScheduled(root2);
 }
 function retryTimedOutBoundary(boundaryFiber, retryLane) {
@@ -24622,7 +24623,7 @@ function processRootScheduleInMicrotask() {
   mightHavePendingSyncWork = didScheduleMicrotask = false;
   var syncTransitionLanes = 0;
   0 !== currentEventTransitionLane && (shouldAttemptEagerTransition() && (syncTransitionLanes = currentEventTransitionLane), currentEventTransitionLane = 0);
-  for (var currentTime = now$2(), prev = null, root2 = firstScheduledRoot; null !== root2; ) {
+  for (var currentTime = now$3(), prev = null, root2 = firstScheduledRoot; null !== root2; ) {
     var next = root2.next, nextLanes = scheduleTaskForRootDuringMicrotask(root2, currentTime);
     if (0 === nextLanes)
       root2.next = null, null === prev ? firstScheduledRoot = next : prev.next = next, null === next && (lastScheduledRoot = prev);
@@ -24694,7 +24695,7 @@ function performWorkOnRootViaSchedulerTask(root2, didTimeout) {
   );
   if (0 === workInProgressRootRenderLanes$jscomp$0) return null;
   performWorkOnRoot(root2, workInProgressRootRenderLanes$jscomp$0, didTimeout);
-  scheduleTaskForRootDuringMicrotask(root2, now$2());
+  scheduleTaskForRootDuringMicrotask(root2, now$3());
   return null != root2.callbackNode && root2.callbackNode === originalCallbackNode ? performWorkOnRootViaSchedulerTask.bind(null, root2) : null;
 }
 function performSyncWorkOnRoot(root2, lanes) {
@@ -26937,7 +26938,7 @@ function dispatchEvent(domEventName, eventSystemFlags, targetContainer, nativeEv
                     lanes &= ~lane;
                   }
                   ensureRootIsScheduled(fiber);
-                  0 === (executionContext & 6) && (workInProgressRootRenderTargetTime = now$2() + 500, flushSyncWorkAcrossRoots_impl(0));
+                  0 === (executionContext & 6) && (workInProgressRootRenderTargetTime = now$3() + 500, flushSyncWorkAcrossRoots_impl(0));
                 }
               }
               break;
@@ -27452,6 +27453,70 @@ function checkDCE() {
 }
 var clientExports = client.exports;
 const ReactDOM = /* @__PURE__ */ getDefaultExportFromCjs(clientExports);
+const scriptRel = "modulepreload";
+const assetsURL = function(dep) {
+  return "/" + dep;
+};
+const seen = {};
+const __vitePreload = function preload2(baseModule, deps, importerUrl) {
+  let promise = Promise.resolve();
+  if (deps && deps.length > 0) {
+    document.getElementsByTagName("link");
+    const cspNonceMeta = document.querySelector(
+      "meta[property=csp-nonce]"
+    );
+    const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
+    promise = Promise.allSettled(
+      deps.map((dep) => {
+        dep = assetsURL(dep);
+        if (dep in seen) return;
+        seen[dep] = true;
+        const isCss = dep.endsWith(".css");
+        const cssSelector = isCss ? '[rel="stylesheet"]' : "";
+        if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) {
+          return;
+        }
+        const link = document.createElement("link");
+        link.rel = isCss ? "stylesheet" : scriptRel;
+        if (!isCss) {
+          link.as = "script";
+        }
+        link.crossOrigin = "";
+        link.href = dep;
+        if (cspNonce) {
+          link.setAttribute("nonce", cspNonce);
+        }
+        document.head.appendChild(link);
+        if (isCss) {
+          return new Promise((res, rej) => {
+            link.addEventListener("load", res);
+            link.addEventListener(
+              "error",
+              () => rej(new Error(`Unable to preload CSS for ${dep}`))
+            );
+          });
+        }
+      })
+    );
+  }
+  function handlePreloadError(err) {
+    const e3 = new Event("vite:preloadError", {
+      cancelable: true
+    });
+    e3.payload = err;
+    window.dispatchEvent(e3);
+    if (!e3.defaultPrevented) {
+      throw err;
+    }
+  }
+  return promise.then((res) => {
+    for (const item of res || []) {
+      if (item.status !== "rejected") continue;
+      handlePreloadError(item.reason);
+    }
+    return baseModule().catch(handlePreloadError);
+  });
+};
 var prefix = "Invariant failed";
 function invariant(condition, message) {
   if (condition) {
@@ -29548,12 +29613,12 @@ const executeBeforeLoad = (inner, matchId, index2, route) => {
   }
   match._nonReactive.beforeLoadPromise = createControlledPromise();
   const { search, params, cause } = match;
-  const preload2 = resolvePreload(inner, matchId);
+  const preload3 = resolvePreload(inner, matchId);
   const beforeLoadFnContext = {
     search,
     abortController,
     params,
-    preload: preload2,
+    preload: preload3,
     context,
     location: inner.location,
     navigate: (opts) => inner.router.navigate({
@@ -29561,7 +29626,7 @@ const executeBeforeLoad = (inner, matchId, index2, route) => {
       _fromLocation: inner.location
     }),
     buildLocation: inner.router.buildLocation,
-    cause: preload2 ? "preload" : cause,
+    cause: preload3 ? "preload" : cause,
     matches: inner.matches
   };
   const updateContext = (beforeLoadContext2) => {
@@ -29660,11 +29725,11 @@ const executeHead = (inner, matchId, route) => {
 const getLoaderContext = (inner, matchId, index2, route) => {
   const parentMatchPromise = inner.matchPromises[index2 - 1];
   const { params, loaderDeps, abortController, context, cause } = inner.router.getMatch(matchId);
-  const preload2 = resolvePreload(inner, matchId);
+  const preload3 = resolvePreload(inner, matchId);
   return {
     params,
     deps: loaderDeps,
-    preload: !!preload2,
+    preload: !!preload3,
     parentMatchPromise,
     abortController,
     context,
@@ -29673,7 +29738,7 @@ const getLoaderContext = (inner, matchId, index2, route) => {
       ...opts,
       _fromLocation: inner.location
     }),
-    cause: preload2 ? "preload" : cause,
+    cause: preload3 ? "preload" : cause,
     route
   };
 };
@@ -29797,11 +29862,11 @@ const loadRouteMatch = async (inner, index2) => {
       }
     } else {
       const age = Date.now() - prevMatch.updatedAt;
-      const preload2 = resolvePreload(inner, matchId);
-      const staleAge = preload2 ? route.options.preloadStaleTime ?? inner.router.options.defaultPreloadStaleTime ?? 3e4 : route.options.staleTime ?? inner.router.options.defaultStaleTime ?? 0;
+      const preload3 = resolvePreload(inner, matchId);
+      const staleAge = preload3 ? route.options.preloadStaleTime ?? inner.router.options.defaultPreloadStaleTime ?? 3e4 : route.options.staleTime ?? inner.router.options.defaultStaleTime ?? 0;
       const shouldReloadOption = route.options.shouldReload;
       const shouldReload = typeof shouldReloadOption === "function" ? shouldReloadOption(getLoaderContext(inner, matchId, index2, route)) : shouldReloadOption;
-      const nextPreload = !!preload2 && !inner.router.state.matches.some((d2) => d2.id === matchId);
+      const nextPreload = !!preload3 && !inner.router.state.matches.some((d2) => d2.id === matchId);
       const match2 = inner.router.getMatch(matchId);
       match2._nonReactive.loaderPromise = createControlledPromise();
       if (nextPreload !== match2.preload) {
@@ -29812,7 +29877,7 @@ const loadRouteMatch = async (inner, index2) => {
       }
       const { status, invalid } = match2;
       loaderShouldRunAsync = status === "success" && (invalid || (shouldReload ?? age > staleAge));
-      if (preload2 && route.options.preload === false) ;
+      if (preload3 && route.options.preload === false) ;
       else if (loaderShouldRunAsync && !inner.sync) {
         loaderIsRunningAsync = true;
         (async () => {
@@ -29913,8 +29978,8 @@ async function loadRouteChunk(route) {
       var _a3;
       const preloads = [];
       for (const type of componentTypes) {
-        const preload2 = (_a3 = route.options[type]) == null ? void 0 : _a3.preload;
-        if (preload2) preloads.push(preload2());
+        const preload3 = (_a3 = route.options[type]) == null ? void 0 : _a3.preload;
+        if (preload3) preloads.push(preload3());
       }
       if (preloads.length)
         return Promise.all(preloads).then(() => {
@@ -31793,7 +31858,7 @@ function useLinkProps(options, forwardedRef) {
     [router2, _options2]
   );
   const isExternal = type === "external";
-  const preload2 = options.reloadDocument || isExternal ? false : userPreload ?? router2.options.defaultPreload;
+  const preload3 = options.reloadDocument || isExternal ? false : userPreload ?? router2.options.defaultPreload;
   const preloadDelay = userPreloadDelay ?? router2.options.defaultPreloadDelay ?? 0;
   const isActive = useRouterState({
     select: (s2) => {
@@ -31854,17 +31919,17 @@ function useLinkProps(options, forwardedRef) {
     innerRef,
     preloadViewportIoCallback,
     intersectionObserverOptions,
-    { disabled: !!disabled || !(preload2 === "viewport") }
+    { disabled: !!disabled || !(preload3 === "viewport") }
   );
   reactExports.useEffect(() => {
     if (hasRenderFetched.current) {
       return;
     }
-    if (!disabled && preload2 === "render") {
+    if (!disabled && preload3 === "render") {
       doPreload();
       hasRenderFetched.current = true;
     }
-  }, [disabled, doPreload, preload2]);
+  }, [disabled, doPreload, preload3]);
   const handleClick = (e3) => {
     const elementTarget = e3.currentTarget.target;
     const effectiveTarget = target !== void 0 ? target : elementTarget;
@@ -31908,13 +31973,13 @@ function useLinkProps(options, forwardedRef) {
   }
   const handleFocus = (_2) => {
     if (disabled) return;
-    if (preload2) {
+    if (preload3) {
       doPreload();
     }
   };
   const handleTouchStart = handleFocus;
   const handleEnter = (e3) => {
-    if (disabled || !preload2) return;
+    if (disabled || !preload3) return;
     if (!preloadDelay) {
       doPreload();
     } else {
@@ -31930,7 +31995,7 @@ function useLinkProps(options, forwardedRef) {
     }
   };
   const handleLeave = (e3) => {
-    if (disabled || !preload2 || !preloadDelay) return;
+    if (disabled || !preload3 || !preloadDelay) return;
     const eventTarget = e3.target;
     const id = timeoutMap.get(eventTarget);
     if (id) {
@@ -35501,7 +35566,7 @@ const createLucideIcon = (iconName, iconNode) => {
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$P = [
+const __iconNode$V = [
   [
     "path",
     {
@@ -35510,36 +35575,36 @@ const __iconNode$P = [
     }
   ]
 ];
-const Activity = createLucideIcon("activity", __iconNode$P);
+const Activity = createLucideIcon("activity", __iconNode$V);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$O = [
+const __iconNode$U = [
   ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
   ["path", { d: "M19 12H5", key: "x3x0zl" }]
 ];
-const ArrowLeft = createLucideIcon("arrow-left", __iconNode$O);
+const ArrowLeft = createLucideIcon("arrow-left", __iconNode$U);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$N = [
+const __iconNode$T = [
   ["path", { d: "M5 12h14", key: "1ays0h" }],
   ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
 ];
-const ArrowRight = createLucideIcon("arrow-right", __iconNode$N);
+const ArrowRight = createLucideIcon("arrow-right", __iconNode$T);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$M = [
+const __iconNode$S = [
   ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
   [
     "path",
@@ -35556,14 +35621,14 @@ const __iconNode$M = [
     }
   ]
 ];
-const Atom = createLucideIcon("atom", __iconNode$M);
+const Atom = createLucideIcon("atom", __iconNode$S);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$L = [
+const __iconNode$R = [
   [
     "path",
     {
@@ -35573,26 +35638,26 @@ const __iconNode$L = [
   ],
   ["circle", { cx: "12", cy: "8", r: "6", key: "1vp47v" }]
 ];
-const Award = createLucideIcon("award", __iconNode$L);
+const Award = createLucideIcon("award", __iconNode$R);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$K = [
+const __iconNode$Q = [
   ["path", { d: "M4.5 3h15", key: "c7n0jr" }],
   ["path", { d: "M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3", key: "m1uhx7" }],
   ["path", { d: "M6 14h12", key: "4cwo0f" }]
 ];
-const Beaker = createLucideIcon("beaker", __iconNode$K);
+const Beaker = createLucideIcon("beaker", __iconNode$Q);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$J = [
+const __iconNode$P = [
   ["path", { d: "M12 7v14", key: "1akyts" }],
   [
     "path",
@@ -35602,14 +35667,14 @@ const __iconNode$J = [
     }
   ]
 ];
-const BookOpen = createLucideIcon("book-open", __iconNode$J);
+const BookOpen = createLucideIcon("book-open", __iconNode$P);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$I = [
+const __iconNode$O = [
   ["path", { d: "M12 8V4H8", key: "hb8ula" }],
   ["rect", { width: "16", height: "12", x: "4", y: "8", rx: "2", key: "enze0r" }],
   ["path", { d: "M2 14h2", key: "vft8re" }],
@@ -35617,73 +35682,165 @@ const __iconNode$I = [
   ["path", { d: "M15 13v2", key: "1xurst" }],
   ["path", { d: "M9 13v2", key: "rq6x2g" }]
 ];
-const Bot = createLucideIcon("bot", __iconNode$I);
+const Bot = createLucideIcon("bot", __iconNode$O);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$H = [
+const __iconNode$N = [
+  [
+    "path",
+    {
+      d: "M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z",
+      key: "l5xja"
+    }
+  ],
+  [
+    "path",
+    {
+      d: "M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z",
+      key: "ep3f8r"
+    }
+  ],
+  ["path", { d: "M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4", key: "1p4c4q" }],
+  ["path", { d: "M17.599 6.5a3 3 0 0 0 .399-1.375", key: "tmeiqw" }],
+  ["path", { d: "M6.003 5.125A3 3 0 0 0 6.401 6.5", key: "105sqy" }],
+  ["path", { d: "M3.477 10.896a4 4 0 0 1 .585-.396", key: "ql3yin" }],
+  ["path", { d: "M19.938 10.5a4 4 0 0 1 .585.396", key: "1qfode" }],
+  ["path", { d: "M6 18a4 4 0 0 1-1.967-.516", key: "2e4loj" }],
+  ["path", { d: "M19.967 17.484A4 4 0 0 1 18 18", key: "159ez6" }]
+];
+const Brain = createLucideIcon("brain", __iconNode$N);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$M = [
+  ["path", { d: "M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z", key: "1b4qmf" }],
+  ["path", { d: "M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2", key: "i71pzd" }],
+  ["path", { d: "M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2", key: "10jefs" }],
+  ["path", { d: "M10 6h4", key: "1itunk" }],
+  ["path", { d: "M10 10h4", key: "tcdvrf" }],
+  ["path", { d: "M10 14h4", key: "kelpxr" }],
+  ["path", { d: "M10 18h4", key: "1ulq68" }]
+];
+const Building2 = createLucideIcon("building-2", __iconNode$M);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$L = [
   ["path", { d: "M8 2v4", key: "1cmpym" }],
   ["path", { d: "M16 2v4", key: "4m81vk" }],
   ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2", key: "1hopcy" }],
   ["path", { d: "M3 10h18", key: "8toen8" }]
 ];
-const Calendar = createLucideIcon("calendar", __iconNode$H);
+const Calendar = createLucideIcon("calendar", __iconNode$L);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$G = [
+const __iconNode$K = [
   ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16", key: "c24i48" }],
   ["path", { d: "M18 17V9", key: "2bz60n" }],
   ["path", { d: "M13 17V5", key: "1frdt8" }],
   ["path", { d: "M8 17v-3", key: "17ska0" }]
 ];
-const ChartColumn = createLucideIcon("chart-column", __iconNode$G);
+const ChartColumn = createLucideIcon("chart-column", __iconNode$K);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$F = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
-const Check = createLucideIcon("check", __iconNode$F);
+const __iconNode$J = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
+const Check = createLucideIcon("check", __iconNode$J);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$E = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
-const ChevronDown = createLucideIcon("chevron-down", __iconNode$E);
+const __iconNode$I = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
+const ChevronDown = createLucideIcon("chevron-down", __iconNode$I);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$D = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
-const ChevronLeft = createLucideIcon("chevron-left", __iconNode$D);
+const __iconNode$H = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
+const ChevronLeft = createLucideIcon("chevron-left", __iconNode$H);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$C = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
-const ChevronRight = createLucideIcon("chevron-right", __iconNode$C);
+const __iconNode$G = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
+const ChevronRight = createLucideIcon("chevron-right", __iconNode$G);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$B = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
-const ChevronUp = createLucideIcon("chevron-up", __iconNode$B);
+const __iconNode$F = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
+const ChevronUp = createLucideIcon("chevron-up", __iconNode$F);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$E = [
+  ["path", { d: "M21.801 10A10 10 0 1 1 17 3.335", key: "yps3ct" }],
+  ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
+];
+const CircleCheckBig = createLucideIcon("circle-check-big", __iconNode$E);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$D = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+];
+const CircleCheck = createLucideIcon("circle-check", __iconNode$D);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$C = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
+  ["path", { d: "M12 17h.01", key: "p32p05" }]
+];
+const CircleHelp = createLucideIcon("circle-help", __iconNode$C);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$B = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "M8 12h8", key: "1wcyev" }],
+  ["path", { d: "M12 8v8", key: "napkw2" }]
+];
+const CirclePlus = createLucideIcon("circle-plus", __iconNode$B);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -35691,10 +35848,11 @@ const ChevronUp = createLucideIcon("chevron-up", __iconNode$B);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$A = [
-  ["path", { d: "M21.801 10A10 10 0 1 1 17 3.335", key: "yps3ct" }],
-  ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "m15 9-6 6", key: "1uzhvr" }],
+  ["path", { d: "m9 9 6 6", key: "z0biqf" }]
 ];
-const CircleCheckBig = createLucideIcon("circle-check-big", __iconNode$A);
+const CircleX = createLucideIcon("circle-x", __iconNode$A);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -35702,53 +35860,6 @@ const CircleCheckBig = createLucideIcon("circle-check-big", __iconNode$A);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$z = [
-  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
-];
-const CircleCheck = createLucideIcon("circle-check", __iconNode$z);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$y = [
-  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
-  ["path", { d: "M12 17h.01", key: "p32p05" }]
-];
-const CircleHelp = createLucideIcon("circle-help", __iconNode$y);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$x = [
-  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["path", { d: "M8 12h8", key: "1wcyev" }],
-  ["path", { d: "M12 8v8", key: "napkw2" }]
-];
-const CirclePlus = createLucideIcon("circle-plus", __iconNode$x);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$w = [
-  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["path", { d: "m15 9-6 6", key: "1uzhvr" }],
-  ["path", { d: "m9 9 6 6", key: "z0biqf" }]
-];
-const CircleX = createLucideIcon("circle-x", __iconNode$w);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$v = [
   ["rect", { width: "8", height: "4", x: "8", y: "2", rx: "1", ry: "1", key: "tgr4d6" }],
   [
     "path",
@@ -35759,14 +35870,14 @@ const __iconNode$v = [
   ],
   ["path", { d: "m9 14 2 2 4-4", key: "df797q" }]
 ];
-const ClipboardCheck = createLucideIcon("clipboard-check", __iconNode$v);
+const ClipboardCheck = createLucideIcon("clipboard-check", __iconNode$z);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$u = [
+const __iconNode$y = [
   ["rect", { width: "8", height: "4", x: "8", y: "2", rx: "1", ry: "1", key: "tgr4d6" }],
   [
     "path",
@@ -35780,7 +35891,64 @@ const __iconNode$u = [
   ["path", { d: "M8 11h.01", key: "1dfujw" }],
   ["path", { d: "M8 16h.01", key: "18s6g9" }]
 ];
-const ClipboardList = createLucideIcon("clipboard-list", __iconNode$u);
+const ClipboardList = createLucideIcon("clipboard-list", __iconNode$y);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$x = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["polyline", { points: "12 6 12 12 16 14", key: "68esgv" }]
+];
+const Clock = createLucideIcon("clock", __iconNode$x);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$w = [
+  ["path", { d: "M12 20v2", key: "1lh1kg" }],
+  ["path", { d: "M12 2v2", key: "tus03m" }],
+  ["path", { d: "M17 20v2", key: "1rnc9c" }],
+  ["path", { d: "M17 2v2", key: "11trls" }],
+  ["path", { d: "M2 12h2", key: "1t8f8n" }],
+  ["path", { d: "M2 17h2", key: "7oei6x" }],
+  ["path", { d: "M2 7h2", key: "asdhe0" }],
+  ["path", { d: "M20 12h2", key: "1q8mjw" }],
+  ["path", { d: "M20 17h2", key: "1fpfkl" }],
+  ["path", { d: "M20 7h2", key: "1o8tra" }],
+  ["path", { d: "M7 20v2", key: "4gnj0m" }],
+  ["path", { d: "M7 2v2", key: "1i4yhu" }],
+  ["rect", { x: "4", y: "4", width: "16", height: "16", rx: "2", key: "1vbyd7" }],
+  ["rect", { x: "8", y: "8", width: "8", height: "8", rx: "1", key: "z9xiuo" }]
+];
+const Cpu = createLucideIcon("cpu", __iconNode$w);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$v = [
+  ["line", { x1: "12", x2: "12", y1: "2", y2: "22", key: "7eqyqh" }],
+  ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
+];
+const DollarSign = createLucideIcon("dollar-sign", __iconNode$v);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$u = [
+  ["path", { d: "M12 15V3", key: "m9g1x1" }],
+  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
+  ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
+];
+const Download = createLucideIcon("download", __iconNode$u);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -35788,10 +35956,16 @@ const ClipboardList = createLucideIcon("clipboard-list", __iconNode$u);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$t = [
-  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["polyline", { points: "12 6 12 12 16 14", key: "68esgv" }]
+  [
+    "path",
+    {
+      d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+      key: "1nclc0"
+    }
+  ],
+  ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
 ];
-const Clock = createLucideIcon("clock", __iconNode$t);
+const Eye = createLucideIcon("eye", __iconNode$t);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -35799,10 +35973,14 @@ const Clock = createLucideIcon("clock", __iconNode$t);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$s = [
-  ["line", { x1: "12", x2: "12", y1: "2", y2: "22", key: "7eqyqh" }],
-  ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
+  ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
+  ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
+  ["path", { d: "M8 13h2", key: "yr2amv" }],
+  ["path", { d: "M14 13h2", key: "un5t4a" }],
+  ["path", { d: "M8 17h2", key: "2yhykz" }],
+  ["path", { d: "M14 17h2", key: "10kma7" }]
 ];
-const DollarSign = createLucideIcon("dollar-sign", __iconNode$s);
+const FileSpreadsheet = createLucideIcon("file-spreadsheet", __iconNode$s);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -35810,11 +35988,13 @@ const DollarSign = createLucideIcon("dollar-sign", __iconNode$s);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$r = [
-  ["path", { d: "M12 15V3", key: "m9g1x1" }],
-  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
-  ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
+  ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
+  ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
+  ["path", { d: "M10 9H8", key: "b1mrlr" }],
+  ["path", { d: "M16 13H8", key: "t4e002" }],
+  ["path", { d: "M16 17H8", key: "z1uh3a" }]
 ];
-const Download = createLucideIcon("download", __iconNode$r);
+const FileText = createLucideIcon("file-text", __iconNode$r);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -35822,20 +36002,6 @@ const Download = createLucideIcon("download", __iconNode$r);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$q = [
-  ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
-  ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
-  ["path", { d: "M10 9H8", key: "b1mrlr" }],
-  ["path", { d: "M16 13H8", key: "t4e002" }],
-  ["path", { d: "M16 17H8", key: "z1uh3a" }]
-];
-const FileText = createLucideIcon("file-text", __iconNode$q);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$p = [
   [
     "path",
     {
@@ -35846,14 +36012,14 @@ const __iconNode$p = [
   ["path", { d: "M6.453 15h11.094", key: "3shlmq" }],
   ["path", { d: "M8.5 2h7", key: "csnxdl" }]
 ];
-const FlaskConical = createLucideIcon("flask-conical", __iconNode$p);
+const FlaskConical = createLucideIcon("flask-conical", __iconNode$q);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$o = [
+const __iconNode$p = [
   [
     "path",
     {
@@ -35862,7 +36028,20 @@ const __iconNode$o = [
     }
   ]
 ];
-const Funnel = createLucideIcon("funnel", __iconNode$o);
+const Funnel = createLucideIcon("funnel", __iconNode$p);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$o = [
+  ["line", { x1: "4", x2: "20", y1: "9", y2: "9", key: "4lhtct" }],
+  ["line", { x1: "4", x2: "20", y1: "15", y2: "15", key: "vyu0kd" }],
+  ["line", { x1: "10", x2: "8", y1: "3", y2: "21", key: "1ggp8o" }],
+  ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
+];
+const Hash$2 = createLucideIcon("hash", __iconNode$o);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -35870,12 +36049,12 @@ const Funnel = createLucideIcon("funnel", __iconNode$o);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$n = [
-  ["line", { x1: "4", x2: "20", y1: "9", y2: "9", key: "4lhtct" }],
-  ["line", { x1: "4", x2: "20", y1: "15", y2: "15", key: "vyu0kd" }],
-  ["line", { x1: "10", x2: "8", y1: "3", y2: "21", key: "1ggp8o" }],
-  ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
+  ["rect", { width: "7", height: "9", x: "3", y: "3", rx: "1", key: "10lvy0" }],
+  ["rect", { width: "7", height: "5", x: "14", y: "3", rx: "1", key: "16une8" }],
+  ["rect", { width: "7", height: "9", x: "14", y: "12", rx: "1", key: "1hutg5" }],
+  ["rect", { width: "7", height: "5", x: "3", y: "16", rx: "1", key: "ldoo1y" }]
 ];
-const Hash$2 = createLucideIcon("hash", __iconNode$n);
+const LayoutDashboard = createLucideIcon("layout-dashboard", __iconNode$n);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -35883,12 +36062,17 @@ const Hash$2 = createLucideIcon("hash", __iconNode$n);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$m = [
-  ["rect", { width: "7", height: "9", x: "3", y: "3", rx: "1", key: "10lvy0" }],
-  ["rect", { width: "7", height: "5", x: "14", y: "3", rx: "1", key: "16une8" }],
-  ["rect", { width: "7", height: "9", x: "14", y: "12", rx: "1", key: "1hutg5" }],
-  ["rect", { width: "7", height: "5", x: "3", y: "16", rx: "1", key: "ldoo1y" }]
+  [
+    "path",
+    {
+      d: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5",
+      key: "1gvzjb"
+    }
+  ],
+  ["path", { d: "M9 18h6", key: "x1upvd" }],
+  ["path", { d: "M10 22h4", key: "ceow96" }]
 ];
-const LayoutDashboard = createLucideIcon("layout-dashboard", __iconNode$m);
+const Lightbulb = createLucideIcon("lightbulb", __iconNode$m);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -36209,24 +36393,36 @@ const FourPartTestResult = Record({
 });
 const RDActivity = Record({
   "id": EntityId,
+  "department_id": Opt(EntityId),
   "status": ActivityStatus$1,
   "activity_type": ActivityType$1,
   "user_principal": UserId,
   "title": Text$1,
   "updated_at": Timestamp,
+  "supplies": Opt(Float64),
   "content_hash": Text$1,
   "tags": Vec(Text$1),
   "program_id": Opt(EntityId),
+  "team_id": Opt(EntityId),
   "description": Text$1,
+  "contractors": Opt(Float64),
   "end_date": Opt(Text$1),
   "eligibility_label": EligibilityLabel$1,
   "created_at": Timestamp,
+  "ai_call_timestamp": Opt(Timestamp),
   "eligibility_score": Float64,
+  "ai_risk_flags": Vec(
+    Record({ "description": Text$1, "severity": Text$1 })
+  ),
   "quantum_adjusted_score": Float64,
   "start_date": Text$1,
+  "ai_reasoning": Opt(Text$1),
   "admin_notes": Opt(Text$1),
   "agent_reasoning": Text$1,
+  "wages": Opt(Float64),
   "hours_spent": Float64,
+  "ai_suggestions": Vec(Text$1),
+  "ai_model_version": Opt(Text$1),
   "four_part_test_result": FourPartTestResult
 });
 const RetroSession = Record({
@@ -36240,6 +36436,33 @@ const RetroSession = Record({
   "candidate_activities": Vec(RDActivity),
   "time_range_start": Text$1
 });
+const QREBreakdown = Record({
+  "supplies": Float64,
+  "contractors": Float64,
+  "total_qre": Float64,
+  "wages": Float64
+});
+const CreditComputation = Record({
+  "computed_credit": Float64,
+  "fixed_base_percentage": Float64,
+  "gross_receipts": Float64,
+  "qre_breakdown": QREBreakdown,
+  "base_amount": Float64
+});
+const Department = Record({
+  "id": Text$1,
+  "updated_at": Nat64,
+  "name": Text$1,
+  "org_id": Text$1,
+  "created_at": Nat64
+});
+const Organization = Record({
+  "id": Text$1,
+  "updated_at": Nat64,
+  "name": Text$1,
+  "created_at": Nat64,
+  "tenant_id": Opt(Text$1)
+});
 const ProgramStatus$1 = Variant({
   "active": Null,
   "inactive": Null
@@ -36252,6 +36475,65 @@ const RNDProgram = Record({
   "description": Text$1,
   "created_at": Timestamp,
   "irc_section": Text$1
+});
+const Team = Record({
+  "id": Text$1,
+  "updated_at": Nat64,
+  "name": Text$1,
+  "created_at": Nat64,
+  "dept_id": Text$1
+});
+const BillingMetadata = Record({
+  "plan": Text$1,
+  "billing_email": Opt(Text$1),
+  "seats": Nat
+});
+const ColorPalette = Record({
+  "borderline": Text$1,
+  "ineligible": Text$1,
+  "primary": Text$1,
+  "eligible": Text$1
+});
+const Tenant = Record({
+  "id": Text$1,
+  "updated_at": Nat64,
+  "billing_metadata": BillingMetadata,
+  "domain": Opt(Text$1),
+  "name": Text$1,
+  "contact_email": Opt(Text$1),
+  "created_at": Nat64,
+  "logo_url": Opt(Text$1),
+  "color_palette": ColorPalette
+});
+const CSVImportStatus$1 = Variant({
+  "completed": Null,
+  "error": Null,
+  "processing": Null,
+  "partial": Null
+});
+const CSVRowStatus$1 = Variant({
+  "warning": Null,
+  "valid": Null,
+  "invalid": Null
+});
+const CSVRowValidation = Record({
+  "status": CSVRowStatus$1,
+  "reasons": Vec(Text$1),
+  "row_number": Nat,
+  "raw_data": Text$1
+});
+const CSVImportHistory = Record({
+  "id": Text$1,
+  "error_count": Nat,
+  "user_principal": Text$1,
+  "imported_at": Nat64,
+  "org_id": Opt(Text$1),
+  "row_count": Nat,
+  "file_name": Text$1,
+  "success_count": Nat,
+  "linked_program_id": Opt(Text$1),
+  "import_status": CSVImportStatus$1,
+  "import_errors": Vec(CSVRowValidation)
 });
 const EnrollmentStatus$1 = Variant({
   "pending": Null,
@@ -36268,13 +36550,54 @@ const Enrollment = Record({
   "reviewed_by": Opt(UserId),
   "review_notes": Opt(Text$1)
 });
+const PatternType$1 = Variant({
+  "credential_gap": Null,
+  "hours_trend": Null,
+  "high_scrutiny": Null,
+  "vague_descriptions": Null,
+  "likely_missed": Null
+});
+const PatternInsight = Record({
+  "id": Text$1,
+  "related_activity_ids": Vec(Text$1),
+  "user_principal": Text$1,
+  "time_window_start": Text$1,
+  "org_id": Opt(Text$1),
+  "description": Text$1,
+  "pattern_type": PatternType$1,
+  "created_at": Nat64,
+  "suggested_actions": Vec(Text$1),
+  "time_window_end": Text$1,
+  "confidence_score": Float64
+});
 const Role$1 = Variant({ "admin": Null, "user": Null });
 const UserProfile = Record({
   "updated_at": Timestamp,
+  "org_id": Opt(Text$1),
   "role": Role$1,
+  "is_in_house_prep": Bool,
   "created_at": Timestamp,
   "email": Opt(Text$1),
+  "tenant_id": Opt(Text$1),
   "principal_id": UserId
+});
+const RiskSeverity$1 = Variant({
+  "low": Null,
+  "high": Null,
+  "medium": Null
+});
+const RiskFlag = Record({
+  "description": Text$1,
+  "severity": RiskSeverity$1
+});
+const LLMAnalysisResult = Record({
+  "is_mock": Bool,
+  "ai_call_timestamp": Nat64,
+  "ai_risk_flags": Vec(RiskFlag),
+  "activity_id": Text$1,
+  "ai_reasoning": Text$1,
+  "ai_suggestions": Vec(Text$1),
+  "ai_model_version": Text$1
 });
 const CreateActivityInput = Record({
   "activity_type": ActivityType$1,
@@ -36340,6 +36663,31 @@ const Experiment = Record({
   "results_summary": Text$1,
   "outcome": ExperimentOutcome$1
 });
+const Form6765Status$1 = Variant({
+  "submitted": Null,
+  "draft": Null,
+  "ready": Null
+});
+const Form6765Field = Record({
+  "value": Opt(Text$1),
+  "is_required": Bool,
+  "field_label": Text$1,
+  "is_auto_populated": Bool,
+  "field_id": Text$1
+});
+const Form6765Data = Record({
+  "id": Text$1,
+  "status": Form6765Status$1,
+  "user_principal": Text$1,
+  "period_end": Text$1,
+  "part_one_fields": Vec(Form6765Field),
+  "generated_at": Nat64,
+  "period_start": Text$1,
+  "part_two_fields": Vec(Form6765Field),
+  "narrative": Text$1,
+  "credit_computation": CreditComputation,
+  "part_three_fields": Vec(Form6765Field)
+});
 const ReportScope = Variant({
   "user": Null,
   "global": Null
@@ -36358,6 +36706,21 @@ const Report = Record({
   "estimated_qre_value": Float64,
   "breakdown_eligible": Nat
 });
+const XRDeviceType = Variant({
+  "other": Null,
+  "quest": Null,
+  "hololens": Null,
+  "webxr": Null,
+  "vision_pro": Null
+});
+const XRSession = Record({
+  "id": Text$1,
+  "user_principal": Text$1,
+  "data_scope": Vec(Text$1),
+  "device_type": XRDeviceType,
+  "last_heartbeat": Nat64,
+  "started_at": Nat64
+});
 const AuditEntry = Record({
   "id": EntityId,
   "action": Text$1,
@@ -36365,6 +36728,15 @@ const AuditEntry = Record({
   "actor_principal": UserId,
   "entity_id": EntityId,
   "entity_type": Text$1
+});
+const DeptQREReport = Record({
+  "risk_flag_count": Nat,
+  "total_qre_value": Float64,
+  "eligible_hours": Float64,
+  "activity_count": Nat,
+  "dept_id": Text$1,
+  "dept_name": Text$1,
+  "total_hours": Float64
 });
 const GlobalStats = Record({
   "total_programs": Nat,
@@ -36374,15 +36746,60 @@ const GlobalStats = Record({
   "submitted_activities": Nat,
   "global_qre_value": Float64
 });
+const OrgMember = Record({
+  "id": Text$1,
+  "user_principal": Text$1,
+  "org_id": Text$1,
+  "role": Text$1,
+  "team_id": Opt(Text$1),
+  "dept_id": Opt(Text$1),
+  "joined_at": Nat64
+});
+const CSVColumnMapping = Record({
+  "hours": Text$1,
+  "supplies": Opt(Text$1),
+  "date": Opt(Text$1),
+  "tags": Opt(Text$1),
+  "program_id": Opt(Text$1),
+  "description": Text$1,
+  "contractors": Opt(Text$1),
+  "wages": Opt(Text$1),
+  "project": Opt(Text$1)
+});
+const CSVImportPreview = Record({
+  "invalid_rows": Nat,
+  "warning_rows": Nat,
+  "rows": Vec(CSVRowValidation),
+  "import_id": Text$1,
+  "total_rows": Nat,
+  "valid_rows": Nat
+});
 const CreateRetroSessionInput = Record({
   "time_range_end": Text$1,
   "time_range_start": Text$1
 });
 Service({
   "add_retro_message": Func([AddRetroMessageInput], [RetroSession], []),
+  "admin_compute_credit": Func(
+    [UserId, Text$1, Text$1],
+    [CreditComputation],
+    []
+  ),
+  "admin_create_dept": Func([EntityId, Text$1], [Department], []),
+  "admin_create_org": Func(
+    [Text$1, Opt(Text$1)],
+    [Organization],
+    []
+  ),
   "admin_create_program": Func(
     [Text$1, Text$1, Opt(Text$1)],
     [RNDProgram],
+    []
+  ),
+  "admin_create_team": Func([EntityId, Text$1], [Team], []),
+  "admin_create_tenant": Func(
+    [Text$1, Opt(Text$1), Text$1, Nat],
+    [Tenant],
     []
   ),
   "admin_list_activities": Func(
@@ -36390,11 +36807,22 @@ Service({
     [Vec(RDActivity)],
     ["query"]
   ),
+  "admin_list_csv_imports": Func(
+    [Opt(Text$1)],
+    [Vec(CSVImportHistory)],
+    ["query"]
+  ),
   "admin_list_enrollments": Func(
     [Opt(EnrollmentStatus$1)],
     [Vec(Enrollment)],
     ["query"]
   ),
+  "admin_list_insights": Func(
+    [Opt(Text$1)],
+    [Vec(PatternInsight)],
+    ["query"]
+  ),
+  "admin_list_tenants": Func([], [Vec(Tenant)], ["query"]),
   "admin_list_users": Func([], [Vec(UserProfile)], ["query"]),
   "admin_review_activity": Func(
     [EntityId, ActivityStatus$1, Opt(Text$1)],
@@ -36406,33 +36834,80 @@ Service({
     [Enrollment],
     []
   ),
+  "admin_run_org_pattern_analysis": Func(
+    [Text$1],
+    [Vec(PatternInsight)],
+    []
+  ),
+  "admin_set_llm_config": Func([Text$1, Text$1], [], []),
   "admin_set_user_role": Func([UserId, Role$1], [UserProfile], []),
+  "admin_update_tenant_theme": Func(
+    [EntityId, ColorPalette, Opt(Text$1)],
+    [Tenant],
+    []
+  ),
+  "analyze_activity": Func([EntityId], [LLMAnalysisResult], []),
   "complete_retro_session": Func([EntityId], [RetroSession], []),
+  "confirm_csv_import": Func(
+    [Text$1, Opt(EntityId)],
+    [CSVImportHistory],
+    []
+  ),
   "create_activity": Func(
     [CreateActivityInput],
     [CreateActivityResult],
     []
   ),
   "create_experiment": Func([CreateExperimentInput], [Experiment], []),
+  "deregister_xr_session": Func([Text$1], [Bool], []),
   "enroll_in_program": Func([EntityId], [Enrollment], []),
+  "export_import_errors": Func([EntityId], [Text$1], ["query"]),
   "export_report_csv": Func([EntityId], [Text$1], ["query"]),
+  "generate_form_6765": Func([Text$1, Text$1], [Form6765Data], []),
   "generate_global_report": Func([Text$1, Text$1], [Report], []),
   "generate_user_report": Func([UserId, Text$1, Text$1], [Report], []),
+  "get_active_xr_sessions": Func([], [Vec(XRSession)], ["query"]),
   "get_audit_trail": Func(
     [EntityId, Nat],
     [Vec(AuditEntry)],
     ["query"]
   ),
+  "get_dept_qre_report": Func([EntityId], [DeptQREReport], ["query"]),
+  "get_form_6765": Func([EntityId], [Opt(Form6765Data)], ["query"]),
   "get_global_stats": Func([], [GlobalStats], ["query"]),
+  "get_llm_config": Func(
+    [],
+    [Record({ "is_configured": Bool, "endpoint_url": Text$1 })],
+    ["query"]
+  ),
   "get_my_profile": Func([], [UserProfile], ["query"]),
+  "get_tenant": Func([EntityId], [Opt(Tenant)], ["query"]),
+  "join_org": Func(
+    [EntityId, Opt(EntityId), Opt(EntityId)],
+    [OrgMember],
+    []
+  ),
   "list_my_activities": Func(
     [Opt(ActivityStatus$1), Opt(EntityId)],
     [Vec(RDActivity)],
     ["query"]
   ),
+  "list_my_csv_imports": Func([], [Vec(CSVImportHistory)], ["query"]),
   "list_my_experiments": Func([], [Vec(Experiment)], ["query"]),
+  "list_my_forms": Func([], [Vec(Form6765Data)], ["query"]),
+  "list_my_insights": Func([], [Vec(PatternInsight)], ["query"]),
+  "list_my_org_membership": Func([], [Vec(OrgMember)], ["query"]),
+  "list_org_members": Func([EntityId], [Vec(OrgMember)], ["query"]),
   "list_programs": Func([], [Vec(RNDProgram)], ["query"]),
   "list_retro_sessions": Func([], [Vec(RetroSession)], ["query"]),
+  "mark_form_ready": Func([EntityId], [Form6765Data], []),
+  "preview_csv_import": Func(
+    [Text$1, Text$1, CSVColumnMapping],
+    [CSVImportPreview],
+    []
+  ),
+  "register_xr_session": Func([Text$1], [Text$1], []),
+  "run_pattern_analysis": Func([], [Vec(PatternInsight)], []),
   "start_retro_session": Func(
     [CreateRetroSessionInput],
     [RetroSession],
@@ -36443,7 +36918,8 @@ Service({
     [Experiment],
     []
   ),
-  "upsert_profile": Func([Opt(Text$1)], [UserProfile], [])
+  "upsert_profile": Func([Opt(Text$1)], [UserProfile], []),
+  "xr_heartbeat": Func([Text$1], [Bool], [])
 });
 const idlFactory = ({ IDL: IDL2 }) => {
   const EntityId2 = IDL2.Text;
@@ -36487,24 +36963,36 @@ const idlFactory = ({ IDL: IDL2 }) => {
   });
   const RDActivity2 = IDL2.Record({
     "id": EntityId2,
+    "department_id": IDL2.Opt(EntityId2),
     "status": ActivityStatus2,
     "activity_type": ActivityType2,
     "user_principal": UserId2,
     "title": IDL2.Text,
     "updated_at": Timestamp2,
+    "supplies": IDL2.Opt(IDL2.Float64),
     "content_hash": IDL2.Text,
     "tags": IDL2.Vec(IDL2.Text),
     "program_id": IDL2.Opt(EntityId2),
+    "team_id": IDL2.Opt(EntityId2),
     "description": IDL2.Text,
+    "contractors": IDL2.Opt(IDL2.Float64),
     "end_date": IDL2.Opt(IDL2.Text),
     "eligibility_label": EligibilityLabel2,
     "created_at": Timestamp2,
+    "ai_call_timestamp": IDL2.Opt(Timestamp2),
     "eligibility_score": IDL2.Float64,
+    "ai_risk_flags": IDL2.Vec(
+      IDL2.Record({ "description": IDL2.Text, "severity": IDL2.Text })
+    ),
     "quantum_adjusted_score": IDL2.Float64,
     "start_date": IDL2.Text,
+    "ai_reasoning": IDL2.Opt(IDL2.Text),
     "admin_notes": IDL2.Opt(IDL2.Text),
     "agent_reasoning": IDL2.Text,
+    "wages": IDL2.Opt(IDL2.Float64),
     "hours_spent": IDL2.Float64,
+    "ai_suggestions": IDL2.Vec(IDL2.Text),
+    "ai_model_version": IDL2.Opt(IDL2.Text),
     "four_part_test_result": FourPartTestResult2
   });
   const RetroSession2 = IDL2.Record({
@@ -36518,6 +37006,33 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "candidate_activities": IDL2.Vec(RDActivity2),
     "time_range_start": IDL2.Text
   });
+  const QREBreakdown2 = IDL2.Record({
+    "supplies": IDL2.Float64,
+    "contractors": IDL2.Float64,
+    "total_qre": IDL2.Float64,
+    "wages": IDL2.Float64
+  });
+  const CreditComputation2 = IDL2.Record({
+    "computed_credit": IDL2.Float64,
+    "fixed_base_percentage": IDL2.Float64,
+    "gross_receipts": IDL2.Float64,
+    "qre_breakdown": QREBreakdown2,
+    "base_amount": IDL2.Float64
+  });
+  const Department2 = IDL2.Record({
+    "id": IDL2.Text,
+    "updated_at": IDL2.Nat64,
+    "name": IDL2.Text,
+    "org_id": IDL2.Text,
+    "created_at": IDL2.Nat64
+  });
+  const Organization2 = IDL2.Record({
+    "id": IDL2.Text,
+    "updated_at": IDL2.Nat64,
+    "name": IDL2.Text,
+    "created_at": IDL2.Nat64,
+    "tenant_id": IDL2.Opt(IDL2.Text)
+  });
   const ProgramStatus2 = IDL2.Variant({
     "active": IDL2.Null,
     "inactive": IDL2.Null
@@ -36530,6 +37045,65 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "description": IDL2.Text,
     "created_at": Timestamp2,
     "irc_section": IDL2.Text
+  });
+  const Team2 = IDL2.Record({
+    "id": IDL2.Text,
+    "updated_at": IDL2.Nat64,
+    "name": IDL2.Text,
+    "created_at": IDL2.Nat64,
+    "dept_id": IDL2.Text
+  });
+  const BillingMetadata2 = IDL2.Record({
+    "plan": IDL2.Text,
+    "billing_email": IDL2.Opt(IDL2.Text),
+    "seats": IDL2.Nat
+  });
+  const ColorPalette2 = IDL2.Record({
+    "borderline": IDL2.Text,
+    "ineligible": IDL2.Text,
+    "primary": IDL2.Text,
+    "eligible": IDL2.Text
+  });
+  const Tenant2 = IDL2.Record({
+    "id": IDL2.Text,
+    "updated_at": IDL2.Nat64,
+    "billing_metadata": BillingMetadata2,
+    "domain": IDL2.Opt(IDL2.Text),
+    "name": IDL2.Text,
+    "contact_email": IDL2.Opt(IDL2.Text),
+    "created_at": IDL2.Nat64,
+    "logo_url": IDL2.Opt(IDL2.Text),
+    "color_palette": ColorPalette2
+  });
+  const CSVImportStatus2 = IDL2.Variant({
+    "completed": IDL2.Null,
+    "error": IDL2.Null,
+    "processing": IDL2.Null,
+    "partial": IDL2.Null
+  });
+  const CSVRowStatus2 = IDL2.Variant({
+    "warning": IDL2.Null,
+    "valid": IDL2.Null,
+    "invalid": IDL2.Null
+  });
+  const CSVRowValidation2 = IDL2.Record({
+    "status": CSVRowStatus2,
+    "reasons": IDL2.Vec(IDL2.Text),
+    "row_number": IDL2.Nat,
+    "raw_data": IDL2.Text
+  });
+  const CSVImportHistory2 = IDL2.Record({
+    "id": IDL2.Text,
+    "error_count": IDL2.Nat,
+    "user_principal": IDL2.Text,
+    "imported_at": IDL2.Nat64,
+    "org_id": IDL2.Opt(IDL2.Text),
+    "row_count": IDL2.Nat,
+    "file_name": IDL2.Text,
+    "success_count": IDL2.Nat,
+    "linked_program_id": IDL2.Opt(IDL2.Text),
+    "import_status": CSVImportStatus2,
+    "import_errors": IDL2.Vec(CSVRowValidation2)
   });
   const EnrollmentStatus2 = IDL2.Variant({
     "pending": IDL2.Null,
@@ -36546,13 +37120,54 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "reviewed_by": IDL2.Opt(UserId2),
     "review_notes": IDL2.Opt(IDL2.Text)
   });
+  const PatternType2 = IDL2.Variant({
+    "credential_gap": IDL2.Null,
+    "hours_trend": IDL2.Null,
+    "high_scrutiny": IDL2.Null,
+    "vague_descriptions": IDL2.Null,
+    "likely_missed": IDL2.Null
+  });
+  const PatternInsight2 = IDL2.Record({
+    "id": IDL2.Text,
+    "related_activity_ids": IDL2.Vec(IDL2.Text),
+    "user_principal": IDL2.Text,
+    "time_window_start": IDL2.Text,
+    "org_id": IDL2.Opt(IDL2.Text),
+    "description": IDL2.Text,
+    "pattern_type": PatternType2,
+    "created_at": IDL2.Nat64,
+    "suggested_actions": IDL2.Vec(IDL2.Text),
+    "time_window_end": IDL2.Text,
+    "confidence_score": IDL2.Float64
+  });
   const Role2 = IDL2.Variant({ "admin": IDL2.Null, "user": IDL2.Null });
   const UserProfile2 = IDL2.Record({
     "updated_at": Timestamp2,
+    "org_id": IDL2.Opt(IDL2.Text),
     "role": Role2,
+    "is_in_house_prep": IDL2.Bool,
     "created_at": Timestamp2,
     "email": IDL2.Opt(IDL2.Text),
+    "tenant_id": IDL2.Opt(IDL2.Text),
     "principal_id": UserId2
+  });
+  const RiskSeverity2 = IDL2.Variant({
+    "low": IDL2.Null,
+    "high": IDL2.Null,
+    "medium": IDL2.Null
+  });
+  const RiskFlag2 = IDL2.Record({
+    "description": IDL2.Text,
+    "severity": RiskSeverity2
+  });
+  const LLMAnalysisResult2 = IDL2.Record({
+    "is_mock": IDL2.Bool,
+    "ai_call_timestamp": IDL2.Nat64,
+    "ai_risk_flags": IDL2.Vec(RiskFlag2),
+    "activity_id": IDL2.Text,
+    "ai_reasoning": IDL2.Text,
+    "ai_suggestions": IDL2.Vec(IDL2.Text),
+    "ai_model_version": IDL2.Text
   });
   const CreateActivityInput2 = IDL2.Record({
     "activity_type": ActivityType2,
@@ -36615,6 +37230,31 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "results_summary": IDL2.Text,
     "outcome": ExperimentOutcome2
   });
+  const Form6765Status2 = IDL2.Variant({
+    "submitted": IDL2.Null,
+    "draft": IDL2.Null,
+    "ready": IDL2.Null
+  });
+  const Form6765Field2 = IDL2.Record({
+    "value": IDL2.Opt(IDL2.Text),
+    "is_required": IDL2.Bool,
+    "field_label": IDL2.Text,
+    "is_auto_populated": IDL2.Bool,
+    "field_id": IDL2.Text
+  });
+  const Form6765Data2 = IDL2.Record({
+    "id": IDL2.Text,
+    "status": Form6765Status2,
+    "user_principal": IDL2.Text,
+    "period_end": IDL2.Text,
+    "part_one_fields": IDL2.Vec(Form6765Field2),
+    "generated_at": IDL2.Nat64,
+    "period_start": IDL2.Text,
+    "part_two_fields": IDL2.Vec(Form6765Field2),
+    "narrative": IDL2.Text,
+    "credit_computation": CreditComputation2,
+    "part_three_fields": IDL2.Vec(Form6765Field2)
+  });
   const ReportScope2 = IDL2.Variant({ "user": IDL2.Null, "global": IDL2.Null });
   const Report2 = IDL2.Record({
     "id": EntityId2,
@@ -36630,6 +37270,21 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "estimated_qre_value": IDL2.Float64,
     "breakdown_eligible": IDL2.Nat
   });
+  const XRDeviceType2 = IDL2.Variant({
+    "other": IDL2.Null,
+    "quest": IDL2.Null,
+    "hololens": IDL2.Null,
+    "webxr": IDL2.Null,
+    "vision_pro": IDL2.Null
+  });
+  const XRSession2 = IDL2.Record({
+    "id": IDL2.Text,
+    "user_principal": IDL2.Text,
+    "data_scope": IDL2.Vec(IDL2.Text),
+    "device_type": XRDeviceType2,
+    "last_heartbeat": IDL2.Nat64,
+    "started_at": IDL2.Nat64
+  });
   const AuditEntry2 = IDL2.Record({
     "id": EntityId2,
     "action": IDL2.Text,
@@ -36637,6 +37292,15 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "actor_principal": UserId2,
     "entity_id": EntityId2,
     "entity_type": IDL2.Text
+  });
+  const DeptQREReport2 = IDL2.Record({
+    "risk_flag_count": IDL2.Nat,
+    "total_qre_value": IDL2.Float64,
+    "eligible_hours": IDL2.Float64,
+    "activity_count": IDL2.Nat,
+    "dept_id": IDL2.Text,
+    "dept_name": IDL2.Text,
+    "total_hours": IDL2.Float64
   });
   const GlobalStats2 = IDL2.Record({
     "total_programs": IDL2.Nat,
@@ -36646,15 +37310,60 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "submitted_activities": IDL2.Nat,
     "global_qre_value": IDL2.Float64
   });
+  const OrgMember2 = IDL2.Record({
+    "id": IDL2.Text,
+    "user_principal": IDL2.Text,
+    "org_id": IDL2.Text,
+    "role": IDL2.Text,
+    "team_id": IDL2.Opt(IDL2.Text),
+    "dept_id": IDL2.Opt(IDL2.Text),
+    "joined_at": IDL2.Nat64
+  });
+  const CSVColumnMapping2 = IDL2.Record({
+    "hours": IDL2.Text,
+    "supplies": IDL2.Opt(IDL2.Text),
+    "date": IDL2.Opt(IDL2.Text),
+    "tags": IDL2.Opt(IDL2.Text),
+    "program_id": IDL2.Opt(IDL2.Text),
+    "description": IDL2.Text,
+    "contractors": IDL2.Opt(IDL2.Text),
+    "wages": IDL2.Opt(IDL2.Text),
+    "project": IDL2.Opt(IDL2.Text)
+  });
+  const CSVImportPreview2 = IDL2.Record({
+    "invalid_rows": IDL2.Nat,
+    "warning_rows": IDL2.Nat,
+    "rows": IDL2.Vec(CSVRowValidation2),
+    "import_id": IDL2.Text,
+    "total_rows": IDL2.Nat,
+    "valid_rows": IDL2.Nat
+  });
   const CreateRetroSessionInput2 = IDL2.Record({
     "time_range_end": IDL2.Text,
     "time_range_start": IDL2.Text
   });
   return IDL2.Service({
     "add_retro_message": IDL2.Func([AddRetroMessageInput2], [RetroSession2], []),
+    "admin_compute_credit": IDL2.Func(
+      [UserId2, IDL2.Text, IDL2.Text],
+      [CreditComputation2],
+      []
+    ),
+    "admin_create_dept": IDL2.Func([EntityId2, IDL2.Text], [Department2], []),
+    "admin_create_org": IDL2.Func(
+      [IDL2.Text, IDL2.Opt(IDL2.Text)],
+      [Organization2],
+      []
+    ),
     "admin_create_program": IDL2.Func(
       [IDL2.Text, IDL2.Text, IDL2.Opt(IDL2.Text)],
       [RNDProgram2],
+      []
+    ),
+    "admin_create_team": IDL2.Func([EntityId2, IDL2.Text], [Team2], []),
+    "admin_create_tenant": IDL2.Func(
+      [IDL2.Text, IDL2.Opt(IDL2.Text), IDL2.Text, IDL2.Nat],
+      [Tenant2],
       []
     ),
     "admin_list_activities": IDL2.Func(
@@ -36662,11 +37371,22 @@ const idlFactory = ({ IDL: IDL2 }) => {
       [IDL2.Vec(RDActivity2)],
       ["query"]
     ),
+    "admin_list_csv_imports": IDL2.Func(
+      [IDL2.Opt(IDL2.Text)],
+      [IDL2.Vec(CSVImportHistory2)],
+      ["query"]
+    ),
     "admin_list_enrollments": IDL2.Func(
       [IDL2.Opt(EnrollmentStatus2)],
       [IDL2.Vec(Enrollment2)],
       ["query"]
     ),
+    "admin_list_insights": IDL2.Func(
+      [IDL2.Opt(IDL2.Text)],
+      [IDL2.Vec(PatternInsight2)],
+      ["query"]
+    ),
+    "admin_list_tenants": IDL2.Func([], [IDL2.Vec(Tenant2)], ["query"]),
     "admin_list_users": IDL2.Func([], [IDL2.Vec(UserProfile2)], ["query"]),
     "admin_review_activity": IDL2.Func(
       [EntityId2, ActivityStatus2, IDL2.Opt(IDL2.Text)],
@@ -36678,37 +37398,88 @@ const idlFactory = ({ IDL: IDL2 }) => {
       [Enrollment2],
       []
     ),
+    "admin_run_org_pattern_analysis": IDL2.Func(
+      [IDL2.Text],
+      [IDL2.Vec(PatternInsight2)],
+      []
+    ),
+    "admin_set_llm_config": IDL2.Func([IDL2.Text, IDL2.Text], [], []),
     "admin_set_user_role": IDL2.Func([UserId2, Role2], [UserProfile2], []),
+    "admin_update_tenant_theme": IDL2.Func(
+      [EntityId2, ColorPalette2, IDL2.Opt(IDL2.Text)],
+      [Tenant2],
+      []
+    ),
+    "analyze_activity": IDL2.Func([EntityId2], [LLMAnalysisResult2], []),
     "complete_retro_session": IDL2.Func([EntityId2], [RetroSession2], []),
+    "confirm_csv_import": IDL2.Func(
+      [IDL2.Text, IDL2.Opt(EntityId2)],
+      [CSVImportHistory2],
+      []
+    ),
     "create_activity": IDL2.Func(
       [CreateActivityInput2],
       [CreateActivityResult2],
       []
     ),
     "create_experiment": IDL2.Func([CreateExperimentInput2], [Experiment2], []),
+    "deregister_xr_session": IDL2.Func([IDL2.Text], [IDL2.Bool], []),
     "enroll_in_program": IDL2.Func([EntityId2], [Enrollment2], []),
+    "export_import_errors": IDL2.Func([EntityId2], [IDL2.Text], ["query"]),
     "export_report_csv": IDL2.Func([EntityId2], [IDL2.Text], ["query"]),
+    "generate_form_6765": IDL2.Func([IDL2.Text, IDL2.Text], [Form6765Data2], []),
     "generate_global_report": IDL2.Func([IDL2.Text, IDL2.Text], [Report2], []),
     "generate_user_report": IDL2.Func(
       [UserId2, IDL2.Text, IDL2.Text],
       [Report2],
       []
     ),
+    "get_active_xr_sessions": IDL2.Func([], [IDL2.Vec(XRSession2)], ["query"]),
     "get_audit_trail": IDL2.Func(
       [EntityId2, IDL2.Nat],
       [IDL2.Vec(AuditEntry2)],
       ["query"]
     ),
+    "get_dept_qre_report": IDL2.Func([EntityId2], [DeptQREReport2], ["query"]),
+    "get_form_6765": IDL2.Func([EntityId2], [IDL2.Opt(Form6765Data2)], ["query"]),
     "get_global_stats": IDL2.Func([], [GlobalStats2], ["query"]),
+    "get_llm_config": IDL2.Func(
+      [],
+      [IDL2.Record({ "is_configured": IDL2.Bool, "endpoint_url": IDL2.Text })],
+      ["query"]
+    ),
     "get_my_profile": IDL2.Func([], [UserProfile2], ["query"]),
+    "get_tenant": IDL2.Func([EntityId2], [IDL2.Opt(Tenant2)], ["query"]),
+    "join_org": IDL2.Func(
+      [EntityId2, IDL2.Opt(EntityId2), IDL2.Opt(EntityId2)],
+      [OrgMember2],
+      []
+    ),
     "list_my_activities": IDL2.Func(
       [IDL2.Opt(ActivityStatus2), IDL2.Opt(EntityId2)],
       [IDL2.Vec(RDActivity2)],
       ["query"]
     ),
+    "list_my_csv_imports": IDL2.Func(
+      [],
+      [IDL2.Vec(CSVImportHistory2)],
+      ["query"]
+    ),
     "list_my_experiments": IDL2.Func([], [IDL2.Vec(Experiment2)], ["query"]),
+    "list_my_forms": IDL2.Func([], [IDL2.Vec(Form6765Data2)], ["query"]),
+    "list_my_insights": IDL2.Func([], [IDL2.Vec(PatternInsight2)], ["query"]),
+    "list_my_org_membership": IDL2.Func([], [IDL2.Vec(OrgMember2)], ["query"]),
+    "list_org_members": IDL2.Func([EntityId2], [IDL2.Vec(OrgMember2)], ["query"]),
     "list_programs": IDL2.Func([], [IDL2.Vec(RNDProgram2)], ["query"]),
     "list_retro_sessions": IDL2.Func([], [IDL2.Vec(RetroSession2)], ["query"]),
+    "mark_form_ready": IDL2.Func([EntityId2], [Form6765Data2], []),
+    "preview_csv_import": IDL2.Func(
+      [IDL2.Text, IDL2.Text, CSVColumnMapping2],
+      [CSVImportPreview2],
+      []
+    ),
+    "register_xr_session": IDL2.Func([IDL2.Text], [IDL2.Text], []),
+    "run_pattern_analysis": IDL2.Func([], [IDL2.Vec(PatternInsight2)], []),
     "start_retro_session": IDL2.Func(
       [CreateRetroSessionInput2],
       [RetroSession2],
@@ -36719,7 +37490,8 @@ const idlFactory = ({ IDL: IDL2 }) => {
       [Experiment2],
       []
     ),
-    "upsert_profile": IDL2.Func([IDL2.Opt(IDL2.Text)], [UserProfile2], [])
+    "upsert_profile": IDL2.Func([IDL2.Opt(IDL2.Text)], [UserProfile2], []),
+    "xr_heartbeat": IDL2.Func([IDL2.Text], [IDL2.Bool], [])
   });
 };
 function candid_some(value) {
@@ -36745,6 +37517,19 @@ var ActivityType = /* @__PURE__ */ ((ActivityType2) => {
   ActivityType2["ongoing"] = "ongoing";
   return ActivityType2;
 })(ActivityType || {});
+var CSVImportStatus = /* @__PURE__ */ ((CSVImportStatus2) => {
+  CSVImportStatus2["completed"] = "completed";
+  CSVImportStatus2["error"] = "error";
+  CSVImportStatus2["processing"] = "processing";
+  CSVImportStatus2["partial"] = "partial";
+  return CSVImportStatus2;
+})(CSVImportStatus || {});
+var CSVRowStatus = /* @__PURE__ */ ((CSVRowStatus2) => {
+  CSVRowStatus2["warning"] = "warning";
+  CSVRowStatus2["valid"] = "valid";
+  CSVRowStatus2["invalid"] = "invalid";
+  return CSVRowStatus2;
+})(CSVRowStatus || {});
 var EligibilityLabel = /* @__PURE__ */ ((EligibilityLabel2) => {
   EligibilityLabel2["borderline"] = "borderline";
   EligibilityLabel2["ineligible"] = "ineligible";
@@ -36763,6 +37548,20 @@ var ExperimentOutcome = /* @__PURE__ */ ((ExperimentOutcome2) => {
   ExperimentOutcome2["success"] = "success";
   return ExperimentOutcome2;
 })(ExperimentOutcome || {});
+var Form6765Status = /* @__PURE__ */ ((Form6765Status2) => {
+  Form6765Status2["submitted"] = "submitted";
+  Form6765Status2["draft"] = "draft";
+  Form6765Status2["ready"] = "ready";
+  return Form6765Status2;
+})(Form6765Status || {});
+var PatternType = /* @__PURE__ */ ((PatternType2) => {
+  PatternType2["credential_gap"] = "credential_gap";
+  PatternType2["hours_trend"] = "hours_trend";
+  PatternType2["high_scrutiny"] = "high_scrutiny";
+  PatternType2["vague_descriptions"] = "vague_descriptions";
+  PatternType2["likely_missed"] = "likely_missed";
+  return PatternType2;
+})(PatternType || {});
 var ProgramStatus = /* @__PURE__ */ ((ProgramStatus2) => {
   ProgramStatus2["active"] = "active";
   ProgramStatus2["inactive"] = "inactive";
@@ -36774,6 +37573,12 @@ var Recommendation = /* @__PURE__ */ ((Recommendation2) => {
   Recommendation2["more_info"] = "more_info";
   return Recommendation2;
 })(Recommendation || {});
+var RiskSeverity = /* @__PURE__ */ ((RiskSeverity2) => {
+  RiskSeverity2["low"] = "low";
+  RiskSeverity2["high"] = "high";
+  RiskSeverity2["medium"] = "medium";
+  return RiskSeverity2;
+})(RiskSeverity || {});
 var Role = /* @__PURE__ */ ((Role2) => {
   Role2["admin"] = "admin";
   Role2["user"] = "user";
@@ -36800,102 +37605,270 @@ class Backend {
       return from_candid_RetroSession_n1(this._uploadFile, this._downloadFile, result);
     }
   }
-  async admin_create_program(arg0, arg1, arg2) {
+  async admin_compute_credit(arg0, arg1, arg2) {
     if (this.processError) {
       try {
-        const result = await this.actor.admin_create_program(arg0, arg1, to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
-        return from_candid_RNDProgram_n17(this._uploadFile, this._downloadFile, result);
+        const result = await this.actor.admin_compute_credit(arg0, arg1, arg2);
+        return result;
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.admin_create_program(arg0, arg1, to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
-      return from_candid_RNDProgram_n17(this._uploadFile, this._downloadFile, result);
+      const result = await this.actor.admin_compute_credit(arg0, arg1, arg2);
+      return result;
+    }
+  }
+  async admin_create_dept(arg0, arg1) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_create_dept(arg0, arg1);
+        return result;
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_create_dept(arg0, arg1);
+      return result;
+    }
+  }
+  async admin_create_org(arg0, arg1) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_create_org(arg0, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg1));
+        return from_candid_Organization_n19(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_create_org(arg0, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg1));
+      return from_candid_Organization_n19(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async admin_create_program(arg0, arg1, arg2) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_create_program(arg0, arg1, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+        return from_candid_RNDProgram_n21(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_create_program(arg0, arg1, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+      return from_candid_RNDProgram_n21(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async admin_create_team(arg0, arg1) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_create_team(arg0, arg1);
+        return result;
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_create_team(arg0, arg1);
+      return result;
+    }
+  }
+  async admin_create_tenant(arg0, arg1, arg2, arg3) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_create_tenant(arg0, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg1), arg2, arg3);
+        return from_candid_Tenant_n25(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_create_tenant(arg0, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg1), arg2, arg3);
+      return from_candid_Tenant_n25(this._uploadFile, this._downloadFile, result);
     }
   }
   async admin_list_activities(arg0, arg1, arg2) {
     if (this.processError) {
       try {
-        const result = await this.actor.admin_list_activities(to_candid_opt_n21(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n22(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg2));
+        const result = await this.actor.admin_list_activities(to_candid_opt_n29(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n30(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg2));
         return from_candid_vec_n5(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.admin_list_activities(to_candid_opt_n21(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n22(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg2));
+      const result = await this.actor.admin_list_activities(to_candid_opt_n29(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n30(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg2));
       return from_candid_vec_n5(this._uploadFile, this._downloadFile, result);
     }
   }
-  async admin_list_enrollments(arg0) {
+  async admin_list_csv_imports(arg0) {
     if (this.processError) {
       try {
-        const result = await this.actor.admin_list_enrollments(to_candid_opt_n26(this._uploadFile, this._downloadFile, arg0));
-        return from_candid_vec_n29(this._uploadFile, this._downloadFile, result);
+        const result = await this.actor.admin_list_csv_imports(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+        return from_candid_vec_n34(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.admin_list_enrollments(to_candid_opt_n26(this._uploadFile, this._downloadFile, arg0));
-      return from_candid_vec_n29(this._uploadFile, this._downloadFile, result);
+      const result = await this.actor.admin_list_csv_imports(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+      return from_candid_vec_n34(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async admin_list_enrollments(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_list_enrollments(to_candid_opt_n44(this._uploadFile, this._downloadFile, arg0));
+        return from_candid_vec_n47(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_list_enrollments(to_candid_opt_n44(this._uploadFile, this._downloadFile, arg0));
+      return from_candid_vec_n47(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async admin_list_insights(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_list_insights(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+        return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_list_insights(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+      return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async admin_list_tenants() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_list_tenants();
+        return from_candid_vec_n58(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_list_tenants();
+      return from_candid_vec_n58(this._uploadFile, this._downloadFile, result);
     }
   }
   async admin_list_users() {
     if (this.processError) {
       try {
         const result = await this.actor.admin_list_users();
-        return from_candid_vec_n36(this._uploadFile, this._downloadFile, result);
+        return from_candid_vec_n59(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.admin_list_users();
-      return from_candid_vec_n36(this._uploadFile, this._downloadFile, result);
+      return from_candid_vec_n59(this._uploadFile, this._downloadFile, result);
     }
   }
   async admin_review_activity(arg0, arg1, arg2) {
     if (this.processError) {
       try {
-        const result = await this.actor.admin_review_activity(arg0, to_candid_ActivityStatus_n23(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
+        const result = await this.actor.admin_review_activity(arg0, to_candid_ActivityStatus_n31(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
         return from_candid_RDActivity_n6(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.admin_review_activity(arg0, to_candid_ActivityStatus_n23(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
+      const result = await this.actor.admin_review_activity(arg0, to_candid_ActivityStatus_n31(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
       return from_candid_RDActivity_n6(this._uploadFile, this._downloadFile, result);
     }
   }
   async admin_review_enrollment(arg0, arg1, arg2) {
     if (this.processError) {
       try {
-        const result = await this.actor.admin_review_enrollment(arg0, to_candid_EnrollmentStatus_n27(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
-        return from_candid_Enrollment_n30(this._uploadFile, this._downloadFile, result);
+        const result = await this.actor.admin_review_enrollment(arg0, to_candid_EnrollmentStatus_n45(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+        return from_candid_Enrollment_n48(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.admin_review_enrollment(arg0, to_candid_EnrollmentStatus_n27(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
-      return from_candid_Enrollment_n30(this._uploadFile, this._downloadFile, result);
+      const result = await this.actor.admin_review_enrollment(arg0, to_candid_EnrollmentStatus_n45(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+      return from_candid_Enrollment_n48(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async admin_run_org_pattern_analysis(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_run_org_pattern_analysis(arg0);
+        return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_run_org_pattern_analysis(arg0);
+      return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async admin_set_llm_config(arg0, arg1) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_set_llm_config(arg0, arg1);
+        return result;
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_set_llm_config(arg0, arg1);
+      return result;
     }
   }
   async admin_set_user_role(arg0, arg1) {
     if (this.processError) {
       try {
-        const result = await this.actor.admin_set_user_role(arg0, to_candid_Role_n41(this._uploadFile, this._downloadFile, arg1));
-        return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+        const result = await this.actor.admin_set_user_role(arg0, to_candid_Role_n64(this._uploadFile, this._downloadFile, arg1));
+        return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.admin_set_user_role(arg0, to_candid_Role_n41(this._uploadFile, this._downloadFile, arg1));
-      return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+      const result = await this.actor.admin_set_user_role(arg0, to_candid_Role_n64(this._uploadFile, this._downloadFile, arg1));
+      return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async admin_update_tenant_theme(arg0, arg1, arg2) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.admin_update_tenant_theme(arg0, arg1, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+        return from_candid_Tenant_n25(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.admin_update_tenant_theme(arg0, arg1, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+      return from_candid_Tenant_n25(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async analyze_activity(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.analyze_activity(arg0);
+        return from_candid_LLMAnalysisResult_n66(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.analyze_activity(arg0);
+      return from_candid_LLMAnalysisResult_n66(this._uploadFile, this._downloadFile, result);
     }
   }
   async complete_retro_session(arg0) {
@@ -36912,46 +37885,88 @@ class Backend {
       return from_candid_RetroSession_n1(this._uploadFile, this._downloadFile, result);
     }
   }
-  async create_activity(arg0) {
+  async confirm_csv_import(arg0, arg1) {
     if (this.processError) {
       try {
-        const result = await this.actor.create_activity(to_candid_CreateActivityInput_n43(this._uploadFile, this._downloadFile, arg0));
-        return from_candid_CreateActivityResult_n47(this._uploadFile, this._downloadFile, result);
+        const result = await this.actor.confirm_csv_import(arg0, to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1));
+        return from_candid_CSVImportHistory_n35(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.create_activity(to_candid_CreateActivityInput_n43(this._uploadFile, this._downloadFile, arg0));
-      return from_candid_CreateActivityResult_n47(this._uploadFile, this._downloadFile, result);
+      const result = await this.actor.confirm_csv_import(arg0, to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1));
+      return from_candid_CSVImportHistory_n35(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async create_activity(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.create_activity(to_candid_CreateActivityInput_n73(this._uploadFile, this._downloadFile, arg0));
+        return from_candid_CreateActivityResult_n77(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.create_activity(to_candid_CreateActivityInput_n73(this._uploadFile, this._downloadFile, arg0));
+      return from_candid_CreateActivityResult_n77(this._uploadFile, this._downloadFile, result);
     }
   }
   async create_experiment(arg0) {
     if (this.processError) {
       try {
-        const result = await this.actor.create_experiment(to_candid_CreateExperimentInput_n55(this._uploadFile, this._downloadFile, arg0));
-        return from_candid_Experiment_n59(this._uploadFile, this._downloadFile, result);
+        const result = await this.actor.create_experiment(to_candid_CreateExperimentInput_n85(this._uploadFile, this._downloadFile, arg0));
+        return from_candid_Experiment_n89(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.create_experiment(to_candid_CreateExperimentInput_n55(this._uploadFile, this._downloadFile, arg0));
-      return from_candid_Experiment_n59(this._uploadFile, this._downloadFile, result);
+      const result = await this.actor.create_experiment(to_candid_CreateExperimentInput_n85(this._uploadFile, this._downloadFile, arg0));
+      return from_candid_Experiment_n89(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async deregister_xr_session(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.deregister_xr_session(arg0);
+        return result;
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.deregister_xr_session(arg0);
+      return result;
     }
   }
   async enroll_in_program(arg0) {
     if (this.processError) {
       try {
         const result = await this.actor.enroll_in_program(arg0);
-        return from_candid_Enrollment_n30(this._uploadFile, this._downloadFile, result);
+        return from_candid_Enrollment_n48(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.enroll_in_program(arg0);
-      return from_candid_Enrollment_n30(this._uploadFile, this._downloadFile, result);
+      return from_candid_Enrollment_n48(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async export_import_errors(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.export_import_errors(arg0);
+        return result;
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.export_import_errors(arg0);
+      return result;
     }
   }
   async export_report_csv(arg0) {
@@ -36968,32 +37983,60 @@ class Backend {
       return result;
     }
   }
+  async generate_form_6765(arg0, arg1) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.generate_form_6765(arg0, arg1);
+        return from_candid_Form6765Data_n93(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.generate_form_6765(arg0, arg1);
+      return from_candid_Form6765Data_n93(this._uploadFile, this._downloadFile, result);
+    }
+  }
   async generate_global_report(arg0, arg1) {
     if (this.processError) {
       try {
         const result = await this.actor.generate_global_report(arg0, arg1);
-        return from_candid_Report_n63(this._uploadFile, this._downloadFile, result);
+        return from_candid_Report_n100(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.generate_global_report(arg0, arg1);
-      return from_candid_Report_n63(this._uploadFile, this._downloadFile, result);
+      return from_candid_Report_n100(this._uploadFile, this._downloadFile, result);
     }
   }
   async generate_user_report(arg0, arg1, arg2) {
     if (this.processError) {
       try {
         const result = await this.actor.generate_user_report(arg0, arg1, arg2);
-        return from_candid_Report_n63(this._uploadFile, this._downloadFile, result);
+        return from_candid_Report_n100(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.generate_user_report(arg0, arg1, arg2);
-      return from_candid_Report_n63(this._uploadFile, this._downloadFile, result);
+      return from_candid_Report_n100(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async get_active_xr_sessions() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.get_active_xr_sessions();
+        return from_candid_vec_n104(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.get_active_xr_sessions();
+      return from_candid_vec_n104(this._uploadFile, this._downloadFile, result);
     }
   }
   async get_audit_trail(arg0, arg1) {
@@ -37010,6 +38053,34 @@ class Backend {
       return result;
     }
   }
+  async get_dept_qre_report(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.get_dept_qre_report(arg0);
+        return result;
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.get_dept_qre_report(arg0);
+      return result;
+    }
+  }
+  async get_form_6765(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.get_form_6765(arg0);
+        return from_candid_opt_n109(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.get_form_6765(arg0);
+      return from_candid_opt_n109(this._uploadFile, this._downloadFile, result);
+    }
+  }
   async get_global_stats() {
     if (this.processError) {
       try {
@@ -37024,74 +38095,242 @@ class Backend {
       return result;
     }
   }
+  async get_llm_config() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.get_llm_config();
+        return result;
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.get_llm_config();
+      return result;
+    }
+  }
   async get_my_profile() {
     if (this.processError) {
       try {
         const result = await this.actor.get_my_profile();
-        return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+        return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.get_my_profile();
-      return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+      return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async get_tenant(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.get_tenant(arg0);
+        return from_candid_opt_n110(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.get_tenant(arg0);
+      return from_candid_opt_n110(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async join_org(arg0, arg1, arg2) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.join_org(arg0, to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg2));
+        return from_candid_OrgMember_n111(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.join_org(arg0, to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg2));
+      return from_candid_OrgMember_n111(this._uploadFile, this._downloadFile, result);
     }
   }
   async list_my_activities(arg0, arg1) {
     if (this.processError) {
       try {
-        const result = await this.actor.list_my_activities(to_candid_opt_n22(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg1));
+        const result = await this.actor.list_my_activities(to_candid_opt_n30(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1));
         return from_candid_vec_n5(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.list_my_activities(to_candid_opt_n22(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg1));
+      const result = await this.actor.list_my_activities(to_candid_opt_n30(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1));
       return from_candid_vec_n5(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async list_my_csv_imports() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.list_my_csv_imports();
+        return from_candid_vec_n34(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.list_my_csv_imports();
+      return from_candid_vec_n34(this._uploadFile, this._downloadFile, result);
     }
   }
   async list_my_experiments() {
     if (this.processError) {
       try {
         const result = await this.actor.list_my_experiments();
-        return from_candid_vec_n67(this._uploadFile, this._downloadFile, result);
+        return from_candid_vec_n113(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.list_my_experiments();
-      return from_candid_vec_n67(this._uploadFile, this._downloadFile, result);
+      return from_candid_vec_n113(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async list_my_forms() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.list_my_forms();
+        return from_candid_vec_n114(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.list_my_forms();
+      return from_candid_vec_n114(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async list_my_insights() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.list_my_insights();
+        return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.list_my_insights();
+      return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async list_my_org_membership() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.list_my_org_membership();
+        return from_candid_vec_n115(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.list_my_org_membership();
+      return from_candid_vec_n115(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async list_org_members(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.list_org_members(arg0);
+        return from_candid_vec_n115(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.list_org_members(arg0);
+      return from_candid_vec_n115(this._uploadFile, this._downloadFile, result);
     }
   }
   async list_programs() {
     if (this.processError) {
       try {
         const result = await this.actor.list_programs();
-        return from_candid_vec_n68(this._uploadFile, this._downloadFile, result);
+        return from_candid_vec_n116(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.list_programs();
-      return from_candid_vec_n68(this._uploadFile, this._downloadFile, result);
+      return from_candid_vec_n116(this._uploadFile, this._downloadFile, result);
     }
   }
   async list_retro_sessions() {
     if (this.processError) {
       try {
         const result = await this.actor.list_retro_sessions();
-        return from_candid_vec_n69(this._uploadFile, this._downloadFile, result);
+        return from_candid_vec_n117(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.list_retro_sessions();
-      return from_candid_vec_n69(this._uploadFile, this._downloadFile, result);
+      return from_candid_vec_n117(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async mark_form_ready(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.mark_form_ready(arg0);
+        return from_candid_Form6765Data_n93(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.mark_form_ready(arg0);
+      return from_candid_Form6765Data_n93(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async preview_csv_import(arg0, arg1, arg2) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.preview_csv_import(arg0, arg1, to_candid_CSVColumnMapping_n118(this._uploadFile, this._downloadFile, arg2));
+        return from_candid_CSVImportPreview_n120(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.preview_csv_import(arg0, arg1, to_candid_CSVColumnMapping_n118(this._uploadFile, this._downloadFile, arg2));
+      return from_candid_CSVImportPreview_n120(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async register_xr_session(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.register_xr_session(arg0);
+        return result;
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.register_xr_session(arg0);
+      return result;
+    }
+  }
+  async run_pattern_analysis() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.run_pattern_analysis();
+        return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.run_pattern_analysis();
+      return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
     }
   }
   async start_retro_session(arg0) {
@@ -37111,79 +38350,135 @@ class Backend {
   async update_experiment(arg0, arg1) {
     if (this.processError) {
       try {
-        const result = await this.actor.update_experiment(arg0, to_candid_CreateExperimentInput_n55(this._uploadFile, this._downloadFile, arg1));
-        return from_candid_Experiment_n59(this._uploadFile, this._downloadFile, result);
+        const result = await this.actor.update_experiment(arg0, to_candid_CreateExperimentInput_n85(this._uploadFile, this._downloadFile, arg1));
+        return from_candid_Experiment_n89(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.update_experiment(arg0, to_candid_CreateExperimentInput_n55(this._uploadFile, this._downloadFile, arg1));
-      return from_candid_Experiment_n59(this._uploadFile, this._downloadFile, result);
+      const result = await this.actor.update_experiment(arg0, to_candid_CreateExperimentInput_n85(this._uploadFile, this._downloadFile, arg1));
+      return from_candid_Experiment_n89(this._uploadFile, this._downloadFile, result);
     }
   }
   async upsert_profile(arg0) {
     if (this.processError) {
       try {
-        const result = await this.actor.upsert_profile(to_candid_opt_n16(this._uploadFile, this._downloadFile, arg0));
-        return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+        const result = await this.actor.upsert_profile(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+        return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
       } catch (e3) {
         this.processError(e3);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.upsert_profile(to_candid_opt_n16(this._uploadFile, this._downloadFile, arg0));
-      return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+      const result = await this.actor.upsert_profile(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+      return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async xr_heartbeat(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.xr_heartbeat(arg0);
+        return result;
+      } catch (e3) {
+        this.processError(e3);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.xr_heartbeat(arg0);
+      return result;
     }
   }
 }
-function from_candid_ActivityStatus_n8(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n9(_uploadFile, _downloadFile, value);
+function from_candid_ActivityStatus_n9(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n10(_uploadFile, _downloadFile, value);
 }
-function from_candid_ActivityType_n10(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n11(_uploadFile, _downloadFile, value);
+function from_candid_ActivityType_n11(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n12(_uploadFile, _downloadFile, value);
 }
-function from_candid_AdminSuggestion_n51(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n52(_uploadFile, _downloadFile, value);
+function from_candid_AdminSuggestion_n81(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n82(_uploadFile, _downloadFile, value);
 }
-function from_candid_ClassificationResult_n49(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n50(_uploadFile, _downloadFile, value);
+function from_candid_BillingMetadata_n27(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n28(_uploadFile, _downloadFile, value);
 }
-function from_candid_CreateActivityResult_n47(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n48(_uploadFile, _downloadFile, value);
+function from_candid_CSVImportHistory_n35(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n36(_uploadFile, _downloadFile, value);
 }
-function from_candid_EligibilityLabel_n14(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n15(_uploadFile, _downloadFile, value);
+function from_candid_CSVImportPreview_n120(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n121(_uploadFile, _downloadFile, value);
 }
-function from_candid_EnrollmentStatus_n32(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n33(_uploadFile, _downloadFile, value);
+function from_candid_CSVImportStatus_n37(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n38(_uploadFile, _downloadFile, value);
 }
-function from_candid_Enrollment_n30(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n31(_uploadFile, _downloadFile, value);
+function from_candid_CSVRowStatus_n42(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n43(_uploadFile, _downloadFile, value);
 }
-function from_candid_ExperimentOutcome_n61(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n62(_uploadFile, _downloadFile, value);
+function from_candid_CSVRowValidation_n40(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n41(_uploadFile, _downloadFile, value);
 }
-function from_candid_Experiment_n59(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n60(_uploadFile, _downloadFile, value);
+function from_candid_ClassificationResult_n79(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n80(_uploadFile, _downloadFile, value);
 }
-function from_candid_ProgramStatus_n19(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n20(_uploadFile, _downloadFile, value);
+function from_candid_CreateActivityResult_n77(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n78(_uploadFile, _downloadFile, value);
+}
+function from_candid_EligibilityLabel_n15(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n16(_uploadFile, _downloadFile, value);
+}
+function from_candid_EnrollmentStatus_n50(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n51(_uploadFile, _downloadFile, value);
+}
+function from_candid_Enrollment_n48(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n49(_uploadFile, _downloadFile, value);
+}
+function from_candid_ExperimentOutcome_n91(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n92(_uploadFile, _downloadFile, value);
+}
+function from_candid_Experiment_n89(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n90(_uploadFile, _downloadFile, value);
+}
+function from_candid_Form6765Data_n93(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n94(_uploadFile, _downloadFile, value);
+}
+function from_candid_Form6765Field_n98(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n99(_uploadFile, _downloadFile, value);
+}
+function from_candid_Form6765Status_n95(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n96(_uploadFile, _downloadFile, value);
+}
+function from_candid_LLMAnalysisResult_n66(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n67(_uploadFile, _downloadFile, value);
+}
+function from_candid_OrgMember_n111(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n112(_uploadFile, _downloadFile, value);
+}
+function from_candid_Organization_n19(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n20(_uploadFile, _downloadFile, value);
+}
+function from_candid_PatternInsight_n54(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n55(_uploadFile, _downloadFile, value);
+}
+function from_candid_PatternType_n56(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n57(_uploadFile, _downloadFile, value);
+}
+function from_candid_ProgramStatus_n23(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n24(_uploadFile, _downloadFile, value);
 }
 function from_candid_RDActivity_n6(_uploadFile, _downloadFile, value) {
   return from_candid_record_n7(_uploadFile, _downloadFile, value);
 }
-function from_candid_RNDProgram_n17(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n18(_uploadFile, _downloadFile, value);
+function from_candid_RNDProgram_n21(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n22(_uploadFile, _downloadFile, value);
 }
-function from_candid_Recommendation_n53(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n54(_uploadFile, _downloadFile, value);
+function from_candid_Recommendation_n83(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n84(_uploadFile, _downloadFile, value);
 }
-function from_candid_ReportScope_n65(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n66(_uploadFile, _downloadFile, value);
+function from_candid_ReportScope_n102(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n103(_uploadFile, _downloadFile, value);
 }
-function from_candid_Report_n63(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n64(_uploadFile, _downloadFile, value);
+function from_candid_Report_n100(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n101(_uploadFile, _downloadFile, value);
 }
 function from_candid_RetroSessionStatus_n3(_uploadFile, _downloadFile, value) {
   return from_candid_variant_n4(_uploadFile, _downloadFile, value);
@@ -37191,33 +38486,93 @@ function from_candid_RetroSessionStatus_n3(_uploadFile, _downloadFile, value) {
 function from_candid_RetroSession_n1(_uploadFile, _downloadFile, value) {
   return from_candid_record_n2(_uploadFile, _downloadFile, value);
 }
-function from_candid_Role_n39(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n40(_uploadFile, _downloadFile, value);
+function from_candid_RiskFlag_n69(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n70(_uploadFile, _downloadFile, value);
 }
-function from_candid_UserProfile_n37(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n38(_uploadFile, _downloadFile, value);
+function from_candid_RiskSeverity_n71(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n72(_uploadFile, _downloadFile, value);
 }
-function from_candid_opt_n12(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : value[0];
+function from_candid_Role_n62(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n63(_uploadFile, _downloadFile, value);
+}
+function from_candid_Tenant_n25(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n26(_uploadFile, _downloadFile, value);
+}
+function from_candid_UserProfile_n60(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n61(_uploadFile, _downloadFile, value);
+}
+function from_candid_XRDeviceType_n107(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n108(_uploadFile, _downloadFile, value);
+}
+function from_candid_XRSession_n105(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n106(_uploadFile, _downloadFile, value);
+}
+function from_candid_opt_n109(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : from_candid_Form6765Data_n93(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n110(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : from_candid_Tenant_n25(_uploadFile, _downloadFile, value[0]);
 }
 function from_candid_opt_n13(_uploadFile, _downloadFile, value) {
   return value.length === 0 ? null : value[0];
 }
-function from_candid_opt_n34(_uploadFile, _downloadFile, value) {
+function from_candid_opt_n14(_uploadFile, _downloadFile, value) {
   return value.length === 0 ? null : value[0];
 }
-function from_candid_opt_n35(_uploadFile, _downloadFile, value) {
+function from_candid_opt_n17(_uploadFile, _downloadFile, value) {
   return value.length === 0 ? null : value[0];
 }
-function from_candid_record_n18(_uploadFile, _downloadFile, value) {
+function from_candid_opt_n52(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n8(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : value[0];
+}
+function from_candid_record_n101(_uploadFile, _downloadFile, value) {
   return {
     id: value.id,
-    status: from_candid_ProgramStatus_n19(_uploadFile, _downloadFile, value.status),
-    updated_at: value.updated_at,
-    name: value.name,
-    description: value.description,
-    created_at: value.created_at,
-    irc_section: value.irc_section
+    period_end: value.period_end,
+    activity_ids: value.activity_ids,
+    generated_at: value.generated_at,
+    period_start: value.period_start,
+    eligible_hours: value.eligible_hours,
+    scope: from_candid_ReportScope_n102(_uploadFile, _downloadFile, value.scope),
+    total_hours: value.total_hours,
+    breakdown_borderline: value.breakdown_borderline,
+    breakdown_ineligible: value.breakdown_ineligible,
+    estimated_qre_value: value.estimated_qre_value,
+    breakdown_eligible: value.breakdown_eligible
+  };
+}
+function from_candid_record_n106(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    user_principal: value.user_principal,
+    data_scope: value.data_scope,
+    device_type: from_candid_XRDeviceType_n107(_uploadFile, _downloadFile, value.device_type),
+    last_heartbeat: value.last_heartbeat,
+    started_at: value.started_at
+  };
+}
+function from_candid_record_n112(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    user_principal: value.user_principal,
+    org_id: value.org_id,
+    role: value.role,
+    team_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.team_id)),
+    dept_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.dept_id)),
+    joined_at: value.joined_at
+  };
+}
+function from_candid_record_n121(_uploadFile, _downloadFile, value) {
+  return {
+    invalid_rows: value.invalid_rows,
+    warning_rows: value.warning_rows,
+    rows: from_candid_vec_n39(_uploadFile, _downloadFile, value.rows),
+    import_id: value.import_id,
+    total_rows: value.total_rows,
+    valid_rows: value.valid_rows
   };
 }
 function from_candid_record_n2(_uploadFile, _downloadFile, value) {
@@ -37233,193 +38588,370 @@ function from_candid_record_n2(_uploadFile, _downloadFile, value) {
     time_range_start: value.time_range_start
   };
 }
-function from_candid_record_n31(_uploadFile, _downloadFile, value) {
+function from_candid_record_n20(_uploadFile, _downloadFile, value) {
   return {
     id: value.id,
-    status: from_candid_EnrollmentStatus_n32(_uploadFile, _downloadFile, value.status),
+    updated_at: value.updated_at,
+    name: value.name,
+    created_at: value.created_at,
+    tenant_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.tenant_id))
+  };
+}
+function from_candid_record_n22(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    status: from_candid_ProgramStatus_n23(_uploadFile, _downloadFile, value.status),
+    updated_at: value.updated_at,
+    name: value.name,
+    description: value.description,
+    created_at: value.created_at,
+    irc_section: value.irc_section
+  };
+}
+function from_candid_record_n26(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    updated_at: value.updated_at,
+    billing_metadata: from_candid_BillingMetadata_n27(_uploadFile, _downloadFile, value.billing_metadata),
+    domain: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.domain)),
+    name: value.name,
+    contact_email: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.contact_email)),
+    created_at: value.created_at,
+    logo_url: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.logo_url)),
+    color_palette: value.color_palette
+  };
+}
+function from_candid_record_n28(_uploadFile, _downloadFile, value) {
+  return {
+    plan: value.plan,
+    billing_email: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.billing_email)),
+    seats: value.seats
+  };
+}
+function from_candid_record_n36(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    error_count: value.error_count,
+    user_principal: value.user_principal,
+    imported_at: value.imported_at,
+    org_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.org_id)),
+    row_count: value.row_count,
+    file_name: value.file_name,
+    success_count: value.success_count,
+    linked_program_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.linked_program_id)),
+    import_status: from_candid_CSVImportStatus_n37(_uploadFile, _downloadFile, value.import_status),
+    import_errors: from_candid_vec_n39(_uploadFile, _downloadFile, value.import_errors)
+  };
+}
+function from_candid_record_n41(_uploadFile, _downloadFile, value) {
+  return {
+    status: from_candid_CSVRowStatus_n42(_uploadFile, _downloadFile, value.status),
+    reasons: value.reasons,
+    row_number: value.row_number,
+    raw_data: value.raw_data
+  };
+}
+function from_candid_record_n49(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    status: from_candid_EnrollmentStatus_n50(_uploadFile, _downloadFile, value.status),
     user_principal: value.user_principal,
     program_id: value.program_id,
     enrolled_at: value.enrolled_at,
-    reviewed_at: record_opt_to_undefined(from_candid_opt_n34(_uploadFile, _downloadFile, value.reviewed_at)),
-    reviewed_by: record_opt_to_undefined(from_candid_opt_n35(_uploadFile, _downloadFile, value.reviewed_by)),
-    review_notes: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.review_notes))
+    reviewed_at: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.reviewed_at)),
+    reviewed_by: record_opt_to_undefined(from_candid_opt_n52(_uploadFile, _downloadFile, value.reviewed_by)),
+    review_notes: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.review_notes))
   };
 }
-function from_candid_record_n38(_uploadFile, _downloadFile, value) {
+function from_candid_record_n55(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    related_activity_ids: value.related_activity_ids,
+    user_principal: value.user_principal,
+    time_window_start: value.time_window_start,
+    org_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.org_id)),
+    description: value.description,
+    pattern_type: from_candid_PatternType_n56(_uploadFile, _downloadFile, value.pattern_type),
+    created_at: value.created_at,
+    suggested_actions: value.suggested_actions,
+    time_window_end: value.time_window_end,
+    confidence_score: value.confidence_score
+  };
+}
+function from_candid_record_n61(_uploadFile, _downloadFile, value) {
   return {
     updated_at: value.updated_at,
-    role: from_candid_Role_n39(_uploadFile, _downloadFile, value.role),
+    org_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.org_id)),
+    role: from_candid_Role_n62(_uploadFile, _downloadFile, value.role),
+    is_in_house_prep: value.is_in_house_prep,
     created_at: value.created_at,
-    email: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.email)),
+    email: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.email)),
+    tenant_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.tenant_id)),
     principal_id: value.principal_id
   };
 }
-function from_candid_record_n48(_uploadFile, _downloadFile, value) {
+function from_candid_record_n67(_uploadFile, _downloadFile, value) {
   return {
-    activity: from_candid_RDActivity_n6(_uploadFile, _downloadFile, value.activity),
-    classification: from_candid_ClassificationResult_n49(_uploadFile, _downloadFile, value.classification)
+    is_mock: value.is_mock,
+    ai_call_timestamp: value.ai_call_timestamp,
+    ai_risk_flags: from_candid_vec_n68(_uploadFile, _downloadFile, value.ai_risk_flags),
+    activity_id: value.activity_id,
+    ai_reasoning: value.ai_reasoning,
+    ai_suggestions: value.ai_suggestions,
+    ai_model_version: value.ai_model_version
   };
 }
-function from_candid_record_n50(_uploadFile, _downloadFile, value) {
+function from_candid_record_n7(_uploadFile, _downloadFile, value) {
   return {
-    eligibility_label: from_candid_EligibilityLabel_n14(_uploadFile, _downloadFile, value.eligibility_label),
+    id: value.id,
+    department_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.department_id)),
+    status: from_candid_ActivityStatus_n9(_uploadFile, _downloadFile, value.status),
+    activity_type: from_candid_ActivityType_n11(_uploadFile, _downloadFile, value.activity_type),
+    user_principal: value.user_principal,
+    title: value.title,
+    updated_at: value.updated_at,
+    supplies: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.supplies)),
+    content_hash: value.content_hash,
+    tags: value.tags,
+    program_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.program_id)),
+    team_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.team_id)),
+    description: value.description,
+    contractors: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.contractors)),
+    end_date: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.end_date)),
+    eligibility_label: from_candid_EligibilityLabel_n15(_uploadFile, _downloadFile, value.eligibility_label),
+    created_at: value.created_at,
+    ai_call_timestamp: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.ai_call_timestamp)),
+    eligibility_score: value.eligibility_score,
+    ai_risk_flags: value.ai_risk_flags,
+    quantum_adjusted_score: value.quantum_adjusted_score,
+    start_date: value.start_date,
+    ai_reasoning: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.ai_reasoning)),
+    admin_notes: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.admin_notes)),
+    agent_reasoning: value.agent_reasoning,
+    wages: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.wages)),
+    hours_spent: value.hours_spent,
+    ai_suggestions: value.ai_suggestions,
+    ai_model_version: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.ai_model_version)),
+    four_part_test_result: value.four_part_test_result
+  };
+}
+function from_candid_record_n70(_uploadFile, _downloadFile, value) {
+  return {
+    description: value.description,
+    severity: from_candid_RiskSeverity_n71(_uploadFile, _downloadFile, value.severity)
+  };
+}
+function from_candid_record_n78(_uploadFile, _downloadFile, value) {
+  return {
+    activity: from_candid_RDActivity_n6(_uploadFile, _downloadFile, value.activity),
+    classification: from_candid_ClassificationResult_n79(_uploadFile, _downloadFile, value.classification)
+  };
+}
+function from_candid_record_n80(_uploadFile, _downloadFile, value) {
+  return {
+    eligibility_label: from_candid_EligibilityLabel_n15(_uploadFile, _downloadFile, value.eligibility_label),
     eligibility_score: value.eligibility_score,
     quantum_adjusted_score: value.quantum_adjusted_score,
     four_part_test: value.four_part_test,
     suggested_tags: value.suggested_tags,
-    admin_suggestion: from_candid_AdminSuggestion_n51(_uploadFile, _downloadFile, value.admin_suggestion),
+    admin_suggestion: from_candid_AdminSuggestion_n81(_uploadFile, _downloadFile, value.admin_suggestion),
     agent_reasoning: value.agent_reasoning
   };
 }
-function from_candid_record_n52(_uploadFile, _downloadFile, value) {
+function from_candid_record_n82(_uploadFile, _downloadFile, value) {
   return {
     notes: value.notes,
-    recommendation: from_candid_Recommendation_n53(_uploadFile, _downloadFile, value.recommendation),
+    recommendation: from_candid_Recommendation_n83(_uploadFile, _downloadFile, value.recommendation),
     confidence: value.confidence
   };
 }
-function from_candid_record_n60(_uploadFile, _downloadFile, value) {
+function from_candid_record_n90(_uploadFile, _downloadFile, value) {
   return {
     id: value.id,
     method: value.method,
     user_principal: value.user_principal,
     updated_at: value.updated_at,
     metrics: value.metrics,
-    linked_activity_id: record_opt_to_undefined(from_candid_opt_n12(_uploadFile, _downloadFile, value.linked_activity_id)),
-    program_id: record_opt_to_undefined(from_candid_opt_n12(_uploadFile, _downloadFile, value.program_id)),
+    linked_activity_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.linked_activity_id)),
+    program_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.program_id)),
     hypothesis: value.hypothesis,
     created_at: value.created_at,
     results_summary: value.results_summary,
-    outcome: from_candid_ExperimentOutcome_n61(_uploadFile, _downloadFile, value.outcome)
+    outcome: from_candid_ExperimentOutcome_n91(_uploadFile, _downloadFile, value.outcome)
   };
 }
-function from_candid_record_n64(_uploadFile, _downloadFile, value) {
+function from_candid_record_n94(_uploadFile, _downloadFile, value) {
   return {
     id: value.id,
+    status: from_candid_Form6765Status_n95(_uploadFile, _downloadFile, value.status),
+    user_principal: value.user_principal,
     period_end: value.period_end,
-    activity_ids: value.activity_ids,
+    part_one_fields: from_candid_vec_n97(_uploadFile, _downloadFile, value.part_one_fields),
     generated_at: value.generated_at,
     period_start: value.period_start,
-    eligible_hours: value.eligible_hours,
-    scope: from_candid_ReportScope_n65(_uploadFile, _downloadFile, value.scope),
-    total_hours: value.total_hours,
-    breakdown_borderline: value.breakdown_borderline,
-    breakdown_ineligible: value.breakdown_ineligible,
-    estimated_qre_value: value.estimated_qre_value,
-    breakdown_eligible: value.breakdown_eligible
+    part_two_fields: from_candid_vec_n97(_uploadFile, _downloadFile, value.part_two_fields),
+    narrative: value.narrative,
+    credit_computation: value.credit_computation,
+    part_three_fields: from_candid_vec_n97(_uploadFile, _downloadFile, value.part_three_fields)
   };
 }
-function from_candid_record_n7(_uploadFile, _downloadFile, value) {
+function from_candid_record_n99(_uploadFile, _downloadFile, value) {
   return {
-    id: value.id,
-    status: from_candid_ActivityStatus_n8(_uploadFile, _downloadFile, value.status),
-    activity_type: from_candid_ActivityType_n10(_uploadFile, _downloadFile, value.activity_type),
-    user_principal: value.user_principal,
-    title: value.title,
-    updated_at: value.updated_at,
-    content_hash: value.content_hash,
-    tags: value.tags,
-    program_id: record_opt_to_undefined(from_candid_opt_n12(_uploadFile, _downloadFile, value.program_id)),
-    description: value.description,
-    end_date: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.end_date)),
-    eligibility_label: from_candid_EligibilityLabel_n14(_uploadFile, _downloadFile, value.eligibility_label),
-    created_at: value.created_at,
-    eligibility_score: value.eligibility_score,
-    quantum_adjusted_score: value.quantum_adjusted_score,
-    start_date: value.start_date,
-    admin_notes: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.admin_notes)),
-    agent_reasoning: value.agent_reasoning,
-    hours_spent: value.hours_spent,
-    four_part_test_result: value.four_part_test_result
+    value: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.value)),
+    is_required: value.is_required,
+    field_label: value.field_label,
+    is_auto_populated: value.is_auto_populated,
+    field_id: value.field_id
   };
 }
-function from_candid_variant_n11(_uploadFile, _downloadFile, value) {
+function from_candid_variant_n10(_uploadFile, _downloadFile, value) {
+  return "submitted" in value ? "submitted" : "approved" in value ? "approved" : "rejected" in value ? "rejected" : "draft" in value ? "draft" : value;
+}
+function from_candid_variant_n103(_uploadFile, _downloadFile, value) {
+  return "user" in value ? "user" : "global" in value ? "global" : value;
+}
+function from_candid_variant_n108(_uploadFile, _downloadFile, value) {
+  return "other" in value ? "other" : "quest" in value ? "quest" : "hololens" in value ? "hololens" : "webxr" in value ? "webxr" : "vision_pro" in value ? "vision_pro" : value;
+}
+function from_candid_variant_n12(_uploadFile, _downloadFile, value) {
   return "retroactive" in value ? "retroactive" : "ongoing" in value ? "ongoing" : value;
 }
-function from_candid_variant_n15(_uploadFile, _downloadFile, value) {
+function from_candid_variant_n16(_uploadFile, _downloadFile, value) {
   return "borderline" in value ? "borderline" : "ineligible" in value ? "ineligible" : "eligible" in value ? "eligible" : value;
 }
-function from_candid_variant_n20(_uploadFile, _downloadFile, value) {
+function from_candid_variant_n24(_uploadFile, _downloadFile, value) {
   return "active" in value ? "active" : "inactive" in value ? "inactive" : value;
 }
-function from_candid_variant_n33(_uploadFile, _downloadFile, value) {
-  return "pending" in value ? "pending" : "approved" in value ? "approved" : "rejected" in value ? "rejected" : value;
+function from_candid_variant_n38(_uploadFile, _downloadFile, value) {
+  return "completed" in value ? "completed" : "error" in value ? "error" : "processing" in value ? "processing" : "partial" in value ? "partial" : value;
 }
 function from_candid_variant_n4(_uploadFile, _downloadFile, value) {
   return "active" in value ? "active" : "completed" in value ? "completed" : value;
 }
-function from_candid_variant_n40(_uploadFile, _downloadFile, value) {
+function from_candid_variant_n43(_uploadFile, _downloadFile, value) {
+  return "warning" in value ? "warning" : "valid" in value ? "valid" : "invalid" in value ? "invalid" : value;
+}
+function from_candid_variant_n51(_uploadFile, _downloadFile, value) {
+  return "pending" in value ? "pending" : "approved" in value ? "approved" : "rejected" in value ? "rejected" : value;
+}
+function from_candid_variant_n57(_uploadFile, _downloadFile, value) {
+  return "credential_gap" in value ? "credential_gap" : "hours_trend" in value ? "hours_trend" : "high_scrutiny" in value ? "high_scrutiny" : "vague_descriptions" in value ? "vague_descriptions" : "likely_missed" in value ? "likely_missed" : value;
+}
+function from_candid_variant_n63(_uploadFile, _downloadFile, value) {
   return "admin" in value ? "admin" : "user" in value ? "user" : value;
 }
-function from_candid_variant_n54(_uploadFile, _downloadFile, value) {
+function from_candid_variant_n72(_uploadFile, _downloadFile, value) {
+  return "low" in value ? "low" : "high" in value ? "high" : "medium" in value ? "medium" : value;
+}
+function from_candid_variant_n84(_uploadFile, _downloadFile, value) {
   return "reject" in value ? "reject" : "approve" in value ? "approve" : "more_info" in value ? "more_info" : value;
 }
-function from_candid_variant_n62(_uploadFile, _downloadFile, value) {
+function from_candid_variant_n92(_uploadFile, _downloadFile, value) {
   return "failure" in value ? "failure" : "inconclusive" in value ? "inconclusive" : "success" in value ? "success" : value;
 }
-function from_candid_variant_n66(_uploadFile, _downloadFile, value) {
-  return "user" in value ? "user" : "global" in value ? "global" : value;
+function from_candid_variant_n96(_uploadFile, _downloadFile, value) {
+  return "submitted" in value ? "submitted" : "draft" in value ? "draft" : "ready" in value ? "ready" : value;
 }
-function from_candid_variant_n9(_uploadFile, _downloadFile, value) {
-  return "submitted" in value ? "submitted" : "approved" in value ? "approved" : "rejected" in value ? "rejected" : "draft" in value ? "draft" : value;
+function from_candid_vec_n104(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_XRSession_n105(_uploadFile, _downloadFile, x3));
 }
-function from_candid_vec_n29(_uploadFile, _downloadFile, value) {
-  return value.map((x3) => from_candid_Enrollment_n30(_uploadFile, _downloadFile, x3));
+function from_candid_vec_n113(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_Experiment_n89(_uploadFile, _downloadFile, x3));
 }
-function from_candid_vec_n36(_uploadFile, _downloadFile, value) {
-  return value.map((x3) => from_candid_UserProfile_n37(_uploadFile, _downloadFile, x3));
+function from_candid_vec_n114(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_Form6765Data_n93(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n115(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_OrgMember_n111(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n116(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_RNDProgram_n21(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n117(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_RetroSession_n1(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n34(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_CSVImportHistory_n35(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n39(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_CSVRowValidation_n40(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n47(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_Enrollment_n48(_uploadFile, _downloadFile, x3));
 }
 function from_candid_vec_n5(_uploadFile, _downloadFile, value) {
   return value.map((x3) => from_candid_RDActivity_n6(_uploadFile, _downloadFile, x3));
 }
-function from_candid_vec_n67(_uploadFile, _downloadFile, value) {
-  return value.map((x3) => from_candid_Experiment_n59(_uploadFile, _downloadFile, x3));
+function from_candid_vec_n53(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_PatternInsight_n54(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n58(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_Tenant_n25(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n59(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_UserProfile_n60(_uploadFile, _downloadFile, x3));
 }
 function from_candid_vec_n68(_uploadFile, _downloadFile, value) {
-  return value.map((x3) => from_candid_RNDProgram_n17(_uploadFile, _downloadFile, x3));
+  return value.map((x3) => from_candid_RiskFlag_n69(_uploadFile, _downloadFile, x3));
 }
-function from_candid_vec_n69(_uploadFile, _downloadFile, value) {
-  return value.map((x3) => from_candid_RetroSession_n1(_uploadFile, _downloadFile, x3));
+function from_candid_vec_n97(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_Form6765Field_n98(_uploadFile, _downloadFile, x3));
 }
-function to_candid_ActivityStatus_n23(_uploadFile, _downloadFile, value) {
-  return to_candid_variant_n24(_uploadFile, _downloadFile, value);
+function to_candid_ActivityStatus_n31(_uploadFile, _downloadFile, value) {
+  return to_candid_variant_n32(_uploadFile, _downloadFile, value);
 }
-function to_candid_ActivityType_n45(_uploadFile, _downloadFile, value) {
+function to_candid_ActivityType_n75(_uploadFile, _downloadFile, value) {
+  return to_candid_variant_n76(_uploadFile, _downloadFile, value);
+}
+function to_candid_CSVColumnMapping_n118(_uploadFile, _downloadFile, value) {
+  return to_candid_record_n119(_uploadFile, _downloadFile, value);
+}
+function to_candid_CreateActivityInput_n73(_uploadFile, _downloadFile, value) {
+  return to_candid_record_n74(_uploadFile, _downloadFile, value);
+}
+function to_candid_CreateExperimentInput_n85(_uploadFile, _downloadFile, value) {
+  return to_candid_record_n86(_uploadFile, _downloadFile, value);
+}
+function to_candid_EnrollmentStatus_n45(_uploadFile, _downloadFile, value) {
   return to_candid_variant_n46(_uploadFile, _downloadFile, value);
 }
-function to_candid_CreateActivityInput_n43(_uploadFile, _downloadFile, value) {
-  return to_candid_record_n44(_uploadFile, _downloadFile, value);
+function to_candid_ExperimentOutcome_n87(_uploadFile, _downloadFile, value) {
+  return to_candid_variant_n88(_uploadFile, _downloadFile, value);
 }
-function to_candid_CreateExperimentInput_n55(_uploadFile, _downloadFile, value) {
-  return to_candid_record_n56(_uploadFile, _downloadFile, value);
+function to_candid_Role_n64(_uploadFile, _downloadFile, value) {
+  return to_candid_variant_n65(_uploadFile, _downloadFile, value);
 }
-function to_candid_EnrollmentStatus_n27(_uploadFile, _downloadFile, value) {
-  return to_candid_variant_n28(_uploadFile, _downloadFile, value);
-}
-function to_candid_ExperimentOutcome_n57(_uploadFile, _downloadFile, value) {
-  return to_candid_variant_n58(_uploadFile, _downloadFile, value);
-}
-function to_candid_Role_n41(_uploadFile, _downloadFile, value) {
-  return to_candid_variant_n42(_uploadFile, _downloadFile, value);
-}
-function to_candid_opt_n16(_uploadFile, _downloadFile, value) {
+function to_candid_opt_n18(_uploadFile, _downloadFile, value) {
   return value === null ? candid_none() : candid_some(value);
 }
-function to_candid_opt_n21(_uploadFile, _downloadFile, value) {
+function to_candid_opt_n29(_uploadFile, _downloadFile, value) {
   return value === null ? candid_none() : candid_some(value);
 }
-function to_candid_opt_n22(_uploadFile, _downloadFile, value) {
-  return value === null ? candid_none() : candid_some(to_candid_ActivityStatus_n23(_uploadFile, _downloadFile, value));
+function to_candid_opt_n30(_uploadFile, _downloadFile, value) {
+  return value === null ? candid_none() : candid_some(to_candid_ActivityStatus_n31(_uploadFile, _downloadFile, value));
 }
-function to_candid_opt_n25(_uploadFile, _downloadFile, value) {
+function to_candid_opt_n33(_uploadFile, _downloadFile, value) {
   return value === null ? candid_none() : candid_some(value);
 }
-function to_candid_opt_n26(_uploadFile, _downloadFile, value) {
-  return value === null ? candid_none() : candid_some(to_candid_EnrollmentStatus_n27(_uploadFile, _downloadFile, value));
+function to_candid_opt_n44(_uploadFile, _downloadFile, value) {
+  return value === null ? candid_none() : candid_some(to_candid_EnrollmentStatus_n45(_uploadFile, _downloadFile, value));
 }
-function to_candid_record_n44(_uploadFile, _downloadFile, value) {
+function to_candid_record_n119(_uploadFile, _downloadFile, value) {
   return {
-    activity_type: to_candid_ActivityType_n45(_uploadFile, _downloadFile, value.activity_type),
+    hours: value.hours,
+    supplies: value.supplies ? candid_some(value.supplies) : candid_none(),
+    date: value.date ? candid_some(value.date) : candid_none(),
+    tags: value.tags ? candid_some(value.tags) : candid_none(),
+    program_id: value.program_id ? candid_some(value.program_id) : candid_none(),
+    description: value.description,
+    contractors: value.contractors ? candid_some(value.contractors) : candid_none(),
+    wages: value.wages ? candid_some(value.wages) : candid_none(),
+    project: value.project ? candid_some(value.project) : candid_none()
+  };
+}
+function to_candid_record_n74(_uploadFile, _downloadFile, value) {
+  return {
+    activity_type: to_candid_ActivityType_n75(_uploadFile, _downloadFile, value.activity_type),
     title: value.title,
     tags: value.tags,
     program_id: value.program_id ? candid_some(value.program_id) : candid_none(),
@@ -37429,7 +38961,7 @@ function to_candid_record_n44(_uploadFile, _downloadFile, value) {
     hours_spent: value.hours_spent
   };
 }
-function to_candid_record_n56(_uploadFile, _downloadFile, value) {
+function to_candid_record_n86(_uploadFile, _downloadFile, value) {
   return {
     method: value.method,
     metrics: value.metrics,
@@ -37437,10 +38969,10 @@ function to_candid_record_n56(_uploadFile, _downloadFile, value) {
     program_id: value.program_id ? candid_some(value.program_id) : candid_none(),
     hypothesis: value.hypothesis,
     results_summary: value.results_summary,
-    outcome: to_candid_ExperimentOutcome_n57(_uploadFile, _downloadFile, value.outcome)
+    outcome: to_candid_ExperimentOutcome_n87(_uploadFile, _downloadFile, value.outcome)
   };
 }
-function to_candid_variant_n24(_uploadFile, _downloadFile, value) {
+function to_candid_variant_n32(_uploadFile, _downloadFile, value) {
   return value == "submitted" ? {
     submitted: null
   } : value == "approved" ? {
@@ -37451,7 +38983,7 @@ function to_candid_variant_n24(_uploadFile, _downloadFile, value) {
     draft: null
   } : value;
 }
-function to_candid_variant_n28(_uploadFile, _downloadFile, value) {
+function to_candid_variant_n46(_uploadFile, _downloadFile, value) {
   return value == "pending" ? {
     pending: null
   } : value == "approved" ? {
@@ -37460,21 +38992,21 @@ function to_candid_variant_n28(_uploadFile, _downloadFile, value) {
     rejected: null
   } : value;
 }
-function to_candid_variant_n42(_uploadFile, _downloadFile, value) {
+function to_candid_variant_n65(_uploadFile, _downloadFile, value) {
   return value == "admin" ? {
     admin: null
   } : value == "user" ? {
     user: null
   } : value;
 }
-function to_candid_variant_n46(_uploadFile, _downloadFile, value) {
+function to_candid_variant_n76(_uploadFile, _downloadFile, value) {
   return value == "retroactive" ? {
     retroactive: null
   } : value == "ongoing" ? {
     ongoing: null
   } : value;
 }
-function to_candid_variant_n58(_uploadFile, _downloadFile, value) {
+function to_candid_variant_n88(_uploadFile, _downloadFile, value) {
   return value == "failure" ? {
     failure: null
   } : value == "inconclusive" ? {
@@ -37687,7 +39219,22 @@ const USER_NAV = [
     label: "Experiments",
     icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FlaskConical, { className: "w-4 h-4" })
   },
-  { to: "/reports", label: "Reports", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(ChartColumn, { className: "w-4 h-4" }) }
+  { to: "/reports", label: "Reports", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(ChartColumn, { className: "w-4 h-4" }) },
+  {
+    to: "/csv-import",
+    label: "CSV Import",
+    icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FileSpreadsheet, { className: "w-4 h-4" })
+  },
+  {
+    to: "/form-6765",
+    label: "Form 6765",
+    icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FileText, { className: "w-4 h-4" })
+  },
+  {
+    to: "/mcp/activities",
+    label: "MCP Dashboard",
+    icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Cpu, { className: "w-4 h-4" })
+  }
 ];
 const ADMIN_NAV = [
   {
@@ -37709,6 +39256,11 @@ const ADMIN_NAV = [
     to: "/admin/reports",
     label: "Reports",
     icon: /* @__PURE__ */ jsxRuntimeExports.jsx(ChartColumn, { className: "w-4 h-4" })
+  },
+  {
+    to: "/admin/tenants",
+    label: "Tenants",
+    icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Building2, { className: "w-4 h-4" })
   }
 ];
 function truncatePrincipal$2(p2) {
@@ -39177,6 +40729,196 @@ function QuickLink({
     }
   );
 }
+const PATTERN_TYPE_STYLES$1 = {
+  hours_trend: {
+    pill: "bg-primary/15 text-primary border-primary/20",
+    label: "Hours Trend"
+  },
+  vague_descriptions: {
+    pill: "bg-amber-500/15 text-amber-400 border-amber-500/20",
+    label: "Vague Descriptions"
+  },
+  likely_missed: {
+    pill: "bg-green-500/15 text-green-400 border-green-500/20",
+    label: "Likely Missed"
+  },
+  high_scrutiny: {
+    pill: "bg-destructive/15 text-destructive border-destructive/20",
+    label: "High IRS Scrutiny"
+  },
+  credential_gap: {
+    pill: "bg-indigo-500/15 text-indigo-400 border-indigo-500/20",
+    label: "Credential Gap"
+  }
+};
+function OrgPatternInsightsSection() {
+  const { actor, isFetching } = useBackend();
+  const [insights, setInsights] = reactExports.useState([]);
+  const [_orgs, _setOrgs] = reactExports.useState([]);
+  const [loading, setLoading] = reactExports.useState(false);
+  const [running, setRunning] = reactExports.useState(false);
+  reactExports.useEffect(() => {
+    if (!actor || isFetching) return;
+    setLoading(true);
+    Promise.all([actor.admin_list_insights(null)]).then(([ins]) => setInsights(ins)).catch(() => {
+    }).finally(() => setLoading(false));
+  }, [actor, isFetching]);
+  const handleRunAnalysis = async () => {
+    var _a3;
+    if (!actor) return;
+    setRunning(true);
+    try {
+      const firstOrgId = ((_a3 = _orgs[0]) == null ? void 0 : _a3.id) ?? "global";
+      const results = await actor.admin_run_org_pattern_analysis(firstOrgId);
+      setInsights((prev) => {
+        const ids = new Set(results.map((r2) => r2.id));
+        return [...results, ...prev.filter((p2) => !ids.has(p2.id))];
+      });
+    } catch (_e2) {
+    } finally {
+      setRunning(false);
+    }
+  };
+  const top5 = insights.slice(0, 5);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { "data-ocid": "admin.org_insights.section", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between mb-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-sm font-medium text-muted-foreground uppercase tracking-wider", children: "Org Pattern Insights" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary uppercase tracking-wider", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Brain, { className: "w-2.5 h-2.5" }),
+          "AI"
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "button",
+        {
+          type: "button",
+          onClick: handleRunAnalysis,
+          disabled: running || !actor,
+          "data-ocid": "admin.org_insights.run_analysis_button",
+          className: "inline-flex items-center gap-1.5 rounded-md border border-border bg-card/60 px-3 py-1.5 text-xs text-muted-foreground hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-smooth disabled:opacity-50 disabled:cursor-not-allowed",
+          children: [
+            running ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "w-3 h-3 animate-spin" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(TrendingUp, { className: "w-3 h-3" }),
+            running ? "Running…" : "Run Org Analysis"
+          ]
+        }
+      )
+    ] }),
+    loading ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2", "data-ocid": "admin.org_insights.loading_state", children: [1, 2, 3].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-14 rounded-lg" }, i)) }) : top5.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "div",
+      {
+        className: "flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card/40 py-10 text-center",
+        "data-ocid": "admin.org_insights.empty_state",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Brain, { className: "w-9 h-9 text-muted-foreground/30 mb-3" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground font-medium", children: "No org-level insights yet" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted-foreground mt-1", children: [
+            "Click ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-primary", children: "Run Org Analysis" }),
+            " to scan all organizations"
+          ] })
+        ]
+      }
+    ) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "rounded-lg border border-border bg-card overflow-hidden divide-y divide-border", children: top5.map((insight, idx) => {
+      const style2 = PATTERN_TYPE_STYLES$1[insight.pattern_type] ?? PATTERN_TYPE_STYLES$1.credential_gap;
+      return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "div",
+        {
+          className: "flex items-start gap-3 px-4 py-3 hover:bg-secondary/20 transition-smooth",
+          "data-ocid": `admin.org_insights.item.${idx + 1}`,
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "span",
+              {
+                className: cn(
+                  "mt-0.5 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider shrink-0",
+                  style2.pill
+                ),
+                children: style2.label
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1 min-w-0", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-foreground line-clamp-2 leading-relaxed", children: insight.description }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[10px] text-muted-foreground mt-0.5", children: [
+                insight.related_activity_ids.length,
+                " activities ·",
+                " ",
+                Math.round(insight.confidence_score * 100),
+                "% confidence"
+              ] })
+            ] })
+          ]
+        },
+        insight.id
+      );
+    }) })
+  ] });
+}
+function DeptQREOverviewSection() {
+  const { actor, isFetching } = useBackend();
+  const [reports, _setReports] = reactExports.useState([]);
+  const [loading, setLoading] = reactExports.useState(false);
+  reactExports.useEffect(() => {
+    if (!actor || isFetching) return;
+    setLoading(false);
+  }, [actor, isFetching]);
+  const fmtUSD = (v2) => `${v2.toLocaleString("en-US", { maximumFractionDigits: 0 })}`.replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    ","
+  );
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { "data-ocid": "admin.dept_qre.section", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between mb-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-sm font-medium text-muted-foreground uppercase tracking-wider", children: "Department QRE Overview" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        Link,
+        {
+          to: "/admin/activities",
+          className: "text-xs text-muted-foreground hover:text-primary transition-smooth",
+          "data-ocid": "admin.dept_qre.org_management_link",
+          children: "Org Management (coming soon)"
+        }
+      )
+    ] }),
+    loading ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2", "data-ocid": "admin.dept_qre.loading_state", children: [1, 2, 3].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10" }, i)) }) : reports.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "div",
+      {
+        className: "flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card/40 py-10 text-center",
+        "data-ocid": "admin.dept_qre.empty_state",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Building2, { className: "w-9 h-9 text-muted-foreground/30 mb-3" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground font-medium", children: "No departments configured" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-1", children: "Create an organization to enable department reporting" })
+        ]
+      }
+    ) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "rounded-lg border border-border bg-card overflow-hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full text-xs", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { className: "bg-secondary/40 border-b border-border", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left px-4 py-2.5 font-medium text-muted-foreground", children: "Department" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right px-4 py-2.5 font-medium text-muted-foreground", children: "Total Hours" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right px-4 py-2.5 font-medium text-muted-foreground", children: "Eligible Hours" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right px-4 py-2.5 font-medium text-muted-foreground", children: "Est. QRE ($)" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right px-4 py-2.5 font-medium text-muted-foreground", children: "Risk Flags" })
+      ] }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { className: "divide-y divide-border", children: reports.map((r2, idx) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "tr",
+        {
+          className: "hover:bg-secondary/20 transition-smooth",
+          "data-ocid": `admin.dept_qre.item.${idx + 1}`,
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3 font-medium text-foreground", children: r2.dept_name }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3 text-right font-score text-muted-foreground", children: r2.total_hours.toFixed(1) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3 text-right font-score text-eligible", children: r2.eligible_hours.toFixed(1) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3 text-right font-score text-foreground", children: fmtUSD(r2.total_qre_value) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3 text-right", children: Number(r2.risk_flag_count) > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-flex items-center gap-1 text-destructive", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(TriangleAlert, { className: "w-3 h-3" }),
+              Number(r2.risk_flag_count)
+            ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: "—" }) })
+          ]
+        },
+        r2.dept_id
+      )) })
+    ] }) })
+  ] });
+}
 function AdminDashboardPage() {
   const { actor, isFetching } = useBackend();
   const navigate = useNavigate();
@@ -39372,7 +41114,9 @@ function AdminDashboardPage() {
           act.id
         )) })
       ] }) })
-    ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(OrgPatternInsightsSection, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(DeptQREOverviewSection, {})
   ] }) });
 }
 const STATUS_OPTIONS = [
@@ -42457,7 +44201,7 @@ function equalArrays$2(array2, other, bitmask, customizer, equalFunc, stack) {
   if (arrStacked && othStacked) {
     return arrStacked == other && othStacked == array2;
   }
-  var index2 = -1, result = true, seen = bitmask & COMPARE_UNORDERED_FLAG$3 ? new SetCache$1() : void 0;
+  var index2 = -1, result = true, seen2 = bitmask & COMPARE_UNORDERED_FLAG$3 ? new SetCache$1() : void 0;
   stack.set(array2, other);
   stack.set(other, array2);
   while (++index2 < arrLength) {
@@ -42472,10 +44216,10 @@ function equalArrays$2(array2, other, bitmask, customizer, equalFunc, stack) {
       result = false;
       break;
     }
-    if (seen) {
+    if (seen2) {
       if (!arraySome$1(other, function(othValue2, othIndex) {
-        if (!cacheHas$1(seen, othIndex) && (arrValue === othValue2 || equalFunc(arrValue, othValue2, bitmask, customizer, stack))) {
-          return seen.push(othIndex);
+        if (!cacheHas$1(seen2, othIndex) && (arrValue === othValue2 || equalFunc(arrValue, othValue2, bitmask, customizer, stack))) {
+          return seen2.push(othIndex);
         }
       })) {
         result = false;
@@ -43097,7 +44841,7 @@ var _createSet = createSet$1;
 var SetCache = _SetCache, arrayIncludes = _arrayIncludes, arrayIncludesWith = _arrayIncludesWith, cacheHas = _cacheHas, createSet = _createSet, setToArray = _setToArray;
 var LARGE_ARRAY_SIZE = 200;
 function baseUniq$1(array2, iteratee, comparator) {
-  var index2 = -1, includes = arrayIncludes, length = array2.length, isCommon = true, result = [], seen = result;
+  var index2 = -1, includes = arrayIncludes, length = array2.length, isCommon = true, result = [], seen2 = result;
   if (comparator) {
     isCommon = false;
     includes = arrayIncludesWith;
@@ -43108,28 +44852,28 @@ function baseUniq$1(array2, iteratee, comparator) {
     }
     isCommon = false;
     includes = cacheHas;
-    seen = new SetCache();
+    seen2 = new SetCache();
   } else {
-    seen = iteratee ? [] : result;
+    seen2 = iteratee ? [] : result;
   }
   outer:
     while (++index2 < length) {
       var value = array2[index2], computed = iteratee ? iteratee(value) : value;
       value = comparator || value !== 0 ? value : 0;
       if (isCommon && computed === computed) {
-        var seenIndex = seen.length;
+        var seenIndex = seen2.length;
         while (seenIndex--) {
-          if (seen[seenIndex] === computed) {
+          if (seen2[seenIndex] === computed) {
             continue outer;
           }
         }
         if (iteratee) {
-          seen.push(computed);
+          seen2.push(computed);
         }
         result.push(value);
-      } else if (!includes(seen, computed, comparator)) {
-        if (seen !== result) {
-          seen.push(computed);
+      } else if (!includes(seen2, computed, comparator)) {
+        if (seen2 !== result) {
+          seen2.push(computed);
         }
         result.push(value);
       }
@@ -44479,10 +46223,10 @@ _defineProperty$t(Tooltip, "defaultProps", {
   wrapperStyle: {}
 });
 var root = _root;
-var now$1 = function() {
+var now$2 = function() {
   return root.Date.now();
 };
-var now_1 = now$1;
+var now_1 = now$2;
 var reWhitespace = /\s/;
 function trimmedEndIndex$1(string2) {
   var index2 = string2.length;
@@ -44522,7 +46266,7 @@ function toNumber$2(value) {
   return isBinary || reIsOctal.test(value) ? freeParseInt(value.slice(2), isBinary ? 2 : 8) : reIsBadHex.test(value) ? NAN : +value;
 }
 var toNumber_1 = toNumber$2;
-var isObject$2 = isObject_1, now = now_1, toNumber$1 = toNumber_1;
+var isObject$2 = isObject_1, now$1 = now_1, toNumber$1 = toNumber_1;
 var FUNC_ERROR_TEXT$1 = "Expected a function";
 var nativeMax$1 = Math.max, nativeMin = Math.min;
 function debounce$1(func, wait, options) {
@@ -44558,7 +46302,7 @@ function debounce$1(func, wait, options) {
     return lastCallTime === void 0 || timeSinceLastCall >= wait || timeSinceLastCall < 0 || maxing && timeSinceLastInvoke >= maxWait;
   }
   function timerExpired() {
-    var time2 = now();
+    var time2 = now$1();
     if (shouldInvoke(time2)) {
       return trailingEdge(time2);
     }
@@ -44580,10 +46324,10 @@ function debounce$1(func, wait, options) {
     lastArgs = lastCallTime = lastThis = timerId = void 0;
   }
   function flush() {
-    return timerId === void 0 ? result : trailingEdge(now());
+    return timerId === void 0 ? result : trailingEdge(now$1());
   }
   function debounced() {
-    var time2 = now(), isInvoking = shouldInvoke(time2);
+    var time2 = now$1(), isInvoking = shouldInvoke(time2);
     lastArgs = arguments;
     lastThis = this;
     lastCallTime = time2;
@@ -60145,6 +61889,128 @@ function AdminReportsPage() {
     )
   ] }) });
 }
+const now = /* @__PURE__ */ new Date();
+const threeMonthsAgo = new Date(now);
+threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+const windowStart = threeMonthsAgo.toISOString().split("T")[0];
+const windowEnd = now.toISOString().split("T")[0];
+const MOCK_INSIGHTS = [
+  {
+    id: "insight_1",
+    user_principal: "2vxsx-fae",
+    org_id: void 0,
+    pattern_type: PatternType.hours_trend,
+    description: "Blockchain R&D hours are up 40% this quarter compared to last quarter. Consider reviewing for uncaptured contractor hours.",
+    time_window_start: windowStart,
+    time_window_end: windowEnd,
+    related_activity_ids: ["act_001", "act_002", "act_007"],
+    suggested_actions: [
+      "Review contractor invoices for R&D-eligible work",
+      "Log any blockchain experimentation sessions not yet captured"
+    ],
+    confidence_score: 0.87,
+    created_at: BigInt(Date.now()) * 1000000n
+  },
+  {
+    id: "insight_2",
+    user_principal: "2vxsx-fae",
+    org_id: void 0,
+    pattern_type: PatternType.vague_descriptions,
+    description: "5 activities in Project Alpha have descriptions under 80 characters. Shorter descriptions reduce IRS defensibility.",
+    time_window_start: windowStart,
+    time_window_end: windowEnd,
+    related_activity_ids: [
+      "act_003",
+      "act_004",
+      "act_005",
+      "act_008",
+      "act_009"
+    ],
+    suggested_actions: [
+      "Edit each activity to include hypothesis, method, and outcome",
+      "Target 150+ characters per description for strong IRS defensibility"
+    ],
+    confidence_score: 0.94,
+    created_at: BigInt(Date.now() - 36e5) * 1000000n
+  },
+  {
+    id: "insight_3",
+    user_principal: "2vxsx-fae",
+    org_id: void 0,
+    pattern_type: PatternType.likely_missed,
+    description: "Based on similar activity patterns, you may have 3 uncaptured R&D activities in the ML inference optimization area from Q3.",
+    time_window_start: windowStart,
+    time_window_end: windowEnd,
+    related_activity_ids: ["act_010"],
+    suggested_actions: [
+      "Use Retro Capture to log ML optimization experiments from Q3",
+      "Check git commit history for experimentation branches during this period"
+    ],
+    confidence_score: 0.72,
+    created_at: BigInt(Date.now() - 72e5) * 1000000n
+  },
+  {
+    id: "insight_4",
+    user_principal: "2vxsx-fae",
+    org_id: void 0,
+    pattern_type: PatternType.high_scrutiny,
+    description: "2 activities have quantum-adjusted scores below 60 with hours above 100. These carry elevated IRS scrutiny risk.",
+    time_window_start: windowStart,
+    time_window_end: windowEnd,
+    related_activity_ids: ["act_006", "act_011"],
+    suggested_actions: [
+      "Add contemporaneous records (emails, code commits, meeting notes) for these activities",
+      "Consider splitting large activities into sub-experiments with individual documentation"
+    ],
+    confidence_score: 0.91,
+    created_at: BigInt(Date.now() - 108e5) * 1000000n
+  }
+];
+const PATTERN_LABELS = {
+  hours_trend: "Hours Trend",
+  vague_descriptions: "Vague Descriptions",
+  likely_missed: "Likely Missed Activities",
+  high_scrutiny: "High IRS Scrutiny",
+  credential_gap: "Credential Gap"
+};
+const PATTERN_BADGE_CLASSES = {
+  hours_trend: "bg-primary/15 text-primary",
+  vague_descriptions: "bg-amber-500/15 text-amber-400",
+  likely_missed: "bg-blue-500/15 text-blue-400",
+  high_scrutiny: "bg-destructive/15 text-destructive",
+  credential_gap: "bg-secondary text-muted-foreground"
+};
+function usePatterns() {
+  const [insights, setInsights] = reactExports.useState([]);
+  const [analyzing, setAnalyzing] = reactExports.useState(false);
+  const [error, setError] = reactExports.useState(null);
+  const runAnalysis = reactExports.useCallback(async () => {
+    setAnalyzing(true);
+    setError(null);
+    try {
+      await new Promise((r2) => setTimeout(r2, 1200));
+      setInsights(MOCK_INSIGHTS);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Analysis failed");
+    } finally {
+      setAnalyzing(false);
+    }
+  }, []);
+  const loadInsights = reactExports.useCallback(async () => {
+    setInsights(MOCK_INSIGHTS);
+  }, []);
+  const patternTypeLabel = (type) => PATTERN_LABELS[type];
+  const patternTypeBadgeClass = (type) => PATTERN_BADGE_CLASSES[type];
+  return {
+    insights,
+    analyzing,
+    error,
+    runAnalysis,
+    loadInsights,
+    patternTypeLabel,
+    patternTypeBadgeClass
+  };
+}
 function StatCard({
   label,
   value,
@@ -60210,6 +62076,177 @@ const QUICK_ACTIONS = [
     ocid: "dashboard.quick_action.experiments"
   }
 ];
+const PATTERN_TYPE_STYLES = {
+  hours_trend: {
+    pill: "bg-primary/15 text-primary border-primary/20",
+    label: "Hours Trend"
+  },
+  vague_descriptions: {
+    pill: "bg-amber-500/15 text-amber-400 border-amber-500/20",
+    label: "Vague Descriptions"
+  },
+  likely_missed: {
+    pill: "bg-green-500/15 text-green-400 border-green-500/20",
+    label: "Likely Missed"
+  },
+  high_scrutiny: {
+    pill: "bg-destructive/15 text-destructive border-destructive/20",
+    label: "High IRS Scrutiny"
+  },
+  credential_gap: {
+    pill: "bg-indigo-500/15 text-indigo-400 border-indigo-500/20",
+    label: "Credential Gap"
+  }
+};
+function AgentInsightsSection() {
+  const { insights, analyzing, runAnalysis, loadInsights } = usePatterns();
+  reactExports.useEffect(() => {
+    loadInsights().then(() => {
+    });
+  }, [loadInsights]);
+  const top3 = insights.slice(0, 3);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { "data-ocid": "dashboard.agent_insights.section", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between mb-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-score text-sm font-semibold text-foreground", children: "Agent Insights" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-score font-semibold text-primary uppercase tracking-wider", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Brain, { className: "w-2.5 h-2.5" }),
+          "AI"
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            type: "button",
+            onClick: runAnalysis,
+            disabled: analyzing,
+            "data-ocid": "dashboard.agent_insights.run_analysis_button",
+            className: "inline-flex items-center gap-1.5 rounded-md border border-border bg-card/60 px-3 py-1.5 text-xs font-score text-muted-foreground hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-smooth disabled:opacity-50 disabled:cursor-not-allowed",
+            children: [
+              analyzing ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "w-3 h-3 animate-spin" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(TrendingUp, { className: "w-3 h-3" }),
+              analyzing ? "Analyzing…" : "Run Pattern Analysis"
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          Link,
+          {
+            to: "/mcp/patterns",
+            className: "text-xs text-primary hover:underline font-score",
+            "data-ocid": "dashboard.agent_insights.view_all_link",
+            children: "View All →"
+          }
+        )
+      ] })
+    ] }),
+    analyzing ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "div",
+      {
+        className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+        "data-ocid": "dashboard.agent_insights.loading_state",
+        children: [1, 2, 3].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "div",
+          {
+            className: "rounded-lg border border-border bg-card p-4 space-y-3 animate-pulse",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-5 w-24 rounded-full bg-secondary/60" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-3 w-12 rounded bg-secondary/40" })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-3 w-full rounded bg-secondary/40" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-3 w-4/5 rounded bg-secondary/40" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-2 w-full rounded-full bg-secondary/30" })
+            ]
+          },
+          i
+        ))
+      }
+    ) : top3.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "div",
+      {
+        className: "flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card/40 py-10 text-center",
+        "data-ocid": "dashboard.agent_insights.empty_state",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Brain, { className: "w-9 h-9 text-muted-foreground/30 mb-3" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground font-medium", children: "No insights yet" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted-foreground mt-1 mb-4", children: [
+            "Click ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-primary", children: "Run Pattern Analysis" }),
+            " to start"
+          ] })
+        ]
+      }
+    ) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-3", children: top3.map((insight, idx) => {
+      const style2 = PATTERN_TYPE_STYLES[insight.pattern_type] ?? PATTERN_TYPE_STYLES.credential_gap;
+      const windowLabel = `${insight.time_window_start} – ${insight.time_window_end}`;
+      const confPct = Math.round(insight.confidence_score * 100);
+      return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "div",
+        {
+          className: "rounded-lg border border-border bg-card p-4 flex flex-col gap-3",
+          "data-ocid": `dashboard.agent_insights.item.${idx + 1}`,
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 flex-wrap", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "span",
+                {
+                  className: cn(
+                    "inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-score font-semibold uppercase tracking-wider",
+                    style2.pill
+                  ),
+                  children: style2.label
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] text-muted-foreground font-score", children: windowLabel })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-foreground leading-relaxed line-clamp-2", children: insight.description }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] text-muted-foreground", children: "Confidence" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-[10px] font-score text-muted-foreground", children: [
+                  confPct,
+                  "%"
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-1 w-full rounded-full bg-secondary/50", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "div",
+                {
+                  className: "h-1 rounded-full bg-primary transition-all",
+                  style: { width: `${confPct}%` }
+                }
+              ) })
+            ] }),
+            insight.suggested_actions.slice(0, 2).map((action) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "div",
+              {
+                className: "flex items-start gap-1.5",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Lightbulb, { className: "w-3 h-3 text-amber-400 mt-0.5 shrink-0" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[11px] text-muted-foreground leading-relaxed", children: action })
+                ]
+              },
+              action.slice(0, 30)
+            )),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              Link,
+              {
+                to: "/mcp/patterns",
+                className: "inline-flex items-center gap-1 text-[11px] text-primary hover:underline font-score mt-auto",
+                "data-ocid": `dashboard.agent_insights.view_details.${idx + 1}`,
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Eye, { className: "w-3 h-3" }),
+                  "View Details"
+                ]
+              }
+            )
+          ]
+        },
+        insight.id
+      );
+    }) })
+  ] });
+}
 function DashboardPage() {
   const { actor, isFetching } = useBackend();
   const navigate = useNavigate();
@@ -60338,6 +62375,7 @@ function DashboardPage() {
           },
           q2.to
         )) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(AgentInsightsSection, {}),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-lg border border-border bg-card overflow-hidden", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between px-5 py-4 border-b border-border", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-score text-sm font-semibold", children: "Recent Activities" }),
@@ -60448,6 +62486,39 @@ function Card({ className, ...props }) {
         "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
         className
       ),
+      ...props
+    }
+  );
+}
+function CardHeader({ className, ...props }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "div",
+    {
+      "data-slot": "card-header",
+      className: cn(
+        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+        className
+      ),
+      ...props
+    }
+  );
+}
+function CardTitle({ className, ...props }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "div",
+    {
+      "data-slot": "card-title",
+      className: cn("leading-none font-semibold", className),
+      ...props
+    }
+  );
+}
+function CardContent({ className, ...props }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "div",
+    {
+      "data-slot": "card-content",
+      className: cn("px-6", className),
       ...props
     }
   );
@@ -70856,6 +72927,83 @@ function RetroCaptureePage() {
     }
   ) });
 }
+const CSVImportPage = reactExports.lazy(
+  () => __vitePreload(() => import("./CSVImportPage-CLLnG16E.js"), true ? __vite__mapDeps([0,1]) : void 0).then((m2) => ({ default: m2.CSVImportPage }))
+);
+const Form6765Page = reactExports.lazy(
+  () => __vitePreload(() => import("./Form6765Page-Ds9E3MOD.js"), true ? __vite__mapDeps([2,3]) : void 0).then((m2) => ({ default: m2.Form6765Page }))
+);
+const TenantAdminPage = reactExports.lazy(
+  () => __vitePreload(() => import("./TenantAdminPage-C-aWQ5dG.js"), true ? __vite__mapDeps([4,5]) : void 0).then((m2) => ({
+    default: m2.TenantAdminPage
+  }))
+);
+const ActivityListPage = reactExports.lazy(
+  () => __vitePreload(() => import("./ActivityListPage-DForNaMr.js"), true ? [] : void 0).then((m2) => ({
+    default: m2.ActivityListPage
+  }))
+);
+const ActivityDetailPanelPage = reactExports.lazy(
+  () => __vitePreload(() => import("./ActivityDetailPanelPage-CaTx4c8n.js"), true ? __vite__mapDeps([6,7]) : void 0).then((m2) => ({
+    default: m2.ActivityDetailPanelPage
+  }))
+);
+const IRSReasoningPage = reactExports.lazy(
+  () => __vitePreload(() => import("./IRSReasoningPage-DUXwofmj.js"), true ? __vite__mapDeps([8,7]) : void 0).then((m2) => ({
+    default: m2.IRSReasoningPage
+  }))
+);
+const NarrativePreviewPage = reactExports.lazy(
+  () => __vitePreload(() => import("./NarrativePreviewPage-C0MD1C-L.js"), true ? __vite__mapDeps([9,5]) : void 0).then((m2) => ({
+    default: m2.NarrativePreviewPage
+  }))
+);
+const Form6765PreviewPage = reactExports.lazy(
+  () => __vitePreload(() => import("./Form6765PreviewPage-8wCVkjT7.js"), true ? __vite__mapDeps([10,3]) : void 0).then((m2) => ({
+    default: m2.Form6765PreviewPage
+  }))
+);
+const PatternInsightGraphPage = reactExports.lazy(
+  () => __vitePreload(() => import("./PatternInsightGraphPage-NdnhgRbv.js"), true ? [] : void 0).then((m2) => ({
+    default: m2.PatternInsightGraphPage
+  }))
+);
+const RiskFlagListPage = reactExports.lazy(
+  () => __vitePreload(() => import("./RiskFlagListPage-BbsliGhY.js"), true ? __vite__mapDeps([11,7,5]) : void 0).then((m2) => ({
+    default: m2.RiskFlagListPage
+  }))
+);
+const MissingActivitySuggestionsPage = reactExports.lazy(
+  () => __vitePreload(() => import("./MissingActivitySuggestionsPage-Du-3ALde.js"), true ? [] : void 0).then((m2) => ({
+    default: m2.MissingActivitySuggestionsPage
+  }))
+);
+const TenantThemeProviderPage = reactExports.lazy(
+  () => __vitePreload(() => import("./TenantThemeProviderPage-CRFNNa2z.js"), true ? __vite__mapDeps([12,1]) : void 0).then((m2) => ({
+    default: m2.TenantThemeProviderPage
+  }))
+);
+const AgentCallConsolePage = reactExports.lazy(
+  () => __vitePreload(() => import("./AgentCallConsolePage-D3_JTCtr.js"), true ? [] : void 0).then((m2) => ({
+    default: m2.AgentCallConsolePage
+  }))
+);
+const XRBridgePanelPage = reactExports.lazy(
+  () => __vitePreload(() => import("./XRBridgePanelPage-DI0l08Ku.js"), true ? [] : void 0).then((m2) => ({
+    default: m2.XRBridgePanelPage
+  }))
+);
+function LazyPage({
+  component: Comp
+}) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    reactExports.Suspense,
+    {
+      fallback: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center justify-center h-full text-muted-foreground text-sm", children: "Loading..." }),
+      children: /* @__PURE__ */ jsxRuntimeExports.jsx(Comp, {})
+    }
+  );
+}
 const rootRoute = createRootRoute({
   component: Outlet
 });
@@ -70931,6 +73079,76 @@ const adminReportsRoute = createRoute({
   path: "/admin/reports",
   component: AdminReportsPage
 });
+const csvImportRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/csv-import",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: CSVImportPage })
+});
+const form6765Route = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/form-6765",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: Form6765Page })
+});
+const adminTenantsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/admin/tenants",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: TenantAdminPage })
+});
+const mcpActivitiesRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/activities",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: ActivityListPage })
+});
+const mcpActivityDetailRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/activity/$id",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: ActivityDetailPanelPage })
+});
+const mcpIrsReasoningRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/irs-reasoning",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: IRSReasoningPage })
+});
+const mcpNarrativeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/narrative",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: NarrativePreviewPage })
+});
+const mcpForm6765Route = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/form-6765",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: Form6765PreviewPage })
+});
+const mcpPatternsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/patterns",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: PatternInsightGraphPage })
+});
+const mcpRiskFlagsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/risk-flags",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: RiskFlagListPage })
+});
+const mcpMissingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/missing",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: MissingActivitySuggestionsPage })
+});
+const mcpTenantRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/tenant",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: TenantThemeProviderPage })
+});
+const mcpAgentConsoleRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/agent-console",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: AgentCallConsolePage })
+});
+const mcpXrBridgeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mcp/xr-bridge",
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(LazyPage, { component: XRBridgePanelPage })
+});
 const routeTree = rootRoute.addChildren([
   indexRoute,
   loginRoute,
@@ -70945,7 +73163,22 @@ const routeTree = rootRoute.addChildren([
   adminActivitiesRoute,
   adminActivityDetailRoute,
   adminEnrollmentsRoute,
-  adminReportsRoute
+  adminReportsRoute,
+  // v2.0
+  csvImportRoute,
+  form6765Route,
+  adminTenantsRoute,
+  mcpActivitiesRoute,
+  mcpActivityDetailRoute,
+  mcpIrsReasoningRoute,
+  mcpNarrativeRoute,
+  mcpForm6765Route,
+  mcpPatternsRoute,
+  mcpRiskFlagsRoute,
+  mcpMissingRoute,
+  mcpTenantRoute,
+  mcpAgentConsoleRoute,
+  mcpXrBridgeRoute
 ]);
 const router = createRouter({ routeTree });
 function App() {
@@ -70958,3 +73191,87 @@ const queryClient = new QueryClient();
 ReactDOM.createRoot(document.getElementById("root")).render(
   /* @__PURE__ */ jsxRuntimeExports.jsx(QueryClientProvider, { client: queryClient, children: /* @__PURE__ */ jsxRuntimeExports.jsx(InternetIdentityProvider, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(App, {}) }) })
 );
+export {
+  FourPartTestDisplay as $,
+  Atom as A,
+  Button as B,
+  CSVRowStatus as C,
+  Download as D,
+  Eye as E,
+  FileText as F,
+  Funnel as G,
+  Select as H,
+  Input as I,
+  SelectTrigger as J,
+  SelectValue as K,
+  Layout as L,
+  SelectContent as M,
+  SelectItem as N,
+  ActivityStatus as O,
+  Plus as P,
+  EligibilityBadge as Q,
+  Role as R,
+  SovereignTimestamp as S,
+  TriangleAlert as T,
+  ChevronUp as U,
+  ChevronDown as V,
+  useParams as W,
+  X,
+  Skeleton as Y,
+  ArrowLeft as Z,
+  ActivityType as _,
+  useQueryClient as a,
+  ScoreBadge as a0,
+  QuantumScoreDisplay as a1,
+  DecoherenceWarning as a2,
+  Tag as a3,
+  Link as a4,
+  AuditTrail as a5,
+  useSearch as a6,
+  CircleX as a7,
+  ue as a8,
+  Textarea as a9,
+  Check as aa,
+  ArrowRight as ab,
+  Hash$2 as ac,
+  CirclePlus as ad,
+  usePatterns as ae,
+  PatternType as af,
+  RefreshCw as ag,
+  Clock as ah,
+  Activity as ai,
+  Brain as aj,
+  TrendingUp as ak,
+  Shield as al,
+  RiskSeverity as am,
+  EligibilityLabel as an,
+  Search as ao,
+  Lightbulb as ap,
+  CardHeader as aq,
+  CardTitle as ar,
+  useMutation as b,
+  useQuery as c,
+  CSVImportStatus as d,
+  cn as e,
+  LoaderCircle as f,
+  ChevronLeft as g,
+  ChevronRight as h,
+  CircleCheck as i,
+  jsxRuntimeExports as j,
+  useProfile as k,
+  Form6765Status as l,
+  createLucideIcon as m,
+  useNavigate as n,
+  useAuth as o,
+  Card as p,
+  CardContent as q,
+  reactExports as r,
+  Building2 as s,
+  Dialog as t,
+  useBackend as u,
+  DialogContent as v,
+  DialogHeader as w,
+  DialogTitle as x,
+  Label as y,
+  DialogFooter as z
+};

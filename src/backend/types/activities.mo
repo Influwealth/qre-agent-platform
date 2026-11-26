@@ -43,6 +43,19 @@ module {
     status : Common.ActivityStatus;
     admin_notes : ?Text;
     content_hash : Text; // SHA-256 of title+description+hours
+    // v2.0 — LLM analysis fields (populated after AI analysis pass)
+    ai_reasoning : ?Text;
+    ai_suggestions : [Text];
+    ai_risk_flags : [{ severity : Text; description : Text }];
+    ai_call_timestamp : ?Common.Timestamp;
+    ai_model_version : ?Text;
+    // v2.0 — org grouping
+    department_id : ?Common.EntityId;
+    team_id : ?Common.EntityId;
+    // v2.0 — QRE cost components
+    wages : ?Float;
+    supplies : ?Float;
+    contractors : ?Float;
     created_at : Common.Timestamp;
     updated_at : Common.Timestamp;
   };

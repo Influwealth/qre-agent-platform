@@ -6,20 +6,28 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   Activity,
+  AlertTriangle,
   ArrowRight,
   BookOpen,
+  Brain,
   CheckCircle,
   Clock,
   DollarSign,
+  Eye,
   FlaskConical,
+  Lightbulb,
+  Loader2,
   PlusCircle,
   RotateCcw,
+  TrendingUp,
 } from "lucide-react";
+import { useEffect } from "react";
 import { EligibilityBadge } from "../components/EligibilityBadge";
 import { Layout } from "../components/Layout";
 import { ScoreBadge } from "../components/ScoreBadge";
 import { SovereignTimestamp } from "../components/SovereignTimestamp";
 import { useBackend } from "../hooks/use-backend";
+import { usePatterns } from "../hooks/use-patterns";
 import type { RDActivity } from "../types";
 import { ActivityStatus, ActivityType, EligibilityLabel } from "../types";
 
@@ -103,6 +111,187 @@ const QUICK_ACTIONS = [
     ocid: "dashboard.quick_action.experiments",
   },
 ];
+
+const PATTERN_TYPE_STYLES: Record<string, { pill: string; label: string }> = {
+  hours_trend: {
+    pill: "bg-primary/15 text-primary border-primary/20",
+    label: "Hours Trend",
+  },
+  vague_descriptions: {
+    pill: "bg-amber-500/15 text-amber-400 border-amber-500/20",
+    label: "Vague Descriptions",
+  },
+  likely_missed: {
+    pill: "bg-green-500/15 text-green-400 border-green-500/20",
+    label: "Likely Missed",
+  },
+  high_scrutiny: {
+    pill: "bg-destructive/15 text-destructive border-destructive/20",
+    label: "High IRS Scrutiny",
+  },
+  credential_gap: {
+    pill: "bg-indigo-500/15 text-indigo-400 border-indigo-500/20",
+    label: "Credential Gap",
+  },
+};
+
+function AgentInsightsSection() {
+  const { insights, analyzing, runAnalysis, loadInsights } = usePatterns();
+
+  useEffect(() => {
+    loadInsights().then(() => {
+      // loadInsights sets mock data synchronously; if empty after load, insights will be populated
+    });
+  }, [loadInsights]);
+
+  const top3 = insights.slice(0, 3);
+
+  return (
+    <section data-ocid="dashboard.agent_insights.section">
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center gap-2">
+          <h2 className="font-score text-sm font-semibold text-foreground">
+            Agent Insights
+          </h2>
+          <span className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-score font-semibold text-primary uppercase tracking-wider">
+            <Brain className="w-2.5 h-2.5" />
+            AI
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={runAnalysis}
+            disabled={analyzing}
+            data-ocid="dashboard.agent_insights.run_analysis_button"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card/60 px-3 py-1.5 text-xs font-score text-muted-foreground hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-smooth disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {analyzing ? (
+              <Loader2 className="w-3 h-3 animate-spin" />
+            ) : (
+              <TrendingUp className="w-3 h-3" />
+            )}
+            {analyzing ? "Analyzing…" : "Run Pattern Analysis"}
+          </button>
+          <Link
+            to="/mcp/patterns"
+            className="text-xs text-primary hover:underline font-score"
+            data-ocid="dashboard.agent_insights.view_all_link"
+          >
+            View All →
+          </Link>
+        </div>
+      </div>
+
+      {analyzing ? (
+        <div
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+          data-ocid="dashboard.agent_insights.loading_state"
+        >
+          {[1, 2, 3].map((i) => (
+            <div
+              key={i}
+              className="rounded-lg border border-border bg-card p-4 space-y-3 animate-pulse"
+            >
+              <div className="flex items-center gap-2">
+                <div className="h-5 w-24 rounded-full bg-secondary/60" />
+                <div className="h-3 w-12 rounded bg-secondary/40" />
+              </div>
+              <div className="h-3 w-full rounded bg-secondary/40" />
+              <div className="h-3 w-4/5 rounded bg-secondary/40" />
+              <div className="h-2 w-full rounded-full bg-secondary/30" />
+            </div>
+          ))}
+        </div>
+      ) : top3.length === 0 ? (
+        <div
+          className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card/40 py-10 text-center"
+          data-ocid="dashboard.agent_insights.empty_state"
+        >
+          <Brain className="w-9 h-9 text-muted-foreground/30 mb-3" />
+          <p className="text-sm text-muted-foreground font-medium">
+            No insights yet
+          </p>
+          <p className="text-xs text-muted-foreground mt-1 mb-4">
+            Click <span className="text-primary">Run Pattern Analysis</span> to
+            start
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {top3.map((insight, idx) => {
+            const style =
+              PATTERN_TYPE_STYLES[insight.pattern_type] ??
+              PATTERN_TYPE_STYLES.credential_gap;
+            const windowLabel = `${insight.time_window_start} – ${insight.time_window_end}`;
+            const confPct = Math.round(insight.confidence_score * 100);
+            return (
+              <div
+                key={insight.id}
+                className="rounded-lg border border-border bg-card p-4 flex flex-col gap-3"
+                data-ocid={`dashboard.agent_insights.item.${idx + 1}`}
+              >
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span
+                    className={cn(
+                      "inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-score font-semibold uppercase tracking-wider",
+                      style.pill,
+                    )}
+                  >
+                    {style.label}
+                  </span>
+                  <span className="text-[10px] text-muted-foreground font-score">
+                    {windowLabel}
+                  </span>
+                </div>
+                <p className="text-xs text-foreground leading-relaxed line-clamp-2">
+                  {insight.description}
+                </p>
+                {/* Confidence bar */}
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-muted-foreground">
+                      Confidence
+                    </span>
+                    <span className="text-[10px] font-score text-muted-foreground">
+                      {confPct}%
+                    </span>
+                  </div>
+                  <div className="h-1 w-full rounded-full bg-secondary/50">
+                    <div
+                      className="h-1 rounded-full bg-primary transition-all"
+                      style={{ width: `${confPct}%` }}
+                    />
+                  </div>
+                </div>
+                {/* Suggested actions */}
+                {insight.suggested_actions.slice(0, 2).map((action) => (
+                  <div
+                    key={action.slice(0, 30)}
+                    className="flex items-start gap-1.5"
+                  >
+                    <Lightbulb className="w-3 h-3 text-amber-400 mt-0.5 shrink-0" />
+                    <span className="text-[11px] text-muted-foreground leading-relaxed">
+                      {action}
+                    </span>
+                  </div>
+                ))}
+                <Link
+                  to="/mcp/patterns"
+                  className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline font-score mt-auto"
+                  data-ocid={`dashboard.agent_insights.view_details.${idx + 1}`}
+                >
+                  <Eye className="w-3 h-3" />
+                  View Details
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
 
 export function DashboardPage() {
   const { actor, isFetching } = useBackend();
@@ -246,6 +435,9 @@ export function DashboardPage() {
             </Link>
           ))}
         </div>
+
+        {/* Agent Insights */}
+        <AgentInsightsSection />
 
         {/* Recent activities */}
         <div className="rounded-lg border border-border bg-card overflow-hidden">

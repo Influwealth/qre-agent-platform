@@ -14,7 +14,7 @@ module {
     entity_id : Common.EntityId,
     now : Common.Timestamp,
   ) {
-    let id = "audit-" # now.toNat().toText() # "-" # audit_entries.size().toText();
+    let id = "audit-" # debug_show(now) # "-" # audit_entries.size().toText();
     let entry : AuditTypes.AuditEntry = {
       id;
       actor_principal;
@@ -36,7 +36,7 @@ module {
       .toArray();
     let n = all.size();
     if (n <= limit) { all }
-    else { all.sliceToArray<AuditTypes.AuditEntry>(n - limit, n) }
+    else { all.sliceToArray(n - limit, n) }
   };
 
   public func listRecent(
@@ -46,6 +46,6 @@ module {
     let all = audit_entries.values().toArray();
     let n = all.size();
     if (n <= limit) { all }
-    else { all.sliceToArray<AuditTypes.AuditEntry>(n - limit, n) }
+    else { all.sliceToArray(n - limit, n) }
   };
 };

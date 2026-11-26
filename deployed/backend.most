@@ -1,0 +1,495 @@
+// Version: 3.0.0
+type ActivityStatus__304162745 = {#approved; #draft; #rejected; #submitted};
+type ActivityType__1033789510 = {#ongoing; #retroactive};
+type AuditEntry__60967837 =
+  {
+    action : Text;
+    actor_principal : UserId__158757552;
+    entity_id : EntityId__892221652;
+    entity_type : Text;
+    id : EntityId__892221652;
+    timestamp : Timestamp__301639476
+  };
+type BillingMetadata__246150741 =
+  {billing_email : ?Text; plan : Text; seats : Nat};
+type CSVImportHistory__208688271 =
+  {
+    error_count : Nat;
+    file_name : Text;
+    id : Text;
+    import_errors : [CSVRowValidation__126277424];
+    import_status : CSVImportStatus__177418800;
+    imported_at : Nat64;
+    linked_program_id : ?Text;
+    org_id : ?Text;
+    row_count : Nat;
+    success_count : Nat;
+    user_principal : Text
+  };
+type CSVImportStatus__177418800 = {#completed; #error; #partial; #processing};
+type CSVRowStatus__528648383 = {#invalid; #valid; #warning};
+type CSVRowValidation__126277424 =
+  {
+    raw_data : Text;
+    reasons : [Text];
+    row_number : Nat;
+    status : CSVRowStatus__528648383
+  };
+type ColorPalette__914571281 =
+  {borderline : Text; eligible : Text; ineligible : Text; primary : Text};
+type ConversationEntry__45326750 =
+  {content : Text; role : Text; timestamp : Timestamp__301639476};
+type CreditComputation__572217142 =
+  {
+    base_amount : Float;
+    computed_credit : Float;
+    fixed_base_percentage : Float;
+    gross_receipts : Float;
+    qre_breakdown : QREBreakdown__1008072229
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Department__111430276 =
+  {
+    created_at : Nat64;
+    id : Text;
+    name : Text;
+    org_id : Text;
+    updated_at : Nat64
+  };
+type EligibilityLabel__213207879 = {#borderline; #eligible; #ineligible};
+type EnrollmentStatus__698727514 = {#approved; #pending; #rejected};
+type Enrollment__336309244 =
+  {
+    enrolled_at : Timestamp__301639476;
+    id : EntityId__892221652;
+    program_id : EntityId__892221652;
+    review_notes : ?Text;
+    reviewed_at : ?Timestamp__301639476;
+    reviewed_by : ?UserId__158757552;
+    status : EnrollmentStatus__698727514;
+    user_principal : UserId__158757552
+  };
+type EntityId__892221652 = Text;
+type ExperimentOutcome__919501145 = {#failure; #inconclusive; #success};
+type Experiment__80697101 =
+  {
+    created_at : Timestamp__301639476;
+    hypothesis : Text;
+    id : EntityId__892221652;
+    linked_activity_id : ?EntityId__892221652;
+    method : Text;
+    metrics : [MetricEntry__495651409];
+    outcome : ExperimentOutcome__919501145;
+    program_id : ?EntityId__892221652;
+    results_summary : Text;
+    updated_at : Timestamp__301639476;
+    user_principal : UserId__158757552
+  };
+type Form6765Data__673549804 =
+  {
+    credit_computation : CreditComputation__572217142;
+    generated_at : Nat64;
+    id : Text;
+    narrative : Text;
+    part_one_fields : [Form6765Field__858759565];
+    part_three_fields : [Form6765Field__858759565];
+    part_two_fields : [Form6765Field__858759565];
+    period_end : Text;
+    period_start : Text;
+    status : Form6765Status__97263951;
+    user_principal : Text
+  };
+type Form6765Field__858759565 =
+  {
+    field_id : Text;
+    field_label : Text;
+    is_auto_populated : Bool;
+    is_required : Bool;
+    value : ?Text
+  };
+type Form6765Status__97263951 = {#draft; #ready; #submitted};
+type FourPartTestResult__987205045 =
+  {
+    elimination_of_uncertainty : Bool;
+    notes : Text;
+    permitted_purpose : Bool;
+    process_of_experimentation : Bool;
+    technological_in_nature : Bool
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MetricEntry__495651409 = {name : Text; value : Text};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldConversationEntry__313202095 =
+  {content : Text; role : Text; timestamp : Nat64};
+type OldFourPartTestResult__36515968 =
+  {
+    elimination_of_uncertainty : Bool;
+    notes : Text;
+    permitted_purpose : Bool;
+    process_of_experimentation : Bool;
+    technological_in_nature : Bool
+  };
+type OldRDActivity__517603209 =
+  {
+    activity_type : {#ongoing; #retroactive};
+    admin_notes : ?Text;
+    agent_reasoning : Text;
+    content_hash : Text;
+    created_at : Nat64;
+    description : Text;
+    eligibility_label : {#borderline; #eligible; #ineligible};
+    eligibility_score : Float;
+    end_date : ?Text;
+    four_part_test_result : OldFourPartTestResult__36515968;
+    hours_spent : Float;
+    id : Text;
+    program_id : ?Text;
+    quantum_adjusted_score : Float;
+    start_date : Text;
+    status : {#approved; #draft; #rejected; #submitted};
+    tags : [Text];
+    title : Text;
+    updated_at : Nat64;
+    user_principal : Text
+  };
+type OldRetroSession__241273549 =
+  {
+    candidate_activities : [OldRDActivity__517603209];
+    conversation : [OldConversationEntry__313202095];
+    created_at : Nat64;
+    id : Text;
+    status : {#active; #completed};
+    time_range_end : Text;
+    time_range_start : Text;
+    updated_at : Nat64;
+    user_principal : Text
+  };
+type OldUserProfile__416069324 =
+  {
+    created_at : Nat64;
+    email : ?Text;
+    principal_id : Text;
+    role : {#admin; #user};
+    updated_at : Nat64
+  };
+type OrgMember__769353377 =
+  {
+    dept_id : ?Text;
+    id : Text;
+    joined_at : Nat64;
+    org_id : Text;
+    role : Text;
+    team_id : ?Text;
+    user_principal : Text
+  };
+type Organization__616190728 =
+  {
+    created_at : Nat64;
+    id : Text;
+    name : Text;
+    tenant_id : ?Text;
+    updated_at : Nat64
+  };
+type PatternInsight__882737131 =
+  {
+    confidence_score : Float;
+    created_at : Nat64;
+    description : Text;
+    id : Text;
+    org_id : ?Text;
+    pattern_type : PatternType__474025523;
+    related_activity_ids : [Text];
+    suggested_actions : [Text];
+    time_window_end : Text;
+    time_window_start : Text;
+    user_principal : Text
+  };
+type PatternType__474025523 =
+  {
+    #credential_gap;
+    #high_scrutiny;
+    #hours_trend;
+    #likely_missed;
+    #vague_descriptions
+  };
+type ProgramStatus__797340934 = {#active; #inactive};
+type QREBreakdown__1008072229 =
+  {contractors : Float; supplies : Float; total_qre : Float; wages : Float};
+type RDActivity__475543647 =
+  {
+    activity_type : ActivityType__1033789510;
+    admin_notes : ?Text;
+    agent_reasoning : Text;
+    ai_call_timestamp : ?Timestamp__301639476;
+    ai_model_version : ?Text;
+    ai_reasoning : ?Text;
+    ai_risk_flags : [{description : Text; severity : Text}];
+    ai_suggestions : [Text];
+    content_hash : Text;
+    contractors : ?Float;
+    created_at : Timestamp__301639476;
+    department_id : ?EntityId__892221652;
+    description : Text;
+    eligibility_label : EligibilityLabel__213207879;
+    eligibility_score : Float;
+    end_date : ?Text;
+    four_part_test_result : FourPartTestResult__987205045;
+    hours_spent : Float;
+    id : EntityId__892221652;
+    program_id : ?EntityId__892221652;
+    quantum_adjusted_score : Float;
+    start_date : Text;
+    status : ActivityStatus__304162745;
+    supplies : ?Float;
+    tags : [Text];
+    team_id : ?EntityId__892221652;
+    title : Text;
+    updated_at : Timestamp__301639476;
+    user_principal : UserId__158757552;
+    wages : ?Float
+  };
+type RNDProgram__745832028 =
+  {
+    created_at : Timestamp__301639476;
+    description : Text;
+    id : EntityId__892221652;
+    irc_section : Text;
+    name : Text;
+    status : ProgramStatus__797340934;
+    updated_at : Timestamp__301639476
+  };
+type ReportScope__962033627 = {#global; #user};
+type Report__953667835 =
+  {
+    activity_ids : [EntityId__892221652];
+    breakdown_borderline : Nat;
+    breakdown_eligible : Nat;
+    breakdown_ineligible : Nat;
+    eligible_hours : Float;
+    estimated_qre_value : Float;
+    generated_at : Timestamp__301639476;
+    id : EntityId__892221652;
+    period_end : Text;
+    period_start : Text;
+    scope : ReportScope__962033627;
+    total_hours : Float
+  };
+type RetroSessionStatus__819207618 = {#active; #completed};
+type RetroSession__736846772 =
+  {
+    candidate_activities : [RDActivity__475543647];
+    conversation : [ConversationEntry__45326750];
+    created_at : Timestamp__301639476;
+    id : EntityId__892221652;
+    status : RetroSessionStatus__819207618;
+    time_range_end : Text;
+    time_range_start : Text;
+    updated_at : Timestamp__301639476;
+    user_principal : UserId__158757552
+  };
+type Role__300349085 = {#admin; #user};
+type Team__808535690 =
+  {
+    created_at : Nat64;
+    dept_id : Text;
+    id : Text;
+    name : Text;
+    updated_at : Nat64
+  };
+type Tenant__173032420 =
+  {
+    billing_metadata : BillingMetadata__246150741;
+    color_palette : ColorPalette__914571281;
+    contact_email : ?Text;
+    created_at : Nat64;
+    domain : ?Text;
+    id : Text;
+    logo_url : ?Text;
+    name : Text;
+    updated_at : Nat64
+  };
+type Timestamp__301639476 = Nat64;
+type UserId__158757552 = Text;
+type UserProfile__190304746 =
+  {
+    created_at : Timestamp__301639476;
+    email : ?Text;
+    is_in_house_prep : Bool;
+    org_id : ?Text;
+    principal_id : UserId__158757552;
+    role : Role__300349085;
+    tenant_id : ?Text;
+    updated_at : Timestamp__301639476
+  };
+type XRDeviceType__688596343 =
+  {#hololens; #other; #quest; #vision_pro; #webxr};
+type XRSession__243513590 =
+  {
+    data_scope : [Text];
+    device_type : XRDeviceType__688596343;
+    id : Text;
+    last_heartbeat : Nat64;
+    started_at : Nat64;
+    user_principal : Text
+  };
+actor ({
+  in activities : Map__605269027<Text, OldRDActivity__517603209>;
+  in audit_entries : Map__605269027<Text, AuditEntry__60967837>;
+  stable csv_imports :
+    {
+      var root :
+        Node__46230540<EntityId__892221652, CSVImportHistory__208688271>;
+      var size : Nat__490723111
+    };
+  stable departments :
+    {
+      var root : Node__46230540<EntityId__892221652, Department__111430276>;
+      var size : Nat__490723111
+    };
+  in enrollments : Map__605269027<Text, Enrollment__336309244>;
+  in experiments : Map__605269027<Text, Experiment__80697101>;
+  stable forms :
+    {
+      var root : Node__46230540<EntityId__892221652, Form6765Data__673549804>;
+      var size : Nat__490723111
+    };
+  stable llm_config :
+    {var api_key : Text; var endpoint_url : Text; var is_configured : Bool};
+  stable org_members :
+    {
+      var root : Node__46230540<EntityId__892221652, OrgMember__769353377>;
+      var size : Nat__490723111
+    };
+  stable organizations :
+    {
+      var root : Node__46230540<EntityId__892221652, Organization__616190728>;
+      var size : Nat__490723111
+    };
+  stable pattern_insights :
+    {
+      var root :
+        Node__46230540<EntityId__892221652, PatternInsight__882737131>;
+      var size : Nat__490723111
+    };
+  in programs : Map__605269027<Text, RNDProgram__745832028>;
+  in reports : Map__605269027<Text, Report__953667835>;
+  in retro_sessions : Map__605269027<Text, OldRetroSession__241273549>;
+  in state : {var next_id : Nat};
+  stable teams :
+    {
+      var root : Node__46230540<EntityId__892221652, Team__808535690>;
+      var size : Nat__490723111
+    };
+  stable tenants :
+    {
+      var root : Node__46230540<EntityId__892221652, Tenant__173032420>;
+      var size : Nat__490723111
+    };
+  in users : Map__605269027<Text, OldUserProfile__416069324>;
+  stable xr_sessions :
+    {
+      var root : Node__46230540<EntityId__892221652, XRSession__243513590>;
+      var size : Nat__490723111
+    }
+}, {
+  stable activities :
+    {
+      var root : Node__46230540<EntityId__892221652, RDActivity__475543647>;
+      var size : Nat__490723111
+    };
+  stable audit_entries :
+    {
+      var root : Node__46230540<EntityId__892221652, AuditEntry__60967837>;
+      var size : Nat__490723111
+    };
+  stable csv_imports :
+    {
+      var root :
+        Node__46230540<EntityId__892221652, CSVImportHistory__208688271>;
+      var size : Nat__490723111
+    };
+  stable departments :
+    {
+      var root : Node__46230540<EntityId__892221652, Department__111430276>;
+      var size : Nat__490723111
+    };
+  stable enrollments :
+    {
+      var root : Node__46230540<EntityId__892221652, Enrollment__336309244>;
+      var size : Nat__490723111
+    };
+  stable experiments :
+    {
+      var root : Node__46230540<EntityId__892221652, Experiment__80697101>;
+      var size : Nat__490723111
+    };
+  stable forms :
+    {
+      var root : Node__46230540<EntityId__892221652, Form6765Data__673549804>;
+      var size : Nat__490723111
+    };
+  stable llm_config :
+    {var api_key : Text; var endpoint_url : Text; var is_configured : Bool};
+  stable org_members :
+    {
+      var root : Node__46230540<EntityId__892221652, OrgMember__769353377>;
+      var size : Nat__490723111
+    };
+  stable organizations :
+    {
+      var root : Node__46230540<EntityId__892221652, Organization__616190728>;
+      var size : Nat__490723111
+    };
+  stable pattern_insights :
+    {
+      var root :
+        Node__46230540<EntityId__892221652, PatternInsight__882737131>;
+      var size : Nat__490723111
+    };
+  stable programs :
+    {
+      var root : Node__46230540<EntityId__892221652, RNDProgram__745832028>;
+      var size : Nat__490723111
+    };
+  stable reports :
+    {
+      var root : Node__46230540<EntityId__892221652, Report__953667835>;
+      var size : Nat__490723111
+    };
+  stable retro_sessions :
+    {
+      var root : Node__46230540<EntityId__892221652, RetroSession__736846772>;
+      var size : Nat__490723111
+    };
+  stable state : {var next_id : Nat};
+  stable teams :
+    {
+      var root : Node__46230540<EntityId__892221652, Team__808535690>;
+      var size : Nat__490723111
+    };
+  stable tenants :
+    {
+      var root : Node__46230540<EntityId__892221652, Tenant__173032420>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__190304746>;
+      var size : Nat__490723111
+    };
+  stable xr_sessions :
+    {
+      var root : Node__46230540<EntityId__892221652, XRSession__243513590>;
+      var size : Nat__490723111
+    }
+});

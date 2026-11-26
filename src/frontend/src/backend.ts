@@ -89,7 +89,141 @@ export class ExternalBlob {
         return this;
     }
 }
+export type EntityId = string;
+export interface OrgMember {
+    id: string;
+    user_principal: string;
+    org_id: string;
+    role: string;
+    team_id?: string;
+    dept_id?: string;
+    joined_at: bigint;
+}
+export interface AuditEntry {
+    id: EntityId;
+    action: string;
+    timestamp: Timestamp;
+    actor_principal: UserId;
+    entity_id: EntityId;
+    entity_type: string;
+}
+export interface QREBreakdown {
+    supplies: number;
+    contractors: number;
+    total_qre: number;
+    wages: number;
+}
+export interface ColorPalette {
+    borderline: string;
+    ineligible: string;
+    primary: string;
+    eligible: string;
+}
+export interface Team {
+    id: string;
+    updated_at: bigint;
+    name: string;
+    created_at: bigint;
+    dept_id: string;
+}
+export interface CSVImportPreview {
+    invalid_rows: bigint;
+    warning_rows: bigint;
+    rows: Array<CSVRowValidation>;
+    import_id: string;
+    total_rows: bigint;
+    valid_rows: bigint;
+}
+export interface CSVColumnMapping {
+    hours: string;
+    supplies?: string;
+    date?: string;
+    tags?: string;
+    program_id?: string;
+    description: string;
+    contractors?: string;
+    wages?: string;
+    project?: string;
+}
+export interface AdminSuggestion {
+    notes: string;
+    recommendation: Recommendation;
+    confidence: bigint;
+}
+export interface AddRetroMessageInput {
+    content: string;
+    session_id: EntityId;
+    role: string;
+}
+export type UserId = string;
+export interface Department {
+    id: string;
+    updated_at: bigint;
+    name: string;
+    org_id: string;
+    created_at: bigint;
+}
+export interface CSVRowValidation {
+    status: CSVRowStatus;
+    reasons: Array<string>;
+    row_number: bigint;
+    raw_data: string;
+}
+export interface CreateActivityInput {
+    activity_type: ActivityType;
+    title: string;
+    tags: Array<string>;
+    program_id?: EntityId;
+    description: string;
+    end_date?: string;
+    start_date: string;
+    hours_spent: number;
+}
+export interface RetroSession {
+    id: EntityId;
+    status: RetroSessionStatus;
+    user_principal: UserId;
+    updated_at: Timestamp;
+    time_range_end: string;
+    conversation: Array<ConversationEntry>;
+    created_at: Timestamp;
+    candidate_activities: Array<RDActivity>;
+    time_range_start: string;
+}
+export interface Organization {
+    id: string;
+    updated_at: bigint;
+    name: string;
+    created_at: bigint;
+    tenant_id?: string;
+}
+export interface UserProfile {
+    updated_at: Timestamp;
+    org_id?: string;
+    role: Role;
+    is_in_house_prep: boolean;
+    created_at: Timestamp;
+    email?: string;
+    tenant_id?: string;
+    principal_id: UserId;
+}
+export interface BillingMetadata {
+    plan: string;
+    billing_email?: string;
+    seats: bigint;
+}
 export type Timestamp = bigint;
+export interface Tenant {
+    id: string;
+    updated_at: bigint;
+    billing_metadata: BillingMetadata;
+    domain?: string;
+    name: string;
+    contact_email?: string;
+    created_at: bigint;
+    logo_url?: string;
+    color_palette: ColorPalette;
+}
 export interface RNDProgram {
     id: EntityId;
     status: ProgramStatus;
@@ -104,7 +238,26 @@ export interface ConversationEntry {
     role: string;
     timestamp: Timestamp;
 }
-export type EntityId = string;
+export interface CreditComputation {
+    computed_credit: number;
+    fixed_base_percentage: number;
+    gross_receipts: number;
+    qre_breakdown: QREBreakdown;
+    base_amount: number;
+}
+export interface RiskFlag {
+    description: string;
+    severity: RiskSeverity;
+}
+export interface LLMAnalysisResult {
+    is_mock: boolean;
+    ai_call_timestamp: bigint;
+    ai_risk_flags: Array<RiskFlag>;
+    activity_id: string;
+    ai_reasoning: string;
+    ai_suggestions: Array<string>;
+    ai_model_version: string;
+}
 export interface FourPartTestResult {
     elimination_of_uncertainty: boolean;
     permitted_purpose: boolean;
@@ -122,9 +275,13 @@ export interface Enrollment {
     reviewed_by?: UserId;
     review_notes?: string;
 }
-export interface CreateActivityResult {
-    activity: RDActivity;
-    classification: ClassificationResult;
+export interface XRSession {
+    id: string;
+    user_principal: string;
+    data_scope: Array<string>;
+    device_type: XRDeviceType;
+    last_heartbeat: bigint;
+    started_at: bigint;
 }
 export interface Report {
     id: EntityId;
@@ -140,13 +297,26 @@ export interface Report {
     estimated_qre_value: number;
     breakdown_eligible: bigint;
 }
-export interface CreateRetroSessionInput {
-    time_range_end: string;
-    time_range_start: string;
+export interface PatternInsight {
+    id: string;
+    related_activity_ids: Array<string>;
+    user_principal: string;
+    time_window_start: string;
+    org_id?: string;
+    description: string;
+    pattern_type: PatternType;
+    created_at: bigint;
+    suggested_actions: Array<string>;
+    time_window_end: string;
+    confidence_score: number;
 }
 export interface MetricEntry {
     value: string;
     name: string;
+}
+export interface CreateRetroSessionInput {
+    time_range_end: string;
+    time_range_start: string;
 }
 export interface CreateExperimentInput {
     method: string;
@@ -157,13 +327,29 @@ export interface CreateExperimentInput {
     results_summary: string;
     outcome: ExperimentOutcome;
 }
-export interface AuditEntry {
-    id: EntityId;
-    action: string;
-    timestamp: Timestamp;
-    actor_principal: UserId;
-    entity_id: EntityId;
-    entity_type: string;
+export interface CreateActivityResult {
+    activity: RDActivity;
+    classification: ClassificationResult;
+}
+export interface Form6765Field {
+    value?: string;
+    is_required: boolean;
+    field_label: string;
+    is_auto_populated: boolean;
+    field_id: string;
+}
+export interface Form6765Data {
+    id: string;
+    status: Form6765Status;
+    user_principal: string;
+    period_end: string;
+    part_one_fields: Array<Form6765Field>;
+    generated_at: bigint;
+    period_start: string;
+    part_two_fields: Array<Form6765Field>;
+    narrative: string;
+    credit_computation: CreditComputation;
+    part_three_fields: Array<Form6765Field>;
 }
 export interface GlobalStats {
     total_programs: bigint;
@@ -173,17 +359,6 @@ export interface GlobalStats {
     submitted_activities: bigint;
     global_qre_value: number;
 }
-export interface AdminSuggestion {
-    notes: string;
-    recommendation: Recommendation;
-    confidence: bigint;
-}
-export interface AddRetroMessageInput {
-    content: string;
-    session_id: EntityId;
-    role: string;
-}
-export type UserId = string;
 export interface ClassificationResult {
     eligibility_label: EligibilityLabel;
     eligibility_score: number;
@@ -193,16 +368,18 @@ export interface ClassificationResult {
     admin_suggestion: AdminSuggestion;
     agent_reasoning: string;
 }
-export interface RetroSession {
-    id: EntityId;
-    status: RetroSessionStatus;
-    user_principal: UserId;
-    updated_at: Timestamp;
-    time_range_end: string;
-    conversation: Array<ConversationEntry>;
-    created_at: Timestamp;
-    candidate_activities: Array<RDActivity>;
-    time_range_start: string;
+export interface CSVImportHistory {
+    id: string;
+    error_count: bigint;
+    user_principal: string;
+    imported_at: bigint;
+    org_id?: string;
+    row_count: bigint;
+    file_name: string;
+    success_count: bigint;
+    linked_program_id?: string;
+    import_status: CSVImportStatus;
+    import_errors: Array<CSVRowValidation>;
 }
 export interface Experiment {
     id: EntityId;
@@ -217,43 +394,48 @@ export interface Experiment {
     results_summary: string;
     outcome: ExperimentOutcome;
 }
-export interface CreateActivityInput {
-    activity_type: ActivityType;
-    title: string;
-    tags: Array<string>;
-    program_id?: EntityId;
-    description: string;
-    end_date?: string;
-    start_date: string;
-    hours_spent: number;
-}
-export interface UserProfile {
-    updated_at: Timestamp;
-    role: Role;
-    created_at: Timestamp;
-    email?: string;
-    principal_id: UserId;
+export interface DeptQREReport {
+    risk_flag_count: bigint;
+    total_qre_value: number;
+    eligible_hours: number;
+    activity_count: bigint;
+    dept_id: string;
+    dept_name: string;
+    total_hours: number;
 }
 export interface RDActivity {
     id: EntityId;
+    department_id?: EntityId;
     status: ActivityStatus;
     activity_type: ActivityType;
     user_principal: UserId;
     title: string;
     updated_at: Timestamp;
+    supplies?: number;
     content_hash: string;
     tags: Array<string>;
     program_id?: EntityId;
+    team_id?: EntityId;
     description: string;
+    contractors?: number;
     end_date?: string;
     eligibility_label: EligibilityLabel;
     created_at: Timestamp;
+    ai_call_timestamp?: Timestamp;
     eligibility_score: number;
+    ai_risk_flags: Array<{
+        description: string;
+        severity: string;
+    }>;
     quantum_adjusted_score: number;
     start_date: string;
+    ai_reasoning?: string;
     admin_notes?: string;
     agent_reasoning: string;
+    wages?: number;
     hours_spent: number;
+    ai_suggestions: Array<string>;
+    ai_model_version?: string;
     four_part_test_result: FourPartTestResult;
 }
 export enum ActivityStatus {
@@ -265,6 +447,17 @@ export enum ActivityStatus {
 export enum ActivityType {
     retroactive = "retroactive",
     ongoing = "ongoing"
+}
+export enum CSVImportStatus {
+    completed = "completed",
+    error = "error",
+    processing = "processing",
+    partial = "partial"
+}
+export enum CSVRowStatus {
+    warning = "warning",
+    valid = "valid",
+    invalid = "invalid"
 }
 export enum EligibilityLabel {
     borderline = "borderline",
@@ -280,6 +473,18 @@ export enum ExperimentOutcome {
     failure = "failure",
     inconclusive = "inconclusive",
     success = "success"
+}
+export enum Form6765Status {
+    submitted = "submitted",
+    draft = "draft",
+    ready = "ready"
+}
+export enum PatternType {
+    credential_gap = "credential_gap",
+    hours_trend = "hours_trend",
+    high_scrutiny = "high_scrutiny",
+    vague_descriptions = "vague_descriptions",
+    likely_missed = "likely_missed"
 }
 export enum ProgramStatus {
     active = "active",
@@ -298,38 +503,85 @@ export enum RetroSessionStatus {
     active = "active",
     completed = "completed"
 }
+export enum RiskSeverity {
+    low = "low",
+    high = "high",
+    medium = "medium"
+}
 export enum Role {
     admin = "admin",
     user = "user"
 }
+export enum XRDeviceType {
+    other = "other",
+    quest = "quest",
+    hololens = "hololens",
+    webxr = "webxr",
+    vision_pro = "vision_pro"
+}
 export interface backendInterface {
     add_retro_message(input: AddRetroMessageInput): Promise<RetroSession>;
+    admin_compute_credit(user_principal: UserId, period_start: string, period_end: string): Promise<CreditComputation>;
+    admin_create_dept(org_id: EntityId, name: string): Promise<Department>;
+    admin_create_org(name: string, tenant_id: string | null): Promise<Organization>;
     admin_create_program(name: string, description: string, irc_section: string | null): Promise<RNDProgram>;
+    admin_create_team(dept_id: EntityId, name: string): Promise<Team>;
+    admin_create_tenant(name: string, contact_email: string | null, plan: string, seats: bigint): Promise<Tenant>;
     admin_list_activities(user_principal_filter: UserId | null, status_filter: ActivityStatus | null, program_id_filter: EntityId | null): Promise<Array<RDActivity>>;
+    admin_list_csv_imports(org_id: string | null): Promise<Array<CSVImportHistory>>;
     admin_list_enrollments(status_filter: EnrollmentStatus | null): Promise<Array<Enrollment>>;
+    admin_list_insights(org_id: string | null): Promise<Array<PatternInsight>>;
+    admin_list_tenants(): Promise<Array<Tenant>>;
     admin_list_users(): Promise<Array<UserProfile>>;
     admin_review_activity(id: EntityId, decision: ActivityStatus, notes: string | null): Promise<RDActivity>;
     admin_review_enrollment(id: EntityId, decision: EnrollmentStatus, notes: string | null): Promise<Enrollment>;
+    admin_run_org_pattern_analysis(org_id: string): Promise<Array<PatternInsight>>;
+    admin_set_llm_config(endpoint_url: string, api_key: string): Promise<void>;
     admin_set_user_role(target_principal: UserId, role: Role): Promise<UserProfile>;
+    admin_update_tenant_theme(tenant_id: EntityId, palette: ColorPalette, logo_url: string | null): Promise<Tenant>;
+    analyze_activity(activity_id: EntityId): Promise<LLMAnalysisResult>;
     complete_retro_session(session_id: EntityId): Promise<RetroSession>;
+    confirm_csv_import(import_id: string, linked_program_id: EntityId | null): Promise<CSVImportHistory>;
     create_activity(input: CreateActivityInput): Promise<CreateActivityResult>;
     create_experiment(input: CreateExperimentInput): Promise<Experiment>;
+    deregister_xr_session(session_id: string): Promise<boolean>;
     enroll_in_program(program_id: EntityId): Promise<Enrollment>;
+    export_import_errors(import_id: EntityId): Promise<string>;
     export_report_csv(report_id: EntityId): Promise<string>;
+    generate_form_6765(period_start: string, period_end: string): Promise<Form6765Data>;
     generate_global_report(period_start: string, period_end: string): Promise<Report>;
     generate_user_report(user_principal: UserId, period_start: string, period_end: string): Promise<Report>;
+    get_active_xr_sessions(): Promise<Array<XRSession>>;
     get_audit_trail(entity_id: EntityId, limit: bigint): Promise<Array<AuditEntry>>;
+    get_dept_qre_report(dept_id: EntityId): Promise<DeptQREReport>;
+    get_form_6765(form_id: EntityId): Promise<Form6765Data | null>;
     get_global_stats(): Promise<GlobalStats>;
+    get_llm_config(): Promise<{
+        is_configured: boolean;
+        endpoint_url: string;
+    }>;
     get_my_profile(): Promise<UserProfile>;
+    get_tenant(tenant_id: EntityId): Promise<Tenant | null>;
+    join_org(org_id: EntityId, dept_id: EntityId | null, team_id: EntityId | null): Promise<OrgMember>;
     list_my_activities(status_filter: ActivityStatus | null, program_id_filter: EntityId | null): Promise<Array<RDActivity>>;
+    list_my_csv_imports(): Promise<Array<CSVImportHistory>>;
     list_my_experiments(): Promise<Array<Experiment>>;
+    list_my_forms(): Promise<Array<Form6765Data>>;
+    list_my_insights(): Promise<Array<PatternInsight>>;
+    list_my_org_membership(): Promise<Array<OrgMember>>;
+    list_org_members(org_id: EntityId): Promise<Array<OrgMember>>;
     list_programs(): Promise<Array<RNDProgram>>;
     list_retro_sessions(): Promise<Array<RetroSession>>;
+    mark_form_ready(form_id: EntityId): Promise<Form6765Data>;
+    preview_csv_import(file_name: string, raw_csv: string, mapping: CSVColumnMapping): Promise<CSVImportPreview>;
+    register_xr_session(device_type_str: string): Promise<string>;
+    run_pattern_analysis(): Promise<Array<PatternInsight>>;
     start_retro_session(input: CreateRetroSessionInput): Promise<RetroSession>;
     update_experiment(id: EntityId, input: CreateExperimentInput): Promise<Experiment>;
     upsert_profile(email: string | null): Promise<UserProfile>;
+    xr_heartbeat(session_id: string): Promise<boolean>;
 }
-import type { ActivityStatus as _ActivityStatus, ActivityType as _ActivityType, AdminSuggestion as _AdminSuggestion, ClassificationResult as _ClassificationResult, ConversationEntry as _ConversationEntry, CreateActivityInput as _CreateActivityInput, CreateActivityResult as _CreateActivityResult, CreateExperimentInput as _CreateExperimentInput, EligibilityLabel as _EligibilityLabel, Enrollment as _Enrollment, EnrollmentStatus as _EnrollmentStatus, EntityId as _EntityId, Experiment as _Experiment, ExperimentOutcome as _ExperimentOutcome, FourPartTestResult as _FourPartTestResult, MetricEntry as _MetricEntry, ProgramStatus as _ProgramStatus, RDActivity as _RDActivity, RNDProgram as _RNDProgram, Recommendation as _Recommendation, Report as _Report, ReportScope as _ReportScope, RetroSession as _RetroSession, RetroSessionStatus as _RetroSessionStatus, Role as _Role, Timestamp as _Timestamp, UserId as _UserId, UserProfile as _UserProfile } from "./declarations/backend.did.d.ts";
+import type { ActivityStatus as _ActivityStatus, ActivityType as _ActivityType, AdminSuggestion as _AdminSuggestion, BillingMetadata as _BillingMetadata, CSVColumnMapping as _CSVColumnMapping, CSVImportHistory as _CSVImportHistory, CSVImportPreview as _CSVImportPreview, CSVImportStatus as _CSVImportStatus, CSVRowStatus as _CSVRowStatus, CSVRowValidation as _CSVRowValidation, ClassificationResult as _ClassificationResult, ColorPalette as _ColorPalette, ConversationEntry as _ConversationEntry, CreateActivityInput as _CreateActivityInput, CreateActivityResult as _CreateActivityResult, CreateExperimentInput as _CreateExperimentInput, CreditComputation as _CreditComputation, EligibilityLabel as _EligibilityLabel, Enrollment as _Enrollment, EnrollmentStatus as _EnrollmentStatus, EntityId as _EntityId, Experiment as _Experiment, ExperimentOutcome as _ExperimentOutcome, Form6765Data as _Form6765Data, Form6765Field as _Form6765Field, Form6765Status as _Form6765Status, FourPartTestResult as _FourPartTestResult, LLMAnalysisResult as _LLMAnalysisResult, MetricEntry as _MetricEntry, OrgMember as _OrgMember, Organization as _Organization, PatternInsight as _PatternInsight, PatternType as _PatternType, ProgramStatus as _ProgramStatus, RDActivity as _RDActivity, RNDProgram as _RNDProgram, Recommendation as _Recommendation, Report as _Report, ReportScope as _ReportScope, RetroSession as _RetroSession, RetroSessionStatus as _RetroSessionStatus, RiskFlag as _RiskFlag, RiskSeverity as _RiskSeverity, Role as _Role, Tenant as _Tenant, Timestamp as _Timestamp, UserId as _UserId, UserProfile as _UserProfile, XRDeviceType as _XRDeviceType, XRSession as _XRSession } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
     async add_retro_message(arg0: AddRetroMessageInput): Promise<RetroSession> {
@@ -346,102 +598,270 @@ export class Backend implements backendInterface {
             return from_candid_RetroSession_n1(this._uploadFile, this._downloadFile, result);
         }
     }
-    async admin_create_program(arg0: string, arg1: string, arg2: string | null): Promise<RNDProgram> {
+    async admin_compute_credit(arg0: UserId, arg1: string, arg2: string): Promise<CreditComputation> {
         if (this.processError) {
             try {
-                const result = await this.actor.admin_create_program(arg0, arg1, to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
-                return from_candid_RNDProgram_n17(this._uploadFile, this._downloadFile, result);
+                const result = await this.actor.admin_compute_credit(arg0, arg1, arg2);
+                return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.admin_create_program(arg0, arg1, to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
-            return from_candid_RNDProgram_n17(this._uploadFile, this._downloadFile, result);
+            const result = await this.actor.admin_compute_credit(arg0, arg1, arg2);
+            return result;
+        }
+    }
+    async admin_create_dept(arg0: EntityId, arg1: string): Promise<Department> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_create_dept(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_create_dept(arg0, arg1);
+            return result;
+        }
+    }
+    async admin_create_org(arg0: string, arg1: string | null): Promise<Organization> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_create_org(arg0, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg1));
+                return from_candid_Organization_n19(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_create_org(arg0, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg1));
+            return from_candid_Organization_n19(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async admin_create_program(arg0: string, arg1: string, arg2: string | null): Promise<RNDProgram> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_create_program(arg0, arg1, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+                return from_candid_RNDProgram_n21(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_create_program(arg0, arg1, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+            return from_candid_RNDProgram_n21(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async admin_create_team(arg0: EntityId, arg1: string): Promise<Team> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_create_team(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_create_team(arg0, arg1);
+            return result;
+        }
+    }
+    async admin_create_tenant(arg0: string, arg1: string | null, arg2: string, arg3: bigint): Promise<Tenant> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_create_tenant(arg0, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg1), arg2, arg3);
+                return from_candid_Tenant_n25(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_create_tenant(arg0, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg1), arg2, arg3);
+            return from_candid_Tenant_n25(this._uploadFile, this._downloadFile, result);
         }
     }
     async admin_list_activities(arg0: UserId | null, arg1: ActivityStatus | null, arg2: EntityId | null): Promise<Array<RDActivity>> {
         if (this.processError) {
             try {
-                const result = await this.actor.admin_list_activities(to_candid_opt_n21(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n22(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg2));
+                const result = await this.actor.admin_list_activities(to_candid_opt_n29(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n30(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg2));
                 return from_candid_vec_n5(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.admin_list_activities(to_candid_opt_n21(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n22(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg2));
+            const result = await this.actor.admin_list_activities(to_candid_opt_n29(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n30(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg2));
             return from_candid_vec_n5(this._uploadFile, this._downloadFile, result);
         }
     }
-    async admin_list_enrollments(arg0: EnrollmentStatus | null): Promise<Array<Enrollment>> {
+    async admin_list_csv_imports(arg0: string | null): Promise<Array<CSVImportHistory>> {
         if (this.processError) {
             try {
-                const result = await this.actor.admin_list_enrollments(to_candid_opt_n26(this._uploadFile, this._downloadFile, arg0));
-                return from_candid_vec_n29(this._uploadFile, this._downloadFile, result);
+                const result = await this.actor.admin_list_csv_imports(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+                return from_candid_vec_n34(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.admin_list_enrollments(to_candid_opt_n26(this._uploadFile, this._downloadFile, arg0));
-            return from_candid_vec_n29(this._uploadFile, this._downloadFile, result);
+            const result = await this.actor.admin_list_csv_imports(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+            return from_candid_vec_n34(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async admin_list_enrollments(arg0: EnrollmentStatus | null): Promise<Array<Enrollment>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_list_enrollments(to_candid_opt_n44(this._uploadFile, this._downloadFile, arg0));
+                return from_candid_vec_n47(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_list_enrollments(to_candid_opt_n44(this._uploadFile, this._downloadFile, arg0));
+            return from_candid_vec_n47(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async admin_list_insights(arg0: string | null): Promise<Array<PatternInsight>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_list_insights(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+                return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_list_insights(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+            return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async admin_list_tenants(): Promise<Array<Tenant>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_list_tenants();
+                return from_candid_vec_n58(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_list_tenants();
+            return from_candid_vec_n58(this._uploadFile, this._downloadFile, result);
         }
     }
     async admin_list_users(): Promise<Array<UserProfile>> {
         if (this.processError) {
             try {
                 const result = await this.actor.admin_list_users();
-                return from_candid_vec_n36(this._uploadFile, this._downloadFile, result);
+                return from_candid_vec_n59(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.admin_list_users();
-            return from_candid_vec_n36(this._uploadFile, this._downloadFile, result);
+            return from_candid_vec_n59(this._uploadFile, this._downloadFile, result);
         }
     }
     async admin_review_activity(arg0: EntityId, arg1: ActivityStatus, arg2: string | null): Promise<RDActivity> {
         if (this.processError) {
             try {
-                const result = await this.actor.admin_review_activity(arg0, to_candid_ActivityStatus_n23(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
+                const result = await this.actor.admin_review_activity(arg0, to_candid_ActivityStatus_n31(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
                 return from_candid_RDActivity_n6(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.admin_review_activity(arg0, to_candid_ActivityStatus_n23(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
+            const result = await this.actor.admin_review_activity(arg0, to_candid_ActivityStatus_n31(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
             return from_candid_RDActivity_n6(this._uploadFile, this._downloadFile, result);
         }
     }
     async admin_review_enrollment(arg0: EntityId, arg1: EnrollmentStatus, arg2: string | null): Promise<Enrollment> {
         if (this.processError) {
             try {
-                const result = await this.actor.admin_review_enrollment(arg0, to_candid_EnrollmentStatus_n27(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
-                return from_candid_Enrollment_n30(this._uploadFile, this._downloadFile, result);
+                const result = await this.actor.admin_review_enrollment(arg0, to_candid_EnrollmentStatus_n45(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+                return from_candid_Enrollment_n48(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.admin_review_enrollment(arg0, to_candid_EnrollmentStatus_n27(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n16(this._uploadFile, this._downloadFile, arg2));
-            return from_candid_Enrollment_n30(this._uploadFile, this._downloadFile, result);
+            const result = await this.actor.admin_review_enrollment(arg0, to_candid_EnrollmentStatus_n45(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+            return from_candid_Enrollment_n48(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async admin_run_org_pattern_analysis(arg0: string): Promise<Array<PatternInsight>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_run_org_pattern_analysis(arg0);
+                return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_run_org_pattern_analysis(arg0);
+            return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async admin_set_llm_config(arg0: string, arg1: string): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_set_llm_config(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_set_llm_config(arg0, arg1);
+            return result;
         }
     }
     async admin_set_user_role(arg0: UserId, arg1: Role): Promise<UserProfile> {
         if (this.processError) {
             try {
-                const result = await this.actor.admin_set_user_role(arg0, to_candid_Role_n41(this._uploadFile, this._downloadFile, arg1));
-                return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+                const result = await this.actor.admin_set_user_role(arg0, to_candid_Role_n64(this._uploadFile, this._downloadFile, arg1));
+                return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.admin_set_user_role(arg0, to_candid_Role_n41(this._uploadFile, this._downloadFile, arg1));
-            return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+            const result = await this.actor.admin_set_user_role(arg0, to_candid_Role_n64(this._uploadFile, this._downloadFile, arg1));
+            return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async admin_update_tenant_theme(arg0: EntityId, arg1: ColorPalette, arg2: string | null): Promise<Tenant> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.admin_update_tenant_theme(arg0, arg1, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+                return from_candid_Tenant_n25(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.admin_update_tenant_theme(arg0, arg1, to_candid_opt_n18(this._uploadFile, this._downloadFile, arg2));
+            return from_candid_Tenant_n25(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async analyze_activity(arg0: EntityId): Promise<LLMAnalysisResult> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.analyze_activity(arg0);
+                return from_candid_LLMAnalysisResult_n66(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.analyze_activity(arg0);
+            return from_candid_LLMAnalysisResult_n66(this._uploadFile, this._downloadFile, result);
         }
     }
     async complete_retro_session(arg0: EntityId): Promise<RetroSession> {
@@ -458,46 +878,88 @@ export class Backend implements backendInterface {
             return from_candid_RetroSession_n1(this._uploadFile, this._downloadFile, result);
         }
     }
-    async create_activity(arg0: CreateActivityInput): Promise<CreateActivityResult> {
+    async confirm_csv_import(arg0: string, arg1: EntityId | null): Promise<CSVImportHistory> {
         if (this.processError) {
             try {
-                const result = await this.actor.create_activity(to_candid_CreateActivityInput_n43(this._uploadFile, this._downloadFile, arg0));
-                return from_candid_CreateActivityResult_n47(this._uploadFile, this._downloadFile, result);
+                const result = await this.actor.confirm_csv_import(arg0, to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1));
+                return from_candid_CSVImportHistory_n35(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.create_activity(to_candid_CreateActivityInput_n43(this._uploadFile, this._downloadFile, arg0));
-            return from_candid_CreateActivityResult_n47(this._uploadFile, this._downloadFile, result);
+            const result = await this.actor.confirm_csv_import(arg0, to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1));
+            return from_candid_CSVImportHistory_n35(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async create_activity(arg0: CreateActivityInput): Promise<CreateActivityResult> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.create_activity(to_candid_CreateActivityInput_n73(this._uploadFile, this._downloadFile, arg0));
+                return from_candid_CreateActivityResult_n77(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.create_activity(to_candid_CreateActivityInput_n73(this._uploadFile, this._downloadFile, arg0));
+            return from_candid_CreateActivityResult_n77(this._uploadFile, this._downloadFile, result);
         }
     }
     async create_experiment(arg0: CreateExperimentInput): Promise<Experiment> {
         if (this.processError) {
             try {
-                const result = await this.actor.create_experiment(to_candid_CreateExperimentInput_n55(this._uploadFile, this._downloadFile, arg0));
-                return from_candid_Experiment_n59(this._uploadFile, this._downloadFile, result);
+                const result = await this.actor.create_experiment(to_candid_CreateExperimentInput_n85(this._uploadFile, this._downloadFile, arg0));
+                return from_candid_Experiment_n89(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.create_experiment(to_candid_CreateExperimentInput_n55(this._uploadFile, this._downloadFile, arg0));
-            return from_candid_Experiment_n59(this._uploadFile, this._downloadFile, result);
+            const result = await this.actor.create_experiment(to_candid_CreateExperimentInput_n85(this._uploadFile, this._downloadFile, arg0));
+            return from_candid_Experiment_n89(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async deregister_xr_session(arg0: string): Promise<boolean> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.deregister_xr_session(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.deregister_xr_session(arg0);
+            return result;
         }
     }
     async enroll_in_program(arg0: EntityId): Promise<Enrollment> {
         if (this.processError) {
             try {
                 const result = await this.actor.enroll_in_program(arg0);
-                return from_candid_Enrollment_n30(this._uploadFile, this._downloadFile, result);
+                return from_candid_Enrollment_n48(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.enroll_in_program(arg0);
-            return from_candid_Enrollment_n30(this._uploadFile, this._downloadFile, result);
+            return from_candid_Enrollment_n48(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async export_import_errors(arg0: EntityId): Promise<string> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.export_import_errors(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.export_import_errors(arg0);
+            return result;
         }
     }
     async export_report_csv(arg0: EntityId): Promise<string> {
@@ -514,32 +976,60 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async generate_form_6765(arg0: string, arg1: string): Promise<Form6765Data> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.generate_form_6765(arg0, arg1);
+                return from_candid_Form6765Data_n93(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.generate_form_6765(arg0, arg1);
+            return from_candid_Form6765Data_n93(this._uploadFile, this._downloadFile, result);
+        }
+    }
     async generate_global_report(arg0: string, arg1: string): Promise<Report> {
         if (this.processError) {
             try {
                 const result = await this.actor.generate_global_report(arg0, arg1);
-                return from_candid_Report_n63(this._uploadFile, this._downloadFile, result);
+                return from_candid_Report_n100(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.generate_global_report(arg0, arg1);
-            return from_candid_Report_n63(this._uploadFile, this._downloadFile, result);
+            return from_candid_Report_n100(this._uploadFile, this._downloadFile, result);
         }
     }
     async generate_user_report(arg0: UserId, arg1: string, arg2: string): Promise<Report> {
         if (this.processError) {
             try {
                 const result = await this.actor.generate_user_report(arg0, arg1, arg2);
-                return from_candid_Report_n63(this._uploadFile, this._downloadFile, result);
+                return from_candid_Report_n100(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.generate_user_report(arg0, arg1, arg2);
-            return from_candid_Report_n63(this._uploadFile, this._downloadFile, result);
+            return from_candid_Report_n100(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async get_active_xr_sessions(): Promise<Array<XRSession>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.get_active_xr_sessions();
+                return from_candid_vec_n104(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.get_active_xr_sessions();
+            return from_candid_vec_n104(this._uploadFile, this._downloadFile, result);
         }
     }
     async get_audit_trail(arg0: EntityId, arg1: bigint): Promise<Array<AuditEntry>> {
@@ -556,6 +1046,34 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async get_dept_qre_report(arg0: EntityId): Promise<DeptQREReport> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.get_dept_qre_report(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.get_dept_qre_report(arg0);
+            return result;
+        }
+    }
+    async get_form_6765(arg0: EntityId): Promise<Form6765Data | null> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.get_form_6765(arg0);
+                return from_candid_opt_n109(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.get_form_6765(arg0);
+            return from_candid_opt_n109(this._uploadFile, this._downloadFile, result);
+        }
+    }
     async get_global_stats(): Promise<GlobalStats> {
         if (this.processError) {
             try {
@@ -570,74 +1088,245 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async get_llm_config(): Promise<{
+        is_configured: boolean;
+        endpoint_url: string;
+    }> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.get_llm_config();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.get_llm_config();
+            return result;
+        }
+    }
     async get_my_profile(): Promise<UserProfile> {
         if (this.processError) {
             try {
                 const result = await this.actor.get_my_profile();
-                return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+                return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.get_my_profile();
-            return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+            return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async get_tenant(arg0: EntityId): Promise<Tenant | null> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.get_tenant(arg0);
+                return from_candid_opt_n110(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.get_tenant(arg0);
+            return from_candid_opt_n110(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async join_org(arg0: EntityId, arg1: EntityId | null, arg2: EntityId | null): Promise<OrgMember> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.join_org(arg0, to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg2));
+                return from_candid_OrgMember_n111(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.join_org(arg0, to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg2));
+            return from_candid_OrgMember_n111(this._uploadFile, this._downloadFile, result);
         }
     }
     async list_my_activities(arg0: ActivityStatus | null, arg1: EntityId | null): Promise<Array<RDActivity>> {
         if (this.processError) {
             try {
-                const result = await this.actor.list_my_activities(to_candid_opt_n22(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg1));
+                const result = await this.actor.list_my_activities(to_candid_opt_n30(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1));
                 return from_candid_vec_n5(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.list_my_activities(to_candid_opt_n22(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n25(this._uploadFile, this._downloadFile, arg1));
+            const result = await this.actor.list_my_activities(to_candid_opt_n30(this._uploadFile, this._downloadFile, arg0), to_candid_opt_n33(this._uploadFile, this._downloadFile, arg1));
             return from_candid_vec_n5(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async list_my_csv_imports(): Promise<Array<CSVImportHistory>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.list_my_csv_imports();
+                return from_candid_vec_n34(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.list_my_csv_imports();
+            return from_candid_vec_n34(this._uploadFile, this._downloadFile, result);
         }
     }
     async list_my_experiments(): Promise<Array<Experiment>> {
         if (this.processError) {
             try {
                 const result = await this.actor.list_my_experiments();
-                return from_candid_vec_n67(this._uploadFile, this._downloadFile, result);
+                return from_candid_vec_n113(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.list_my_experiments();
-            return from_candid_vec_n67(this._uploadFile, this._downloadFile, result);
+            return from_candid_vec_n113(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async list_my_forms(): Promise<Array<Form6765Data>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.list_my_forms();
+                return from_candid_vec_n114(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.list_my_forms();
+            return from_candid_vec_n114(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async list_my_insights(): Promise<Array<PatternInsight>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.list_my_insights();
+                return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.list_my_insights();
+            return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async list_my_org_membership(): Promise<Array<OrgMember>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.list_my_org_membership();
+                return from_candid_vec_n115(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.list_my_org_membership();
+            return from_candid_vec_n115(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async list_org_members(arg0: EntityId): Promise<Array<OrgMember>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.list_org_members(arg0);
+                return from_candid_vec_n115(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.list_org_members(arg0);
+            return from_candid_vec_n115(this._uploadFile, this._downloadFile, result);
         }
     }
     async list_programs(): Promise<Array<RNDProgram>> {
         if (this.processError) {
             try {
                 const result = await this.actor.list_programs();
-                return from_candid_vec_n68(this._uploadFile, this._downloadFile, result);
+                return from_candid_vec_n116(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.list_programs();
-            return from_candid_vec_n68(this._uploadFile, this._downloadFile, result);
+            return from_candid_vec_n116(this._uploadFile, this._downloadFile, result);
         }
     }
     async list_retro_sessions(): Promise<Array<RetroSession>> {
         if (this.processError) {
             try {
                 const result = await this.actor.list_retro_sessions();
-                return from_candid_vec_n69(this._uploadFile, this._downloadFile, result);
+                return from_candid_vec_n117(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.list_retro_sessions();
-            return from_candid_vec_n69(this._uploadFile, this._downloadFile, result);
+            return from_candid_vec_n117(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async mark_form_ready(arg0: EntityId): Promise<Form6765Data> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.mark_form_ready(arg0);
+                return from_candid_Form6765Data_n93(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.mark_form_ready(arg0);
+            return from_candid_Form6765Data_n93(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async preview_csv_import(arg0: string, arg1: string, arg2: CSVColumnMapping): Promise<CSVImportPreview> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.preview_csv_import(arg0, arg1, to_candid_CSVColumnMapping_n118(this._uploadFile, this._downloadFile, arg2));
+                return from_candid_CSVImportPreview_n120(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.preview_csv_import(arg0, arg1, to_candid_CSVColumnMapping_n118(this._uploadFile, this._downloadFile, arg2));
+            return from_candid_CSVImportPreview_n120(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async register_xr_session(arg0: string): Promise<string> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.register_xr_session(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.register_xr_session(arg0);
+            return result;
+        }
+    }
+    async run_pattern_analysis(): Promise<Array<PatternInsight>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.run_pattern_analysis();
+                return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.run_pattern_analysis();
+            return from_candid_vec_n53(this._uploadFile, this._downloadFile, result);
         }
     }
     async start_retro_session(arg0: CreateRetroSessionInput): Promise<RetroSession> {
@@ -657,79 +1346,135 @@ export class Backend implements backendInterface {
     async update_experiment(arg0: EntityId, arg1: CreateExperimentInput): Promise<Experiment> {
         if (this.processError) {
             try {
-                const result = await this.actor.update_experiment(arg0, to_candid_CreateExperimentInput_n55(this._uploadFile, this._downloadFile, arg1));
-                return from_candid_Experiment_n59(this._uploadFile, this._downloadFile, result);
+                const result = await this.actor.update_experiment(arg0, to_candid_CreateExperimentInput_n85(this._uploadFile, this._downloadFile, arg1));
+                return from_candid_Experiment_n89(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.update_experiment(arg0, to_candid_CreateExperimentInput_n55(this._uploadFile, this._downloadFile, arg1));
-            return from_candid_Experiment_n59(this._uploadFile, this._downloadFile, result);
+            const result = await this.actor.update_experiment(arg0, to_candid_CreateExperimentInput_n85(this._uploadFile, this._downloadFile, arg1));
+            return from_candid_Experiment_n89(this._uploadFile, this._downloadFile, result);
         }
     }
     async upsert_profile(arg0: string | null): Promise<UserProfile> {
         if (this.processError) {
             try {
-                const result = await this.actor.upsert_profile(to_candid_opt_n16(this._uploadFile, this._downloadFile, arg0));
-                return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+                const result = await this.actor.upsert_profile(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+                return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.upsert_profile(to_candid_opt_n16(this._uploadFile, this._downloadFile, arg0));
-            return from_candid_UserProfile_n37(this._uploadFile, this._downloadFile, result);
+            const result = await this.actor.upsert_profile(to_candid_opt_n18(this._uploadFile, this._downloadFile, arg0));
+            return from_candid_UserProfile_n60(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async xr_heartbeat(arg0: string): Promise<boolean> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.xr_heartbeat(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.xr_heartbeat(arg0);
+            return result;
         }
     }
 }
-function from_candid_ActivityStatus_n8(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ActivityStatus): ActivityStatus {
-    return from_candid_variant_n9(_uploadFile, _downloadFile, value);
+function from_candid_ActivityStatus_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ActivityStatus): ActivityStatus {
+    return from_candid_variant_n10(_uploadFile, _downloadFile, value);
 }
-function from_candid_ActivityType_n10(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ActivityType): ActivityType {
-    return from_candid_variant_n11(_uploadFile, _downloadFile, value);
+function from_candid_ActivityType_n11(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ActivityType): ActivityType {
+    return from_candid_variant_n12(_uploadFile, _downloadFile, value);
 }
-function from_candid_AdminSuggestion_n51(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _AdminSuggestion): AdminSuggestion {
-    return from_candid_record_n52(_uploadFile, _downloadFile, value);
+function from_candid_AdminSuggestion_n81(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _AdminSuggestion): AdminSuggestion {
+    return from_candid_record_n82(_uploadFile, _downloadFile, value);
 }
-function from_candid_ClassificationResult_n49(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ClassificationResult): ClassificationResult {
-    return from_candid_record_n50(_uploadFile, _downloadFile, value);
+function from_candid_BillingMetadata_n27(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _BillingMetadata): BillingMetadata {
+    return from_candid_record_n28(_uploadFile, _downloadFile, value);
 }
-function from_candid_CreateActivityResult_n47(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CreateActivityResult): CreateActivityResult {
-    return from_candid_record_n48(_uploadFile, _downloadFile, value);
+function from_candid_CSVImportHistory_n35(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CSVImportHistory): CSVImportHistory {
+    return from_candid_record_n36(_uploadFile, _downloadFile, value);
 }
-function from_candid_EligibilityLabel_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _EligibilityLabel): EligibilityLabel {
-    return from_candid_variant_n15(_uploadFile, _downloadFile, value);
+function from_candid_CSVImportPreview_n120(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CSVImportPreview): CSVImportPreview {
+    return from_candid_record_n121(_uploadFile, _downloadFile, value);
 }
-function from_candid_EnrollmentStatus_n32(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _EnrollmentStatus): EnrollmentStatus {
-    return from_candid_variant_n33(_uploadFile, _downloadFile, value);
+function from_candid_CSVImportStatus_n37(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CSVImportStatus): CSVImportStatus {
+    return from_candid_variant_n38(_uploadFile, _downloadFile, value);
 }
-function from_candid_Enrollment_n30(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Enrollment): Enrollment {
-    return from_candid_record_n31(_uploadFile, _downloadFile, value);
+function from_candid_CSVRowStatus_n42(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CSVRowStatus): CSVRowStatus {
+    return from_candid_variant_n43(_uploadFile, _downloadFile, value);
 }
-function from_candid_ExperimentOutcome_n61(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ExperimentOutcome): ExperimentOutcome {
-    return from_candid_variant_n62(_uploadFile, _downloadFile, value);
+function from_candid_CSVRowValidation_n40(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CSVRowValidation): CSVRowValidation {
+    return from_candid_record_n41(_uploadFile, _downloadFile, value);
 }
-function from_candid_Experiment_n59(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Experiment): Experiment {
-    return from_candid_record_n60(_uploadFile, _downloadFile, value);
+function from_candid_ClassificationResult_n79(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ClassificationResult): ClassificationResult {
+    return from_candid_record_n80(_uploadFile, _downloadFile, value);
 }
-function from_candid_ProgramStatus_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ProgramStatus): ProgramStatus {
-    return from_candid_variant_n20(_uploadFile, _downloadFile, value);
+function from_candid_CreateActivityResult_n77(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CreateActivityResult): CreateActivityResult {
+    return from_candid_record_n78(_uploadFile, _downloadFile, value);
+}
+function from_candid_EligibilityLabel_n15(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _EligibilityLabel): EligibilityLabel {
+    return from_candid_variant_n16(_uploadFile, _downloadFile, value);
+}
+function from_candid_EnrollmentStatus_n50(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _EnrollmentStatus): EnrollmentStatus {
+    return from_candid_variant_n51(_uploadFile, _downloadFile, value);
+}
+function from_candid_Enrollment_n48(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Enrollment): Enrollment {
+    return from_candid_record_n49(_uploadFile, _downloadFile, value);
+}
+function from_candid_ExperimentOutcome_n91(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ExperimentOutcome): ExperimentOutcome {
+    return from_candid_variant_n92(_uploadFile, _downloadFile, value);
+}
+function from_candid_Experiment_n89(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Experiment): Experiment {
+    return from_candid_record_n90(_uploadFile, _downloadFile, value);
+}
+function from_candid_Form6765Data_n93(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Form6765Data): Form6765Data {
+    return from_candid_record_n94(_uploadFile, _downloadFile, value);
+}
+function from_candid_Form6765Field_n98(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Form6765Field): Form6765Field {
+    return from_candid_record_n99(_uploadFile, _downloadFile, value);
+}
+function from_candid_Form6765Status_n95(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Form6765Status): Form6765Status {
+    return from_candid_variant_n96(_uploadFile, _downloadFile, value);
+}
+function from_candid_LLMAnalysisResult_n66(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _LLMAnalysisResult): LLMAnalysisResult {
+    return from_candid_record_n67(_uploadFile, _downloadFile, value);
+}
+function from_candid_OrgMember_n111(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _OrgMember): OrgMember {
+    return from_candid_record_n112(_uploadFile, _downloadFile, value);
+}
+function from_candid_Organization_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Organization): Organization {
+    return from_candid_record_n20(_uploadFile, _downloadFile, value);
+}
+function from_candid_PatternInsight_n54(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _PatternInsight): PatternInsight {
+    return from_candid_record_n55(_uploadFile, _downloadFile, value);
+}
+function from_candid_PatternType_n56(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _PatternType): PatternType {
+    return from_candid_variant_n57(_uploadFile, _downloadFile, value);
+}
+function from_candid_ProgramStatus_n23(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ProgramStatus): ProgramStatus {
+    return from_candid_variant_n24(_uploadFile, _downloadFile, value);
 }
 function from_candid_RDActivity_n6(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _RDActivity): RDActivity {
     return from_candid_record_n7(_uploadFile, _downloadFile, value);
 }
-function from_candid_RNDProgram_n17(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _RNDProgram): RNDProgram {
-    return from_candid_record_n18(_uploadFile, _downloadFile, value);
+function from_candid_RNDProgram_n21(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _RNDProgram): RNDProgram {
+    return from_candid_record_n22(_uploadFile, _downloadFile, value);
 }
-function from_candid_Recommendation_n53(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Recommendation): Recommendation {
-    return from_candid_variant_n54(_uploadFile, _downloadFile, value);
+function from_candid_Recommendation_n83(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Recommendation): Recommendation {
+    return from_candid_variant_n84(_uploadFile, _downloadFile, value);
 }
-function from_candid_ReportScope_n65(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ReportScope): ReportScope {
-    return from_candid_variant_n66(_uploadFile, _downloadFile, value);
+function from_candid_ReportScope_n102(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ReportScope): ReportScope {
+    return from_candid_variant_n103(_uploadFile, _downloadFile, value);
 }
-function from_candid_Report_n63(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Report): Report {
-    return from_candid_record_n64(_uploadFile, _downloadFile, value);
+function from_candid_Report_n100(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Report): Report {
+    return from_candid_record_n101(_uploadFile, _downloadFile, value);
 }
 function from_candid_RetroSessionStatus_n3(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _RetroSessionStatus): RetroSessionStatus {
     return from_candid_variant_n4(_uploadFile, _downloadFile, value);
@@ -737,49 +1482,163 @@ function from_candid_RetroSessionStatus_n3(_uploadFile: (file: ExternalBlob) => 
 function from_candid_RetroSession_n1(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _RetroSession): RetroSession {
     return from_candid_record_n2(_uploadFile, _downloadFile, value);
 }
-function from_candid_Role_n39(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Role): Role {
-    return from_candid_variant_n40(_uploadFile, _downloadFile, value);
+function from_candid_RiskFlag_n69(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _RiskFlag): RiskFlag {
+    return from_candid_record_n70(_uploadFile, _downloadFile, value);
 }
-function from_candid_UserProfile_n37(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _UserProfile): UserProfile {
-    return from_candid_record_n38(_uploadFile, _downloadFile, value);
+function from_candid_RiskSeverity_n71(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _RiskSeverity): RiskSeverity {
+    return from_candid_variant_n72(_uploadFile, _downloadFile, value);
 }
-function from_candid_opt_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_EntityId]): EntityId | null {
+function from_candid_Role_n62(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Role): Role {
+    return from_candid_variant_n63(_uploadFile, _downloadFile, value);
+}
+function from_candid_Tenant_n25(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Tenant): Tenant {
+    return from_candid_record_n26(_uploadFile, _downloadFile, value);
+}
+function from_candid_UserProfile_n60(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _UserProfile): UserProfile {
+    return from_candid_record_n61(_uploadFile, _downloadFile, value);
+}
+function from_candid_XRDeviceType_n107(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _XRDeviceType): XRDeviceType {
+    return from_candid_variant_n108(_uploadFile, _downloadFile, value);
+}
+function from_candid_XRSession_n105(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _XRSession): XRSession {
+    return from_candid_record_n106(_uploadFile, _downloadFile, value);
+}
+function from_candid_opt_n109(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Form6765Data]): Form6765Data | null {
+    return value.length === 0 ? null : from_candid_Form6765Data_n93(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n110(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Tenant]): Tenant | null {
+    return value.length === 0 ? null : from_candid_Tenant_n25(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n13(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [number]): number | null {
     return value.length === 0 ? null : value[0];
 }
-function from_candid_opt_n13(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [string]): string | null {
+function from_candid_opt_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [string]): string | null {
     return value.length === 0 ? null : value[0];
 }
-function from_candid_opt_n34(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Timestamp]): Timestamp | null {
+function from_candid_opt_n17(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Timestamp]): Timestamp | null {
     return value.length === 0 ? null : value[0];
 }
-function from_candid_opt_n35(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_UserId]): UserId | null {
+function from_candid_opt_n52(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_UserId]): UserId | null {
     return value.length === 0 ? null : value[0];
 }
-function from_candid_record_n18(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_opt_n8(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_EntityId]): EntityId | null {
+    return value.length === 0 ? null : value[0];
+}
+function from_candid_record_n101(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     id: _EntityId;
-    status: _ProgramStatus;
-    updated_at: _Timestamp;
-    name: string;
-    description: string;
-    created_at: _Timestamp;
-    irc_section: string;
+    period_end: string;
+    activity_ids: Array<_EntityId>;
+    generated_at: _Timestamp;
+    period_start: string;
+    eligible_hours: number;
+    scope: _ReportScope;
+    total_hours: number;
+    breakdown_borderline: bigint;
+    breakdown_ineligible: bigint;
+    estimated_qre_value: number;
+    breakdown_eligible: bigint;
 }): {
     id: EntityId;
-    status: ProgramStatus;
-    updated_at: Timestamp;
-    name: string;
-    description: string;
-    created_at: Timestamp;
-    irc_section: string;
+    period_end: string;
+    activity_ids: Array<EntityId>;
+    generated_at: Timestamp;
+    period_start: string;
+    eligible_hours: number;
+    scope: ReportScope;
+    total_hours: number;
+    breakdown_borderline: bigint;
+    breakdown_ineligible: bigint;
+    estimated_qre_value: number;
+    breakdown_eligible: bigint;
 } {
     return {
         id: value.id,
-        status: from_candid_ProgramStatus_n19(_uploadFile, _downloadFile, value.status),
-        updated_at: value.updated_at,
-        name: value.name,
-        description: value.description,
-        created_at: value.created_at,
-        irc_section: value.irc_section
+        period_end: value.period_end,
+        activity_ids: value.activity_ids,
+        generated_at: value.generated_at,
+        period_start: value.period_start,
+        eligible_hours: value.eligible_hours,
+        scope: from_candid_ReportScope_n102(_uploadFile, _downloadFile, value.scope),
+        total_hours: value.total_hours,
+        breakdown_borderline: value.breakdown_borderline,
+        breakdown_ineligible: value.breakdown_ineligible,
+        estimated_qre_value: value.estimated_qre_value,
+        breakdown_eligible: value.breakdown_eligible
+    };
+}
+function from_candid_record_n106(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: string;
+    user_principal: string;
+    data_scope: Array<string>;
+    device_type: _XRDeviceType;
+    last_heartbeat: bigint;
+    started_at: bigint;
+}): {
+    id: string;
+    user_principal: string;
+    data_scope: Array<string>;
+    device_type: XRDeviceType;
+    last_heartbeat: bigint;
+    started_at: bigint;
+} {
+    return {
+        id: value.id,
+        user_principal: value.user_principal,
+        data_scope: value.data_scope,
+        device_type: from_candid_XRDeviceType_n107(_uploadFile, _downloadFile, value.device_type),
+        last_heartbeat: value.last_heartbeat,
+        started_at: value.started_at
+    };
+}
+function from_candid_record_n112(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: string;
+    user_principal: string;
+    org_id: string;
+    role: string;
+    team_id: [] | [string];
+    dept_id: [] | [string];
+    joined_at: bigint;
+}): {
+    id: string;
+    user_principal: string;
+    org_id: string;
+    role: string;
+    team_id?: string;
+    dept_id?: string;
+    joined_at: bigint;
+} {
+    return {
+        id: value.id,
+        user_principal: value.user_principal,
+        org_id: value.org_id,
+        role: value.role,
+        team_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.team_id)),
+        dept_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.dept_id)),
+        joined_at: value.joined_at
+    };
+}
+function from_candid_record_n121(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    invalid_rows: bigint;
+    warning_rows: bigint;
+    rows: Array<_CSVRowValidation>;
+    import_id: string;
+    total_rows: bigint;
+    valid_rows: bigint;
+}): {
+    invalid_rows: bigint;
+    warning_rows: bigint;
+    rows: Array<CSVRowValidation>;
+    import_id: string;
+    total_rows: bigint;
+    valid_rows: bigint;
+} {
+    return {
+        invalid_rows: value.invalid_rows,
+        warning_rows: value.warning_rows,
+        rows: from_candid_vec_n39(_uploadFile, _downloadFile, value.rows),
+        import_id: value.import_id,
+        total_rows: value.total_rows,
+        valid_rows: value.valid_rows
     };
 }
 function from_candid_record_n2(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
@@ -815,7 +1674,160 @@ function from_candid_record_n2(_uploadFile: (file: ExternalBlob) => Promise<Uint
         time_range_start: value.time_range_start
     };
 }
-function from_candid_record_n31(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n20(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: string;
+    updated_at: bigint;
+    name: string;
+    created_at: bigint;
+    tenant_id: [] | [string];
+}): {
+    id: string;
+    updated_at: bigint;
+    name: string;
+    created_at: bigint;
+    tenant_id?: string;
+} {
+    return {
+        id: value.id,
+        updated_at: value.updated_at,
+        name: value.name,
+        created_at: value.created_at,
+        tenant_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.tenant_id))
+    };
+}
+function from_candid_record_n22(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: _EntityId;
+    status: _ProgramStatus;
+    updated_at: _Timestamp;
+    name: string;
+    description: string;
+    created_at: _Timestamp;
+    irc_section: string;
+}): {
+    id: EntityId;
+    status: ProgramStatus;
+    updated_at: Timestamp;
+    name: string;
+    description: string;
+    created_at: Timestamp;
+    irc_section: string;
+} {
+    return {
+        id: value.id,
+        status: from_candid_ProgramStatus_n23(_uploadFile, _downloadFile, value.status),
+        updated_at: value.updated_at,
+        name: value.name,
+        description: value.description,
+        created_at: value.created_at,
+        irc_section: value.irc_section
+    };
+}
+function from_candid_record_n26(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: string;
+    updated_at: bigint;
+    billing_metadata: _BillingMetadata;
+    domain: [] | [string];
+    name: string;
+    contact_email: [] | [string];
+    created_at: bigint;
+    logo_url: [] | [string];
+    color_palette: _ColorPalette;
+}): {
+    id: string;
+    updated_at: bigint;
+    billing_metadata: BillingMetadata;
+    domain?: string;
+    name: string;
+    contact_email?: string;
+    created_at: bigint;
+    logo_url?: string;
+    color_palette: ColorPalette;
+} {
+    return {
+        id: value.id,
+        updated_at: value.updated_at,
+        billing_metadata: from_candid_BillingMetadata_n27(_uploadFile, _downloadFile, value.billing_metadata),
+        domain: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.domain)),
+        name: value.name,
+        contact_email: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.contact_email)),
+        created_at: value.created_at,
+        logo_url: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.logo_url)),
+        color_palette: value.color_palette
+    };
+}
+function from_candid_record_n28(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    plan: string;
+    billing_email: [] | [string];
+    seats: bigint;
+}): {
+    plan: string;
+    billing_email?: string;
+    seats: bigint;
+} {
+    return {
+        plan: value.plan,
+        billing_email: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.billing_email)),
+        seats: value.seats
+    };
+}
+function from_candid_record_n36(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: string;
+    error_count: bigint;
+    user_principal: string;
+    imported_at: bigint;
+    org_id: [] | [string];
+    row_count: bigint;
+    file_name: string;
+    success_count: bigint;
+    linked_program_id: [] | [string];
+    import_status: _CSVImportStatus;
+    import_errors: Array<_CSVRowValidation>;
+}): {
+    id: string;
+    error_count: bigint;
+    user_principal: string;
+    imported_at: bigint;
+    org_id?: string;
+    row_count: bigint;
+    file_name: string;
+    success_count: bigint;
+    linked_program_id?: string;
+    import_status: CSVImportStatus;
+    import_errors: Array<CSVRowValidation>;
+} {
+    return {
+        id: value.id,
+        error_count: value.error_count,
+        user_principal: value.user_principal,
+        imported_at: value.imported_at,
+        org_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.org_id)),
+        row_count: value.row_count,
+        file_name: value.file_name,
+        success_count: value.success_count,
+        linked_program_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.linked_program_id)),
+        import_status: from_candid_CSVImportStatus_n37(_uploadFile, _downloadFile, value.import_status),
+        import_errors: from_candid_vec_n39(_uploadFile, _downloadFile, value.import_errors)
+    };
+}
+function from_candid_record_n41(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    status: _CSVRowStatus;
+    reasons: Array<string>;
+    row_number: bigint;
+    raw_data: string;
+}): {
+    status: CSVRowStatus;
+    reasons: Array<string>;
+    row_number: bigint;
+    raw_data: string;
+} {
+    return {
+        status: from_candid_CSVRowStatus_n42(_uploadFile, _downloadFile, value.status),
+        reasons: value.reasons,
+        row_number: value.row_number,
+        raw_data: value.raw_data
+    };
+}
+function from_candid_record_n49(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     id: _EntityId;
     status: _EnrollmentStatus;
     user_principal: _UserId;
@@ -836,37 +1848,226 @@ function from_candid_record_n31(_uploadFile: (file: ExternalBlob) => Promise<Uin
 } {
     return {
         id: value.id,
-        status: from_candid_EnrollmentStatus_n32(_uploadFile, _downloadFile, value.status),
+        status: from_candid_EnrollmentStatus_n50(_uploadFile, _downloadFile, value.status),
         user_principal: value.user_principal,
         program_id: value.program_id,
         enrolled_at: value.enrolled_at,
-        reviewed_at: record_opt_to_undefined(from_candid_opt_n34(_uploadFile, _downloadFile, value.reviewed_at)),
-        reviewed_by: record_opt_to_undefined(from_candid_opt_n35(_uploadFile, _downloadFile, value.reviewed_by)),
-        review_notes: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.review_notes))
+        reviewed_at: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.reviewed_at)),
+        reviewed_by: record_opt_to_undefined(from_candid_opt_n52(_uploadFile, _downloadFile, value.reviewed_by)),
+        review_notes: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.review_notes))
     };
 }
-function from_candid_record_n38(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n55(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: string;
+    related_activity_ids: Array<string>;
+    user_principal: string;
+    time_window_start: string;
+    org_id: [] | [string];
+    description: string;
+    pattern_type: _PatternType;
+    created_at: bigint;
+    suggested_actions: Array<string>;
+    time_window_end: string;
+    confidence_score: number;
+}): {
+    id: string;
+    related_activity_ids: Array<string>;
+    user_principal: string;
+    time_window_start: string;
+    org_id?: string;
+    description: string;
+    pattern_type: PatternType;
+    created_at: bigint;
+    suggested_actions: Array<string>;
+    time_window_end: string;
+    confidence_score: number;
+} {
+    return {
+        id: value.id,
+        related_activity_ids: value.related_activity_ids,
+        user_principal: value.user_principal,
+        time_window_start: value.time_window_start,
+        org_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.org_id)),
+        description: value.description,
+        pattern_type: from_candid_PatternType_n56(_uploadFile, _downloadFile, value.pattern_type),
+        created_at: value.created_at,
+        suggested_actions: value.suggested_actions,
+        time_window_end: value.time_window_end,
+        confidence_score: value.confidence_score
+    };
+}
+function from_candid_record_n61(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     updated_at: _Timestamp;
+    org_id: [] | [string];
     role: _Role;
+    is_in_house_prep: boolean;
     created_at: _Timestamp;
     email: [] | [string];
+    tenant_id: [] | [string];
     principal_id: _UserId;
 }): {
     updated_at: Timestamp;
+    org_id?: string;
     role: Role;
+    is_in_house_prep: boolean;
     created_at: Timestamp;
     email?: string;
+    tenant_id?: string;
     principal_id: UserId;
 } {
     return {
         updated_at: value.updated_at,
-        role: from_candid_Role_n39(_uploadFile, _downloadFile, value.role),
+        org_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.org_id)),
+        role: from_candid_Role_n62(_uploadFile, _downloadFile, value.role),
+        is_in_house_prep: value.is_in_house_prep,
         created_at: value.created_at,
-        email: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.email)),
+        email: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.email)),
+        tenant_id: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.tenant_id)),
         principal_id: value.principal_id
     };
 }
-function from_candid_record_n48(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n67(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    is_mock: boolean;
+    ai_call_timestamp: bigint;
+    ai_risk_flags: Array<_RiskFlag>;
+    activity_id: string;
+    ai_reasoning: string;
+    ai_suggestions: Array<string>;
+    ai_model_version: string;
+}): {
+    is_mock: boolean;
+    ai_call_timestamp: bigint;
+    ai_risk_flags: Array<RiskFlag>;
+    activity_id: string;
+    ai_reasoning: string;
+    ai_suggestions: Array<string>;
+    ai_model_version: string;
+} {
+    return {
+        is_mock: value.is_mock,
+        ai_call_timestamp: value.ai_call_timestamp,
+        ai_risk_flags: from_candid_vec_n68(_uploadFile, _downloadFile, value.ai_risk_flags),
+        activity_id: value.activity_id,
+        ai_reasoning: value.ai_reasoning,
+        ai_suggestions: value.ai_suggestions,
+        ai_model_version: value.ai_model_version
+    };
+}
+function from_candid_record_n7(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: _EntityId;
+    department_id: [] | [_EntityId];
+    status: _ActivityStatus;
+    activity_type: _ActivityType;
+    user_principal: _UserId;
+    title: string;
+    updated_at: _Timestamp;
+    supplies: [] | [number];
+    content_hash: string;
+    tags: Array<string>;
+    program_id: [] | [_EntityId];
+    team_id: [] | [_EntityId];
+    description: string;
+    contractors: [] | [number];
+    end_date: [] | [string];
+    eligibility_label: _EligibilityLabel;
+    created_at: _Timestamp;
+    ai_call_timestamp: [] | [_Timestamp];
+    eligibility_score: number;
+    ai_risk_flags: Array<{
+        description: string;
+        severity: string;
+    }>;
+    quantum_adjusted_score: number;
+    start_date: string;
+    ai_reasoning: [] | [string];
+    admin_notes: [] | [string];
+    agent_reasoning: string;
+    wages: [] | [number];
+    hours_spent: number;
+    ai_suggestions: Array<string>;
+    ai_model_version: [] | [string];
+    four_part_test_result: _FourPartTestResult;
+}): {
+    id: EntityId;
+    department_id?: EntityId;
+    status: ActivityStatus;
+    activity_type: ActivityType;
+    user_principal: UserId;
+    title: string;
+    updated_at: Timestamp;
+    supplies?: number;
+    content_hash: string;
+    tags: Array<string>;
+    program_id?: EntityId;
+    team_id?: EntityId;
+    description: string;
+    contractors?: number;
+    end_date?: string;
+    eligibility_label: EligibilityLabel;
+    created_at: Timestamp;
+    ai_call_timestamp?: Timestamp;
+    eligibility_score: number;
+    ai_risk_flags: Array<{
+        description: string;
+        severity: string;
+    }>;
+    quantum_adjusted_score: number;
+    start_date: string;
+    ai_reasoning?: string;
+    admin_notes?: string;
+    agent_reasoning: string;
+    wages?: number;
+    hours_spent: number;
+    ai_suggestions: Array<string>;
+    ai_model_version?: string;
+    four_part_test_result: FourPartTestResult;
+} {
+    return {
+        id: value.id,
+        department_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.department_id)),
+        status: from_candid_ActivityStatus_n9(_uploadFile, _downloadFile, value.status),
+        activity_type: from_candid_ActivityType_n11(_uploadFile, _downloadFile, value.activity_type),
+        user_principal: value.user_principal,
+        title: value.title,
+        updated_at: value.updated_at,
+        supplies: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.supplies)),
+        content_hash: value.content_hash,
+        tags: value.tags,
+        program_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.program_id)),
+        team_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.team_id)),
+        description: value.description,
+        contractors: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.contractors)),
+        end_date: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.end_date)),
+        eligibility_label: from_candid_EligibilityLabel_n15(_uploadFile, _downloadFile, value.eligibility_label),
+        created_at: value.created_at,
+        ai_call_timestamp: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.ai_call_timestamp)),
+        eligibility_score: value.eligibility_score,
+        ai_risk_flags: value.ai_risk_flags,
+        quantum_adjusted_score: value.quantum_adjusted_score,
+        start_date: value.start_date,
+        ai_reasoning: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.ai_reasoning)),
+        admin_notes: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.admin_notes)),
+        agent_reasoning: value.agent_reasoning,
+        wages: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.wages)),
+        hours_spent: value.hours_spent,
+        ai_suggestions: value.ai_suggestions,
+        ai_model_version: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.ai_model_version)),
+        four_part_test_result: value.four_part_test_result
+    };
+}
+function from_candid_record_n70(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    description: string;
+    severity: _RiskSeverity;
+}): {
+    description: string;
+    severity: RiskSeverity;
+} {
+    return {
+        description: value.description,
+        severity: from_candid_RiskSeverity_n71(_uploadFile, _downloadFile, value.severity)
+    };
+}
+function from_candid_record_n78(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     activity: _RDActivity;
     classification: _ClassificationResult;
 }): {
@@ -875,10 +2076,10 @@ function from_candid_record_n48(_uploadFile: (file: ExternalBlob) => Promise<Uin
 } {
     return {
         activity: from_candid_RDActivity_n6(_uploadFile, _downloadFile, value.activity),
-        classification: from_candid_ClassificationResult_n49(_uploadFile, _downloadFile, value.classification)
+        classification: from_candid_ClassificationResult_n79(_uploadFile, _downloadFile, value.classification)
     };
 }
-function from_candid_record_n50(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n80(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     eligibility_label: _EligibilityLabel;
     eligibility_score: number;
     quantum_adjusted_score: number;
@@ -896,16 +2097,16 @@ function from_candid_record_n50(_uploadFile: (file: ExternalBlob) => Promise<Uin
     agent_reasoning: string;
 } {
     return {
-        eligibility_label: from_candid_EligibilityLabel_n14(_uploadFile, _downloadFile, value.eligibility_label),
+        eligibility_label: from_candid_EligibilityLabel_n15(_uploadFile, _downloadFile, value.eligibility_label),
         eligibility_score: value.eligibility_score,
         quantum_adjusted_score: value.quantum_adjusted_score,
         four_part_test: value.four_part_test,
         suggested_tags: value.suggested_tags,
-        admin_suggestion: from_candid_AdminSuggestion_n51(_uploadFile, _downloadFile, value.admin_suggestion),
+        admin_suggestion: from_candid_AdminSuggestion_n81(_uploadFile, _downloadFile, value.admin_suggestion),
         agent_reasoning: value.agent_reasoning
     };
 }
-function from_candid_record_n52(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n82(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     notes: string;
     recommendation: _Recommendation;
     confidence: bigint;
@@ -916,11 +2117,11 @@ function from_candid_record_n52(_uploadFile: (file: ExternalBlob) => Promise<Uin
 } {
     return {
         notes: value.notes,
-        recommendation: from_candid_Recommendation_n53(_uploadFile, _downloadFile, value.recommendation),
+        recommendation: from_candid_Recommendation_n83(_uploadFile, _downloadFile, value.recommendation),
         confidence: value.confidence
     };
 }
-function from_candid_record_n60(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n90(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     id: _EntityId;
     method: string;
     user_principal: _UserId;
@@ -951,194 +2152,75 @@ function from_candid_record_n60(_uploadFile: (file: ExternalBlob) => Promise<Uin
         user_principal: value.user_principal,
         updated_at: value.updated_at,
         metrics: value.metrics,
-        linked_activity_id: record_opt_to_undefined(from_candid_opt_n12(_uploadFile, _downloadFile, value.linked_activity_id)),
-        program_id: record_opt_to_undefined(from_candid_opt_n12(_uploadFile, _downloadFile, value.program_id)),
+        linked_activity_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.linked_activity_id)),
+        program_id: record_opt_to_undefined(from_candid_opt_n8(_uploadFile, _downloadFile, value.program_id)),
         hypothesis: value.hypothesis,
         created_at: value.created_at,
         results_summary: value.results_summary,
-        outcome: from_candid_ExperimentOutcome_n61(_uploadFile, _downloadFile, value.outcome)
+        outcome: from_candid_ExperimentOutcome_n91(_uploadFile, _downloadFile, value.outcome)
     };
 }
-function from_candid_record_n64(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    id: _EntityId;
+function from_candid_record_n94(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: string;
+    status: _Form6765Status;
+    user_principal: string;
     period_end: string;
-    activity_ids: Array<_EntityId>;
-    generated_at: _Timestamp;
+    part_one_fields: Array<_Form6765Field>;
+    generated_at: bigint;
     period_start: string;
-    eligible_hours: number;
-    scope: _ReportScope;
-    total_hours: number;
-    breakdown_borderline: bigint;
-    breakdown_ineligible: bigint;
-    estimated_qre_value: number;
-    breakdown_eligible: bigint;
+    part_two_fields: Array<_Form6765Field>;
+    narrative: string;
+    credit_computation: _CreditComputation;
+    part_three_fields: Array<_Form6765Field>;
 }): {
-    id: EntityId;
+    id: string;
+    status: Form6765Status;
+    user_principal: string;
     period_end: string;
-    activity_ids: Array<EntityId>;
-    generated_at: Timestamp;
+    part_one_fields: Array<Form6765Field>;
+    generated_at: bigint;
     period_start: string;
-    eligible_hours: number;
-    scope: ReportScope;
-    total_hours: number;
-    breakdown_borderline: bigint;
-    breakdown_ineligible: bigint;
-    estimated_qre_value: number;
-    breakdown_eligible: bigint;
+    part_two_fields: Array<Form6765Field>;
+    narrative: string;
+    credit_computation: CreditComputation;
+    part_three_fields: Array<Form6765Field>;
 } {
     return {
         id: value.id,
+        status: from_candid_Form6765Status_n95(_uploadFile, _downloadFile, value.status),
+        user_principal: value.user_principal,
         period_end: value.period_end,
-        activity_ids: value.activity_ids,
+        part_one_fields: from_candid_vec_n97(_uploadFile, _downloadFile, value.part_one_fields),
         generated_at: value.generated_at,
         period_start: value.period_start,
-        eligible_hours: value.eligible_hours,
-        scope: from_candid_ReportScope_n65(_uploadFile, _downloadFile, value.scope),
-        total_hours: value.total_hours,
-        breakdown_borderline: value.breakdown_borderline,
-        breakdown_ineligible: value.breakdown_ineligible,
-        estimated_qre_value: value.estimated_qre_value,
-        breakdown_eligible: value.breakdown_eligible
+        part_two_fields: from_candid_vec_n97(_uploadFile, _downloadFile, value.part_two_fields),
+        narrative: value.narrative,
+        credit_computation: value.credit_computation,
+        part_three_fields: from_candid_vec_n97(_uploadFile, _downloadFile, value.part_three_fields)
     };
 }
-function from_candid_record_n7(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    id: _EntityId;
-    status: _ActivityStatus;
-    activity_type: _ActivityType;
-    user_principal: _UserId;
-    title: string;
-    updated_at: _Timestamp;
-    content_hash: string;
-    tags: Array<string>;
-    program_id: [] | [_EntityId];
-    description: string;
-    end_date: [] | [string];
-    eligibility_label: _EligibilityLabel;
-    created_at: _Timestamp;
-    eligibility_score: number;
-    quantum_adjusted_score: number;
-    start_date: string;
-    admin_notes: [] | [string];
-    agent_reasoning: string;
-    hours_spent: number;
-    four_part_test_result: _FourPartTestResult;
+function from_candid_record_n99(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    value: [] | [string];
+    is_required: boolean;
+    field_label: string;
+    is_auto_populated: boolean;
+    field_id: string;
 }): {
-    id: EntityId;
-    status: ActivityStatus;
-    activity_type: ActivityType;
-    user_principal: UserId;
-    title: string;
-    updated_at: Timestamp;
-    content_hash: string;
-    tags: Array<string>;
-    program_id?: EntityId;
-    description: string;
-    end_date?: string;
-    eligibility_label: EligibilityLabel;
-    created_at: Timestamp;
-    eligibility_score: number;
-    quantum_adjusted_score: number;
-    start_date: string;
-    admin_notes?: string;
-    agent_reasoning: string;
-    hours_spent: number;
-    four_part_test_result: FourPartTestResult;
+    value?: string;
+    is_required: boolean;
+    field_label: string;
+    is_auto_populated: boolean;
+    field_id: string;
 } {
     return {
-        id: value.id,
-        status: from_candid_ActivityStatus_n8(_uploadFile, _downloadFile, value.status),
-        activity_type: from_candid_ActivityType_n10(_uploadFile, _downloadFile, value.activity_type),
-        user_principal: value.user_principal,
-        title: value.title,
-        updated_at: value.updated_at,
-        content_hash: value.content_hash,
-        tags: value.tags,
-        program_id: record_opt_to_undefined(from_candid_opt_n12(_uploadFile, _downloadFile, value.program_id)),
-        description: value.description,
-        end_date: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.end_date)),
-        eligibility_label: from_candid_EligibilityLabel_n14(_uploadFile, _downloadFile, value.eligibility_label),
-        created_at: value.created_at,
-        eligibility_score: value.eligibility_score,
-        quantum_adjusted_score: value.quantum_adjusted_score,
-        start_date: value.start_date,
-        admin_notes: record_opt_to_undefined(from_candid_opt_n13(_uploadFile, _downloadFile, value.admin_notes)),
-        agent_reasoning: value.agent_reasoning,
-        hours_spent: value.hours_spent,
-        four_part_test_result: value.four_part_test_result
+        value: record_opt_to_undefined(from_candid_opt_n14(_uploadFile, _downloadFile, value.value)),
+        is_required: value.is_required,
+        field_label: value.field_label,
+        is_auto_populated: value.is_auto_populated,
+        field_id: value.field_id
     };
 }
-function from_candid_variant_n11(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    retroactive: null;
-} | {
-    ongoing: null;
-}): ActivityType {
-    return "retroactive" in value ? ActivityType.retroactive : "ongoing" in value ? ActivityType.ongoing : value;
-}
-function from_candid_variant_n15(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    borderline: null;
-} | {
-    ineligible: null;
-} | {
-    eligible: null;
-}): EligibilityLabel {
-    return "borderline" in value ? EligibilityLabel.borderline : "ineligible" in value ? EligibilityLabel.ineligible : "eligible" in value ? EligibilityLabel.eligible : value;
-}
-function from_candid_variant_n20(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    active: null;
-} | {
-    inactive: null;
-}): ProgramStatus {
-    return "active" in value ? ProgramStatus.active : "inactive" in value ? ProgramStatus.inactive : value;
-}
-function from_candid_variant_n33(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    pending: null;
-} | {
-    approved: null;
-} | {
-    rejected: null;
-}): EnrollmentStatus {
-    return "pending" in value ? EnrollmentStatus.pending : "approved" in value ? EnrollmentStatus.approved : "rejected" in value ? EnrollmentStatus.rejected : value;
-}
-function from_candid_variant_n4(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    active: null;
-} | {
-    completed: null;
-}): RetroSessionStatus {
-    return "active" in value ? RetroSessionStatus.active : "completed" in value ? RetroSessionStatus.completed : value;
-}
-function from_candid_variant_n40(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    admin: null;
-} | {
-    user: null;
-}): Role {
-    return "admin" in value ? Role.admin : "user" in value ? Role.user : value;
-}
-function from_candid_variant_n54(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    reject: null;
-} | {
-    approve: null;
-} | {
-    more_info: null;
-}): Recommendation {
-    return "reject" in value ? Recommendation.reject : "approve" in value ? Recommendation.approve : "more_info" in value ? Recommendation.more_info : value;
-}
-function from_candid_variant_n62(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    failure: null;
-} | {
-    inconclusive: null;
-} | {
-    success: null;
-}): ExperimentOutcome {
-    return "failure" in value ? ExperimentOutcome.failure : "inconclusive" in value ? ExperimentOutcome.inconclusive : "success" in value ? ExperimentOutcome.success : value;
-}
-function from_candid_variant_n66(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    user: null;
-} | {
-    global: null;
-}): ReportScope {
-    return "user" in value ? ReportScope.user : "global" in value ? ReportScope.global : value;
-}
-function from_candid_variant_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_variant_n10(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     submitted: null;
 } | {
     approved: null;
@@ -1149,61 +2231,259 @@ function from_candid_variant_n9(_uploadFile: (file: ExternalBlob) => Promise<Uin
 }): ActivityStatus {
     return "submitted" in value ? ActivityStatus.submitted : "approved" in value ? ActivityStatus.approved : "rejected" in value ? ActivityStatus.rejected : "draft" in value ? ActivityStatus.draft : value;
 }
-function from_candid_vec_n29(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Enrollment>): Array<Enrollment> {
-    return value.map((x)=>from_candid_Enrollment_n30(_uploadFile, _downloadFile, x));
+function from_candid_variant_n103(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    user: null;
+} | {
+    global: null;
+}): ReportScope {
+    return "user" in value ? ReportScope.user : "global" in value ? ReportScope.global : value;
 }
-function from_candid_vec_n36(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_UserProfile>): Array<UserProfile> {
-    return value.map((x)=>from_candid_UserProfile_n37(_uploadFile, _downloadFile, x));
+function from_candid_variant_n108(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    other: null;
+} | {
+    quest: null;
+} | {
+    hololens: null;
+} | {
+    webxr: null;
+} | {
+    vision_pro: null;
+}): XRDeviceType {
+    return "other" in value ? XRDeviceType.other : "quest" in value ? XRDeviceType.quest : "hololens" in value ? XRDeviceType.hololens : "webxr" in value ? XRDeviceType.webxr : "vision_pro" in value ? XRDeviceType.vision_pro : value;
+}
+function from_candid_variant_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    retroactive: null;
+} | {
+    ongoing: null;
+}): ActivityType {
+    return "retroactive" in value ? ActivityType.retroactive : "ongoing" in value ? ActivityType.ongoing : value;
+}
+function from_candid_variant_n16(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    borderline: null;
+} | {
+    ineligible: null;
+} | {
+    eligible: null;
+}): EligibilityLabel {
+    return "borderline" in value ? EligibilityLabel.borderline : "ineligible" in value ? EligibilityLabel.ineligible : "eligible" in value ? EligibilityLabel.eligible : value;
+}
+function from_candid_variant_n24(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    active: null;
+} | {
+    inactive: null;
+}): ProgramStatus {
+    return "active" in value ? ProgramStatus.active : "inactive" in value ? ProgramStatus.inactive : value;
+}
+function from_candid_variant_n38(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    completed: null;
+} | {
+    error: null;
+} | {
+    processing: null;
+} | {
+    partial: null;
+}): CSVImportStatus {
+    return "completed" in value ? CSVImportStatus.completed : "error" in value ? CSVImportStatus.error : "processing" in value ? CSVImportStatus.processing : "partial" in value ? CSVImportStatus.partial : value;
+}
+function from_candid_variant_n4(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    active: null;
+} | {
+    completed: null;
+}): RetroSessionStatus {
+    return "active" in value ? RetroSessionStatus.active : "completed" in value ? RetroSessionStatus.completed : value;
+}
+function from_candid_variant_n43(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    warning: null;
+} | {
+    valid: null;
+} | {
+    invalid: null;
+}): CSVRowStatus {
+    return "warning" in value ? CSVRowStatus.warning : "valid" in value ? CSVRowStatus.valid : "invalid" in value ? CSVRowStatus.invalid : value;
+}
+function from_candid_variant_n51(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    pending: null;
+} | {
+    approved: null;
+} | {
+    rejected: null;
+}): EnrollmentStatus {
+    return "pending" in value ? EnrollmentStatus.pending : "approved" in value ? EnrollmentStatus.approved : "rejected" in value ? EnrollmentStatus.rejected : value;
+}
+function from_candid_variant_n57(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    credential_gap: null;
+} | {
+    hours_trend: null;
+} | {
+    high_scrutiny: null;
+} | {
+    vague_descriptions: null;
+} | {
+    likely_missed: null;
+}): PatternType {
+    return "credential_gap" in value ? PatternType.credential_gap : "hours_trend" in value ? PatternType.hours_trend : "high_scrutiny" in value ? PatternType.high_scrutiny : "vague_descriptions" in value ? PatternType.vague_descriptions : "likely_missed" in value ? PatternType.likely_missed : value;
+}
+function from_candid_variant_n63(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    admin: null;
+} | {
+    user: null;
+}): Role {
+    return "admin" in value ? Role.admin : "user" in value ? Role.user : value;
+}
+function from_candid_variant_n72(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    low: null;
+} | {
+    high: null;
+} | {
+    medium: null;
+}): RiskSeverity {
+    return "low" in value ? RiskSeverity.low : "high" in value ? RiskSeverity.high : "medium" in value ? RiskSeverity.medium : value;
+}
+function from_candid_variant_n84(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    reject: null;
+} | {
+    approve: null;
+} | {
+    more_info: null;
+}): Recommendation {
+    return "reject" in value ? Recommendation.reject : "approve" in value ? Recommendation.approve : "more_info" in value ? Recommendation.more_info : value;
+}
+function from_candid_variant_n92(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    failure: null;
+} | {
+    inconclusive: null;
+} | {
+    success: null;
+}): ExperimentOutcome {
+    return "failure" in value ? ExperimentOutcome.failure : "inconclusive" in value ? ExperimentOutcome.inconclusive : "success" in value ? ExperimentOutcome.success : value;
+}
+function from_candid_variant_n96(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    submitted: null;
+} | {
+    draft: null;
+} | {
+    ready: null;
+}): Form6765Status {
+    return "submitted" in value ? Form6765Status.submitted : "draft" in value ? Form6765Status.draft : "ready" in value ? Form6765Status.ready : value;
+}
+function from_candid_vec_n104(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_XRSession>): Array<XRSession> {
+    return value.map((x)=>from_candid_XRSession_n105(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n113(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Experiment>): Array<Experiment> {
+    return value.map((x)=>from_candid_Experiment_n89(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n114(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Form6765Data>): Array<Form6765Data> {
+    return value.map((x)=>from_candid_Form6765Data_n93(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n115(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_OrgMember>): Array<OrgMember> {
+    return value.map((x)=>from_candid_OrgMember_n111(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n116(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_RNDProgram>): Array<RNDProgram> {
+    return value.map((x)=>from_candid_RNDProgram_n21(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n117(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_RetroSession>): Array<RetroSession> {
+    return value.map((x)=>from_candid_RetroSession_n1(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n34(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_CSVImportHistory>): Array<CSVImportHistory> {
+    return value.map((x)=>from_candid_CSVImportHistory_n35(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n39(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_CSVRowValidation>): Array<CSVRowValidation> {
+    return value.map((x)=>from_candid_CSVRowValidation_n40(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n47(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Enrollment>): Array<Enrollment> {
+    return value.map((x)=>from_candid_Enrollment_n48(_uploadFile, _downloadFile, x));
 }
 function from_candid_vec_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_RDActivity>): Array<RDActivity> {
     return value.map((x)=>from_candid_RDActivity_n6(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n67(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Experiment>): Array<Experiment> {
-    return value.map((x)=>from_candid_Experiment_n59(_uploadFile, _downloadFile, x));
+function from_candid_vec_n53(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_PatternInsight>): Array<PatternInsight> {
+    return value.map((x)=>from_candid_PatternInsight_n54(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n68(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_RNDProgram>): Array<RNDProgram> {
-    return value.map((x)=>from_candid_RNDProgram_n17(_uploadFile, _downloadFile, x));
+function from_candid_vec_n58(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Tenant>): Array<Tenant> {
+    return value.map((x)=>from_candid_Tenant_n25(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n69(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_RetroSession>): Array<RetroSession> {
-    return value.map((x)=>from_candid_RetroSession_n1(_uploadFile, _downloadFile, x));
+function from_candid_vec_n59(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_UserProfile>): Array<UserProfile> {
+    return value.map((x)=>from_candid_UserProfile_n60(_uploadFile, _downloadFile, x));
 }
-function to_candid_ActivityStatus_n23(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityStatus): _ActivityStatus {
-    return to_candid_variant_n24(_uploadFile, _downloadFile, value);
+function from_candid_vec_n68(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_RiskFlag>): Array<RiskFlag> {
+    return value.map((x)=>from_candid_RiskFlag_n69(_uploadFile, _downloadFile, x));
 }
-function to_candid_ActivityType_n45(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityType): _ActivityType {
+function from_candid_vec_n97(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Form6765Field>): Array<Form6765Field> {
+    return value.map((x)=>from_candid_Form6765Field_n98(_uploadFile, _downloadFile, x));
+}
+function to_candid_ActivityStatus_n31(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityStatus): _ActivityStatus {
+    return to_candid_variant_n32(_uploadFile, _downloadFile, value);
+}
+function to_candid_ActivityType_n75(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityType): _ActivityType {
+    return to_candid_variant_n76(_uploadFile, _downloadFile, value);
+}
+function to_candid_CSVColumnMapping_n118(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: CSVColumnMapping): _CSVColumnMapping {
+    return to_candid_record_n119(_uploadFile, _downloadFile, value);
+}
+function to_candid_CreateActivityInput_n73(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: CreateActivityInput): _CreateActivityInput {
+    return to_candid_record_n74(_uploadFile, _downloadFile, value);
+}
+function to_candid_CreateExperimentInput_n85(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: CreateExperimentInput): _CreateExperimentInput {
+    return to_candid_record_n86(_uploadFile, _downloadFile, value);
+}
+function to_candid_EnrollmentStatus_n45(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: EnrollmentStatus): _EnrollmentStatus {
     return to_candid_variant_n46(_uploadFile, _downloadFile, value);
 }
-function to_candid_CreateActivityInput_n43(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: CreateActivityInput): _CreateActivityInput {
-    return to_candid_record_n44(_uploadFile, _downloadFile, value);
+function to_candid_ExperimentOutcome_n87(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExperimentOutcome): _ExperimentOutcome {
+    return to_candid_variant_n88(_uploadFile, _downloadFile, value);
 }
-function to_candid_CreateExperimentInput_n55(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: CreateExperimentInput): _CreateExperimentInput {
-    return to_candid_record_n56(_uploadFile, _downloadFile, value);
+function to_candid_Role_n64(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Role): _Role {
+    return to_candid_variant_n65(_uploadFile, _downloadFile, value);
 }
-function to_candid_EnrollmentStatus_n27(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: EnrollmentStatus): _EnrollmentStatus {
-    return to_candid_variant_n28(_uploadFile, _downloadFile, value);
-}
-function to_candid_ExperimentOutcome_n57(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExperimentOutcome): _ExperimentOutcome {
-    return to_candid_variant_n58(_uploadFile, _downloadFile, value);
-}
-function to_candid_Role_n41(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Role): _Role {
-    return to_candid_variant_n42(_uploadFile, _downloadFile, value);
-}
-function to_candid_opt_n16(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: string | null): [] | [string] {
+function to_candid_opt_n18(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: string | null): [] | [string] {
     return value === null ? candid_none() : candid_some(value);
 }
-function to_candid_opt_n21(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: UserId | null): [] | [_UserId] {
+function to_candid_opt_n29(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: UserId | null): [] | [_UserId] {
     return value === null ? candid_none() : candid_some(value);
 }
-function to_candid_opt_n22(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityStatus | null): [] | [_ActivityStatus] {
-    return value === null ? candid_none() : candid_some(to_candid_ActivityStatus_n23(_uploadFile, _downloadFile, value));
+function to_candid_opt_n30(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityStatus | null): [] | [_ActivityStatus] {
+    return value === null ? candid_none() : candid_some(to_candid_ActivityStatus_n31(_uploadFile, _downloadFile, value));
 }
-function to_candid_opt_n25(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: EntityId | null): [] | [_EntityId] {
+function to_candid_opt_n33(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: EntityId | null): [] | [_EntityId] {
     return value === null ? candid_none() : candid_some(value);
 }
-function to_candid_opt_n26(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: EnrollmentStatus | null): [] | [_EnrollmentStatus] {
-    return value === null ? candid_none() : candid_some(to_candid_EnrollmentStatus_n27(_uploadFile, _downloadFile, value));
+function to_candid_opt_n44(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: EnrollmentStatus | null): [] | [_EnrollmentStatus] {
+    return value === null ? candid_none() : candid_some(to_candid_EnrollmentStatus_n45(_uploadFile, _downloadFile, value));
 }
-function to_candid_record_n44(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function to_candid_record_n119(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    hours: string;
+    supplies?: string;
+    date?: string;
+    tags?: string;
+    program_id?: string;
+    description: string;
+    contractors?: string;
+    wages?: string;
+    project?: string;
+}): {
+    hours: string;
+    supplies: [] | [string];
+    date: [] | [string];
+    tags: [] | [string];
+    program_id: [] | [string];
+    description: string;
+    contractors: [] | [string];
+    wages: [] | [string];
+    project: [] | [string];
+} {
+    return {
+        hours: value.hours,
+        supplies: value.supplies ? candid_some(value.supplies) : candid_none(),
+        date: value.date ? candid_some(value.date) : candid_none(),
+        tags: value.tags ? candid_some(value.tags) : candid_none(),
+        program_id: value.program_id ? candid_some(value.program_id) : candid_none(),
+        description: value.description,
+        contractors: value.contractors ? candid_some(value.contractors) : candid_none(),
+        wages: value.wages ? candid_some(value.wages) : candid_none(),
+        project: value.project ? candid_some(value.project) : candid_none()
+    };
+}
+function to_candid_record_n74(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     activity_type: ActivityType;
     title: string;
     tags: Array<string>;
@@ -1223,7 +2503,7 @@ function to_candid_record_n44(_uploadFile: (file: ExternalBlob) => Promise<Uint8
     hours_spent: number;
 } {
     return {
-        activity_type: to_candid_ActivityType_n45(_uploadFile, _downloadFile, value.activity_type),
+        activity_type: to_candid_ActivityType_n75(_uploadFile, _downloadFile, value.activity_type),
         title: value.title,
         tags: value.tags,
         program_id: value.program_id ? candid_some(value.program_id) : candid_none(),
@@ -1233,7 +2513,7 @@ function to_candid_record_n44(_uploadFile: (file: ExternalBlob) => Promise<Uint8
         hours_spent: value.hours_spent
     };
 }
-function to_candid_record_n56(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function to_candid_record_n86(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     method: string;
     metrics: Array<MetricEntry>;
     linked_activity_id?: EntityId;
@@ -1257,10 +2537,10 @@ function to_candid_record_n56(_uploadFile: (file: ExternalBlob) => Promise<Uint8
         program_id: value.program_id ? candid_some(value.program_id) : candid_none(),
         hypothesis: value.hypothesis,
         results_summary: value.results_summary,
-        outcome: to_candid_ExperimentOutcome_n57(_uploadFile, _downloadFile, value.outcome)
+        outcome: to_candid_ExperimentOutcome_n87(_uploadFile, _downloadFile, value.outcome)
     };
 }
-function to_candid_variant_n24(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityStatus): {
+function to_candid_variant_n32(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityStatus): {
     submitted: null;
 } | {
     approved: null;
@@ -1279,7 +2559,7 @@ function to_candid_variant_n24(_uploadFile: (file: ExternalBlob) => Promise<Uint
         draft: null
     } : value;
 }
-function to_candid_variant_n28(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: EnrollmentStatus): {
+function to_candid_variant_n46(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: EnrollmentStatus): {
     pending: null;
 } | {
     approved: null;
@@ -1294,7 +2574,7 @@ function to_candid_variant_n28(_uploadFile: (file: ExternalBlob) => Promise<Uint
         rejected: null
     } : value;
 }
-function to_candid_variant_n42(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Role): {
+function to_candid_variant_n65(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Role): {
     admin: null;
 } | {
     user: null;
@@ -1305,7 +2585,7 @@ function to_candid_variant_n42(_uploadFile: (file: ExternalBlob) => Promise<Uint
         user: null
     } : value;
 }
-function to_candid_variant_n46(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityType): {
+function to_candid_variant_n76(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ActivityType): {
     retroactive: null;
 } | {
     ongoing: null;
@@ -1316,7 +2596,7 @@ function to_candid_variant_n46(_uploadFile: (file: ExternalBlob) => Promise<Uint
         ongoing: null
     } : value;
 }
-function to_candid_variant_n58(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExperimentOutcome): {
+function to_candid_variant_n88(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ExperimentOutcome): {
     failure: null;
 } | {
     inconclusive: null;
